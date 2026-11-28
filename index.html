@@ -1125,8 +1125,8 @@ let docRef=null, saveTimer=null;
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function todayKey(){return dkey(new Date())}
 function addDays(k,n){const p=k.split('-');const d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return dkey(d)}
-function lsGet(){try{const t=localStorage.getItem('conarem2027:'+(window.__uid||'')+(window.__FCM?':fcm':window.__SMI?':smi':''));return t?JSON.parse(t):null}catch(e){return null}}
-function lsSet(){try{localStorage.setItem('conarem2027:'+(window.__uid||'')+(window.__FCM?':fcm':window.__SMI?':smi':''),JSON.stringify(S))}catch(e){}}
+function lsGet(){try{const t=localStorage.getItem('conarem2027:'+(window.__uid||'')+(window.__FCM?':fcm':window.__SCG?':scg':window.__SMI?':smi':''));return t?JSON.parse(t):null}catch(e){return null}}
+function lsSet(){try{localStorage.setItem('conarem2027:'+(window.__uid||'')+(window.__FCM?':fcm':window.__SCG?':scg':window.__SMI?':smi':''),JSON.stringify(S))}catch(e){}}
 function persist(now){lsSet();try{window.__nudge&&window.__nudge(S)}catch(_){}if(!docRef)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{docRef.set({ans:S.ans,today:S.today,pref:S.pref||'ALL',flt:S.flt||null,srs:S.srs||{},rate:S.rate||'auto',sims:S.sims||[],simCfg:S.simCfg||null,docs:S.docs||{},resRead:S.resRead||{},saved:S.saved||{},depto:S.depto||null,v:3}).then(()=>setSync('Progreso guardado en tu cuenta.')).catch(()=>setSync('Progreso guardado solo en este dispositivo.'))},now?0:600)}
 function setSync(t){document.getElementById('sync').textContent=t}
 
@@ -1680,7 +1680,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.11.28-b';let nlog=0;
+const VER='2026.11.28-c';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -1967,15 +1967,18 @@ function recImage(p,rows){const W=1080,H=1350,c=document.createElement('canvas')
 // ---- Dos bancos: troncal y subespecialidad de Medicina Interna (SMI) ----
 const SMI_AREAS=[['CAR','Cardiología'],['NML','Neumología'],['GAS','Gastroenterología'],['NEF','Nefrología'],['END','Endocrinología'],['HEM','Hematología'],['INF','Infectología'],['REU','Reumatología'],['NEU','Neurología']];
 const SMI_CODE=Object.fromEntries(SMI_AREAS.map(([c,n])=>[n,c]));
+const SCG_AREAS=[['HBP','Hígado, vías biliares y páncreas'],['EST','Esófago y estómago'],['TOR','Tórax y vascular'],['COL','Colon, recto y ano'],['IDA','Intestino delgado y apéndice'],['HER','Hernias y pared abdominal'],['TRA','Trauma'],['PER','Perioperatorio y principios'],['PIE','Quemaduras, heridas y piel'],['CCE','Cabeza, cuello y endocrina'],['MAM','Mama'],['BAZ','Bazo'],['OTR','Otros temas']];
+const SCG_CODE=Object.fromEntries(SCG_AREAS.map(([c,n])=>[n,c]));
 function bankMode(uid){try{return localStorage.getItem('am_bank:'+uid)||'T'}catch(e){return 'T'}}
 const FCM_AREAS=[['MI','Medicina Interna'],['CIR','Cirugía'],['PED','Pediatría'],['GO','Gineco-Obstetricia']];
-function pickBank(all,uid){const smi=all.filter(q=>q.area==='SMI');const fcm=all.filter(q=>q.area==='FCM');const tr=all.filter(q=>q.area!=='SMI'&&q.area!=='FCM');window.__HAS_SMI=smi.length>0;window.__HAS_FCM=fcm.length>0;window.__FCM=false;document.documentElement.classList.remove('una');
+function pickBank(all,uid){const smi=all.filter(q=>q.area==='SMI');const fcm=all.filter(q=>q.area==='FCM');const scg=all.filter(q=>q.area==='SCG');const tr=all.filter(q=>q.area!=='SMI'&&q.area!=='FCM'&&q.area!=='SCG');window.__HAS_SMI=smi.length>0;window.__HAS_FCM=fcm.length>0;window.__HAS_SCG=scg.length>0;window.__FCM=false;window.__SCG=false;document.documentElement.classList.remove('una');
   if(window.__HAS_FCM&&(bankMode(uid)==='FCM'||!tr.length)){window.__SMI=true;window.__FCM=true;document.documentElement.classList.add('una');window.__SMI_AREAS=FCM_AREAS;return fcm.map(q=>Object.assign({},q,{area:q.fa||'MI'}))}
+  if(window.__HAS_SCG&&(bankMode(uid)==='SCG'||(!tr.length&&!smi.length))){window.__SMI=true;window.__SCG=true;window.__SMI_AREAS=SCG_AREAS;return scg.map(q=>Object.assign({},q,{area:SCG_CODE[q.t]||'OTR'}))}
   if(window.__HAS_SMI&&(bankMode(uid)==='SMI'||!tr.length)){window.__SMI=true;window.__SMI_AREAS=SMI_AREAS;return smi.map(q=>Object.assign({},q,{area:SMI_CODE[q.t]||'CAR'}))}
   window.__SMI=false;return tr}
-function bankSelUI(){if(!window.__HAS_SMI&&!window.__HAS_FCM)return;const cur=window.__FCM?'FCM':window.__SMI?'SMI':'T';const tb=document.querySelector('header .topbar');if(!tb||document.getElementById('bankSel'))return;
+function bankSelUI(){if(!window.__HAS_SMI&&!window.__HAS_FCM&&!window.__HAS_SCG)return;const cur=window.__FCM?'FCM':window.__SCG?'SCG':window.__SMI?'SMI':'T';const tb=document.querySelector('header .topbar');if(!tb||document.getElementById('bankSel'))return;
   const d=document.createElement('div');d.className='banksel';d.id='bankSel';d.setAttribute('role','group');d.setAttribute('aria-label','Banco de preguntas');
-  d.innerHTML='<button type="button" data-bk="T" aria-pressed="'+(cur==='T')+'">Troncal</button>'+(window.__HAS_SMI?'<button type="button" data-bk="SMI" aria-pressed="'+(cur==='SMI')+'" title="Subespecialidad de Medicina Interna">Sub<span class="bl">especialidad</span> MI</button>':'')+(window.__HAS_FCM?'<button type="button" data-bk="FCM" aria-pressed="'+(cur==='FCM')+'" title="Examen de admisión de la FCM-UNA">FCM-UNA</button>':'');
+  d.innerHTML='<button type="button" data-bk="T" aria-pressed="'+(cur==='T')+'">Troncal</button>'+(window.__HAS_SMI?'<button type="button" data-bk="SMI" aria-pressed="'+(cur==='SMI')+'" title="Subespecialidad de Medicina Interna">Sub<span class="bl">especialidad</span> MI</button>':'')+(window.__HAS_SCG?'<button type="button" data-bk="SCG" aria-pressed="'+(cur==='SCG')+'" title="Subespecialidad de Cirugía General">Sub<span class="bl">especialidad</span> CX</button>':'')+(window.__HAS_FCM?'<button type="button" data-bk="FCM" aria-pressed="'+(cur==='FCM')+'" title="Examen de admisión de la FCM-UNA">FCM-UNA</button>':'');
   d.onclick=e=>{const b=e.target.closest('[data-bk]');if(!b)return;const m=b.dataset.bk;if(m===cur)return;try{localStorage.setItem('am_bank:'+window.__uid,m)}catch(_){}location.reload()};
   tb.after(d)}
 
@@ -2038,12 +2041,12 @@ async function route(depth){depth=depth||0;
   if(!session){$('app').hidden=true;$('gate').hidden=false;show('fLogin');let k=null;try{k=sessionStorage.getItem('am_kicked');sessionStorage.removeItem('am_kicked')}catch(e){}let rc=null;try{rc=sessionStorage.getItem('am_recover');sessionStorage.removeItem('am_recover')}catch(e){}let bl=null;try{bl=sessionStorage.getItem('am_blocked');sessionStorage.removeItem('am_blocked')}catch(e){}if(bl){let bo={};try{bo=JSON.parse(bl)}catch(_){bo={u:bl}}const d=new Date(bo.u);const hh=isNaN(d)?'':' hasta las '+d.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'})+(d.toDateString()!==new Date().toDateString()?' de mañana':'');msg('lMsg','🔒 Tu cuenta quedó bloqueada temporalmente'+hh+': se abrió en otro equipo mientras estaba en uso demasiadas veces esta semana (máximo 4). Cada cuenta es personal. Si creés que es un error, escribinos por WhatsApp (0994 314 870). Tu progreso está guardado.');try{let w=document.getElementById('blkWa');if(!w){w=document.createElement('a');w.id='blkWa';w.className='btn buy big';w.target='_blank';w.rel='noopener';w.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;background:#25D366;color:#0D1321;text-decoration:none';w.innerHTML='<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#0D1321" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.9 22 26.4 16 26.4z"/></svg>Escribinos por WhatsApp';$('lMsg').insertAdjacentElement('afterend',w)}w.href='https://wa.me/595994314870?text='+encodeURIComponent('¡Hola! Mi cuenta de AranduMed quedó bloqueada por cambios de dispositivo.'+(bo.e?' Mi correo es: '+bo.e:''))}catch(_){}return}if(rc&&!k)msg('lMsg','Por seguridad tu sesión se reinició. Ingresá de nuevo: tu progreso está guardado.',true);if(k)msg('lMsg','Tu cuenta se abrió en otro dispositivo. Cada cuenta puede estar abierta en un solo dispositivo a la vez; si ingresás acá, se cerrará en el otro. Ojo: si esto pasa más de 4 veces en una semana, la cuenta se bloquea 12 horas. Tu progreso está guardado.');return}
   const uid=session.user.id;
   let prof=null;
-  try{const r=await withTimeout(sb.from('profiles').select('access_until,is_admin,email,trial_started,revoked_reason,whatsapp,fcm_until,smi_until').eq('id',uid).maybeSingle(),12000);
+  try{const r=await withTimeout(sb.from('profiles').select('access_until,is_admin,email,trial_started,revoked_reason,whatsapp,fcm_until,smi_until,scg_until').eq('id',uid).maybeSingle(),12000);
     if(r.error&&isAuthErr(r.error)){const rf=await withTimeout(sb.auth.refreshSession(),10000);if(rf.error||!rf.data.session||depth>0){recoverSession('refresh');return}return route(depth+1)}
     prof=r.data}catch(e){recoverSession('profiles '+e.message);return}
   try{window.__uEmail=(prof&&prof.email)||session.user.email||''}catch(_){}
   try{sb.from('resumen_purchases').select('slug').then(({data})=>{window.__myRes=(prof&&prof.is_admin)?['endo','infecto','neuro','neumo','gastro','nefro','hemato','reuma','onco']:(data||[]).map(r=>r.slug);if(window.__myRes.length&&typeof render==='function'&&document.getElementById('app')&&!document.getElementById('app').hidden){try{render()}catch(_){}}})}catch(_){}
-  const active=prof&&(prof.is_admin||(prof.access_until&&new Date(prof.access_until)>new Date())||(prof.fcm_until&&new Date(prof.fcm_until)>new Date())||(prof.smi_until&&new Date(prof.smi_until)>new Date()));
+  const active=prof&&(prof.is_admin||(prof.access_until&&new Date(prof.access_until)>new Date())||(prof.fcm_until&&new Date(prof.fcm_until)>new Date())||(prof.smi_until&&new Date(prof.smi_until)>new Date())||(prof.scg_until&&new Date(prof.scg_until)>new Date()));
   if(!active){$('gate').hidden=false;$('app').hidden=true;show('fCode');setTimeout(()=>cuadModal(prof&&!prof.trial_started),300);
     const canTrial=prof&&!prof.trial_started;$('trialBox').hidden=!canTrial;$('waAsk').hidden=!(prof&&prof.trial_started&&!prof.whatsapp&&prof.revoked_reason!=='dispositivos');$('backApp').hidden=true;$('cTitle').textContent=(prof&&prof.revoked_reason==='dispositivos')?'Acceso retirado':canTrial?'¡Ya casi! Te falta un paso':'Activá tu acceso';
     if(canTrial){const tt=$('trialBox').querySelector('.tb-t'),tn=$('trialBox').querySelector('.note');tt.textContent='Activá tu prueba gratis con un toque';tn.textContent='3 días con los exámenes 2025 y 2026 completos y comentados, los simulacros y tu puesto estimado. Sin tarjeta.';$('bTrial').textContent='Empezar mis 3 días gratis';}
@@ -2060,15 +2063,15 @@ async function route(depth){depth=depth||0;
     window.__uid=uid;
     const bank=pickBank(bank0,uid);
     window.__docRef={
-      get:async()=>{const {data,error}=await sb.from(window.__FCM?'progress_fcm':window.__SMI?'progress_smi':'progress').select('data').eq('user_id',uid).maybeSingle();if(error)throw error;return {exists:!!data,data:()=>data?data.data:null}},
-      set:async(obj)=>{const {error}=await sb.from(window.__FCM?'progress_fcm':window.__SMI?'progress_smi':'progress').upsert({user_id:uid,data:obj,updated_at:new Date().toISOString()});if(error)throw error}
+      get:async()=>{const {data,error}=await sb.from(window.__FCM?'progress_fcm':window.__SCG?'progress_scg':window.__SMI?'progress_smi':'progress').select('data').eq('user_id',uid).maybeSingle();if(error)throw error;return {exists:!!data,data:()=>data?data.data:null}},
+      set:async(obj)=>{const {error}=await sb.from(window.__FCM?'progress_fcm':window.__SCG?'progress_scg':window.__SMI?'progress_smi':'progress').upsert({user_id:uid,data:obj,updated_at:new Date().toISOString()});if(error)throw error}
     };
     $('gate').hidden=true;$('app').hidden=false;{const tb=document.querySelector('.tbr'),th=$('themeBtn');if(tb&&th&&th.parentNode!==tb)tb.appendChild(th)}
     try{const {data:rs}=await withTimeout(sb.from('summaries').select('id,area,ord,data,published').order('area').order('ord'),10000);window.__RES=(rs||[]).map(r=>Object.assign({},r.data,{id:r.id,area:r.area,draft:!r.published}))}catch(e){window.__RES=[]}
     window.__TRIAL=isTrial(prof)&&!prof.is_admin;window.__LOCK={};
     if(window.__TRIAL&&!window.__SMI){try{const {data:lk}=await withTimeout(sb.rpc('trial_locked'),6000);window.__LOCK=(lk&&typeof lk==='object')?lk:{}}catch(e){window.__LOCK={}}}
     clearTimeout(slowT);window.startApp(bank);
-    const _fd=d=>new Date(d).toLocaleDateString('es-PY',{day:'numeric',month:'long',year:'numeric'});const _ca=prof.access_until&&new Date(prof.access_until)>new Date(),_fa=prof.fcm_until&&new Date(prof.fcm_until)>new Date(),_sa=prof.smi_until&&new Date(prof.smi_until)>new Date();const until=prof.is_admin?'administrador':[_ca?'CONAREM hasta el '+_fd(prof.access_until):'',_fa?'FCM-UNA hasta el '+_fd(prof.fcm_until):'',_sa?'Subespecialidad MI hasta el '+_fd(prof.smi_until):''].filter(Boolean).join(' · ')||'acceso hasta el '+_fd(prof.access_until);
+    const _fd=d=>new Date(d).toLocaleDateString('es-PY',{day:'numeric',month:'long',year:'numeric'});const _ca=prof.access_until&&new Date(prof.access_until)>new Date(),_fa=prof.fcm_until&&new Date(prof.fcm_until)>new Date(),_sa=prof.smi_until&&new Date(prof.smi_until)>new Date(),_sc=prof.scg_until&&new Date(prof.scg_until)>new Date();const until=prof.is_admin?'administrador':[_ca?'CONAREM hasta el '+_fd(prof.access_until):'',_fa?'FCM-UNA hasta el '+_fd(prof.fcm_until):'',_sa?'Subespecialidad MI hasta el '+_fd(prof.smi_until):'',_sc?'Subespecialidad Cirugía hasta el '+_fd(prof.scg_until):''].filter(Boolean).join(' · ')||'acceso hasta el '+_fd(prof.access_until);
     trialBar(prof);bankSelUI();
     $('acct').innerHTML='<span class="acctbar">'+prof.email+' · '+until+(prof.is_admin?' · <a href="admin.html">Panel de administración</a>':'')+' <button class="linkbtn" id="logout">Cerrar sesión</button> <a href="legal.html" class="linkbtn" style="text-decoration:underline">Términos y privacidad</a> <span class="sub">v'+VER+'</span>'+installUI()+'</span>';
     window.__PROF=prof;
