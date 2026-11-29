@@ -854,6 +854,26 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .bkb-s small{font-size:.5rem;letter-spacing:.18em;margin-top:2px;color:#E6C990}
 .bkban small{display:block}
 @media (max-width:430px){.banksel .bk-l{display:none}.banksel button{padding:6px 11px;gap:6px}}
+
+/* Puerta Sub: dos cuadernillos en abanico */
+.d-sub{padding-right:46%;min-height:250px}
+.dr-sb{position:absolute;right:5%;top:50%;width:min(460px,44%);height:190px;transform:translateY(-50%);pointer-events:none}
+.sb-c{position:absolute;top:0;width:49%;min-width:0;height:100%;padding:14px 14px 12px;border-radius:16px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(160deg,#16382C,#0E2219);border:1.5px solid #E6C990;box-shadow:0 18px 36px -10px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.sb-c.c1{right:0;transform:rotate(7deg) translate(0,10px)}
+.sb-c.c2{left:0;transform:rotate(-5deg);background:linear-gradient(160deg,#F3E6C6,#E6C990);border-color:#F3E6C6}
+.sb-h{display:flex;align-items:center;gap:6px;font:800 .68rem/1.2 var(--body);letter-spacing:.05em;text-transform:uppercase;color:#E6C990}
+.c2 .sb-h,.c2 .sb-n,.c2 .sb-p{color:#1F3B2E}
+.sb-i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(230,201,144,.18)}.c2 .sb-i{background:rgba(31,90,67,.14)}
+.sb-i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb-n{margin-top:auto;font:800 2.6rem/1 var(--display);color:#fff;letter-spacing:-.02em}
+.sb-p{font-size:.74rem;color:#CFE0D7}
+.sb-l{display:block;height:5px;border-radius:3px;margin-top:8px;background:currentColor;opacity:.18;color:#E6C990}.sb-l.s{width:60%;margin-top:5px}.c2 .sb-l{color:#1F5A43}
+@media (hover:hover){.d-sub:hover .sb-c.c1{transform:rotate(11deg) translate(14px,2px)}.d-sub:hover .sb-c.c2{transform:rotate(-9deg) translate(-12px,-6px)}}
+.d-sub.fx-peek .sb-c.c1{animation:sbPeek1 1.1s .5s cubic-bezier(.3,1.2,.4,1)}.d-sub.fx-peek .sb-c.c2{animation:sbPeek2 1.1s .5s cubic-bezier(.3,1.2,.4,1)}
+@keyframes sbPeek1{45%{transform:rotate(11deg) translate(14px,2px)}}@keyframes sbPeek2{45%{transform:rotate(-9deg) translate(-12px,-6px)}}
+@media (prefers-reduced-motion:reduce){.sb-c{transition:none}.d-sub.fx-peek .sb-c{animation:none}}
+@media (max-width:640px){.d-sub{padding-right:50%!important;min-height:170px!important}.d-sub .dr-k{white-space:nowrap;position:relative;z-index:3}.d-sub b{font-size:1.15rem!important}
+ .dr-sb{right:10px;width:46%;height:120px}.sb-c{width:56%;min-width:0;padding:10px 10px 9px;border-radius:12px}.sb-h{font-size:.52rem;gap:4px}.sb-i{width:18px;height:18px}.sb-i svg{width:11px;height:11px}.sb-n{font-size:1.5rem}.sb-p{font-size:.58rem}.sb-l{height:4px;margin-top:6px}}
 </style>
 <style id="fx">
 /* ===== Animaciones (fx-*). App: L1–L6, M1–M6 · Portada: W1–W12. Todo se apaga con "reducir movimiento". ===== */
@@ -987,7 +1007,7 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
   <div class="doors" id="doors">
   <a class="door d-banco" href="#landing" data-nv="landing"><span class="dr-k">Banco CONAREM</span><b>+1.600 preguntas<br><em>de la CONAREM</em></b><span class="dr-s">Comentadas, simulacro real y tu puesto estimado.</span><span class="dr-go">Ver banco →</span><span class="dr-ph"><img src="img/app-shot.jpg" alt="" width="390" height="780"></span></a>
   <a class="door d-una" href="#una" data-nv="una"><span class="dr-k">Banco FCM-UNA</span><b>Examen Único<br><em>de Residencias</em></b><span class="dr-s">Exámenes 2021 a 2026, todos comentados.</span><span class="dr-go">Ver banco UNA →</span><span class="dr-seal" aria-hidden="true">FCM<small>UNA</small></span></a>
-  <a class="door d-sub" href="#sub" data-nv="sub"><span class="dr-k">Nuevo · Subespecialidades</span><b>Bancos de Subespecialidad<br><em>Medicina Interna y Cirugía</em></b><span class="dr-s">616 preguntas reales de 2019 a 2025, comentadas y ordenadas por tema.</span><span class="dr-go">Ver bancos →</span><span class="dr-seal" aria-hidden="true">SUB<small>2027</small></span></a> <a class="door d-res" href="#resumenes" data-nv="resumenes"><span class="dr-k">Resúmenes PDF · 2027</span><b>Resúmenes<br><em>en PDF</em></b><span class="dr-s">Medicina Interna, Pediatría y la guía de temas. Cardiología y Pediatría gratis.</span><span class="dr-go">Ver resúmenes →</span><img class="dr-fan" src="resumenes/abanico.webp" alt="" width="800" height="512"></a>
+  <a class="door d-sub" href="#sub" data-nv="sub"><span class="dr-k">Nuevo · Subespecialidades</span><b>Bancos de Subespecialidad<br><em>Medicina Interna y Cirugía</em></b><span class="dr-s">616 preguntas reales de 2019 a 2025, comentadas y ordenadas por tema.</span><span class="dr-go">Ver bancos →</span><span class="dr-sb" aria-hidden="true"><span class="sb-c c1"><span class="sb-h"><span class="sb-i"><svg viewBox="0 0 24 24"><path d="M4 20 15 9l3 3-6 6H4z"/><path d="M15 9l4-4a2 2 0 0 1 3 3l-4 4"/></svg></span>Cirugía</span><span class="sb-n">327</span><span class="sb-p">preguntas reales</span><span class="sb-l"></span><span class="sb-l s"></span></span><span class="sb-c c2"><span class="sb-h"><span class="sb-i"><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-3"/><circle cx="19" cy="11" r="2"/></svg></span>Medicina Interna</span><span class="sb-n">289</span><span class="sb-p">preguntas reales</span><span class="sb-l"></span><span class="sb-l s"></span></span></span></a> <a class="door d-res" href="#resumenes" data-nv="resumenes"><span class="dr-k">Resúmenes PDF · 2027</span><b>Resúmenes<br><em>en PDF</em></b><span class="dr-s">Medicina Interna, Pediatría y la guía de temas. Cardiología y Pediatría gratis.</span><span class="dr-go">Ver resúmenes →</span><img class="dr-fan" src="resumenes/abanico.webp" alt="" width="800" height="512"></a>
   <a class="door d-fc" href="flashcards.html"><span class="dr-k">Nuevo · Flashcards</span><b>Flashcards<br><em>con Mandú’a</em></b><span class="dr-s">Toda la carrera, tarjeta por tarjeta: Medicina Interna, Cirugía, GO y Pediatría. Desde Gs 40.000 por mes. Con el banco de la CONAREM o la UNA, tus flashcards de examen ya están incluidas.</span><span class="dr-go">Abrir flashcards →</span><span class="dr-cards" aria-hidden="true"><i></i><i></i><i>?</i></span></a>
 </div>
   <div class="pedf clsf" id="lcls" style="margin-top:16px"><img src="clases/trauma-atls.jpg" alt="Caso clínico animado de trauma" width="120" height="120" loading="lazy"><div><span class="pk">🎬 CLASE GRATIS · NUEVO</span><h3>Trauma y ATLS 11</h3><p>Clase animada de 10 minutos: el xABCDE, el eFAST, el neumotórax a tensión y el shock, con el ATLS 11 (2025) y lo que toma la CONAREM. También tenés la de <b>preeclampsia y eclampsia</b>. Registrate gratis y miralas completas.</p><div class="row"><a class="btn pg1" href="#acceso" data-go="signup" onclick="try{trk('clase','landing')}catch(e){}">Registrarme y ver las clases →</a></div></div></div>
@@ -2248,7 +2268,7 @@ const mk=G.querySelector('.hero .hline .mark');if(mk&&!RM()){const m=/(\d+)/.exe
 /* W6 · en vivo */
 G.querySelectorAll('.simcta>div>div:first-child').forEach(d=>{if(!d.querySelector('.fx-live'))d.insertAdjacentHTML('afterbegin','<i class="fx-live" aria-hidden="true"></i>')});
 /* W7 · abanico al aparecer (celular) */
-if(!RM()&&!matchMedia('(hover:hover)').matches){const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('fx-peek');o.unobserve(x.target)}}),{threshold:.6});G.querySelectorAll('.door.d-res').forEach(d=>o.observe(d))}
+if(!RM()&&!matchMedia('(hover:hover)').matches){const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('fx-peek');o.unobserve(x.target)}}),{threshold:.6});G.querySelectorAll('.door.d-res,.door.d-sub').forEach(d=>o.observe(d))}
 /* W9 · cuenta regresiva */
 const cdo=new MutationObserver(ms=>{if(RM())return;const seen=new Set();ms.forEach(m=>{const el=m.target.nodeType===1?m.target:m.target.parentElement;if(el&&!seen.has(el)){seen.add(el);restart(el,'fx-tk')}})});
 document.querySelectorAll('[data-cd]').forEach(el=>cdo.observe(el,{childList:true,characterData:true,subtree:true}));
