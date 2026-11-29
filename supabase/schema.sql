@@ -187,3 +187,7 @@ begin
 end $$;
 revoke all on function public.admin_sell_smi(text,text,timestamptz,integer,text,text) from public, anon;
 grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,text,text) to authenticated;
+
+-- ---------- Códigos de acceso por banco (2026-11-29) ----------
+-- access_codes.bank in ('CONAREM','FCM','SMI','SCG','CARRERA'); redeem_code_v2(p_code) -> {bank, until};
+-- redeem_code(p_code) queda como envoltorio; admin_create_codes(p_n,p_days,p_note,p_bank). Ver migración access_codes_por_banco.
