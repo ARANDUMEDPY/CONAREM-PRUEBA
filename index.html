@@ -1767,7 +1767,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.11.28-f';let nlog=0;
+const VER='2026.11.29-b';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2012,10 +2012,10 @@ function ldTick(){const road=document.getElementById('ldRoad'),w=document.getEle
   const ck=document.getElementById('ldCk');if(ck){if(!ck.childNodes.length){[['MI',.18],['CIR',.36],['PED',.54],['GO',.72],['SP',.88]].forEach(([n,f])=>{const q=road.getPointAtLength(L*f);ck.insertAdjacentHTML('beforeend','<g data-f="'+f+'" transform="translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')"><circle r="3.6" fill="#2B4A63" stroke="#0B1D33" stroke-width="1"/><text y="-6" text-anchor="middle" fill="#6F839C">'+n+'</text></g>')})}ck.querySelectorAll('g').forEach(g=>{const on=ldC>=+g.dataset.f;g.firstChild.setAttribute('fill',on?'#2BD1BD':'#2B4A63');g.lastChild.setAttribute('fill',on?'#EEF3F9':'#6F839C')})}
   const ld=document.getElementById('loading');if(ld&&!ld.hidden)ldRaf=requestAnimationFrame(ldTick);else ldRaf=0}
 function prog(t,p){$('loadTxt').textContent=t;$('loadBar').style.width=(p||0)+'%';ldT=Math.max(ldT,(p||0)/100);if(!ldRaf)ldRaf=requestAnimationFrame(ldTick)}
-async function loadBank(){
+async function loadBank(prof){const fp=prof?'|'+[prof.id||'',prof.access_until,prof.fcm_until,prof.smi_until,prof.scg_until,prof.trial_started,prof.is_admin].join(','):'';
   const cached=await withTimeout(cacheGet('bank'),6000).catch(()=>null);
   let ver=null,total=0;
-  try{const {data,count,error}=await withTimeout(sb.from('questions').select('updated_at',{count:'exact'}).order('updated_at',{ascending:false}).limit(1),cached&&cached.data?5000:12000);if(error)throw error;total=count||0;ver=total+'|'+(data&&data[0]?data[0].updated_at:'')}
+  try{const {data,count,error}=await withTimeout(sb.from('questions').select('updated_at',{count:'exact'}).order('updated_at',{ascending:false}).limit(1),cached&&cached.data?5000:12000);if(error)throw error;total=count||0;ver=total+'|'+(data&&data[0]?data[0].updated_at:'')+fp}
   catch(e){if(cached&&cached.data)return cached.data;throw e}
   if(cached&&cached.ver===ver&&cached.data&&cached.data.length)return cached.data;
   const all=[];const step=500;prog('Descargando preguntas… 0 de '+total,2);
@@ -2062,7 +2062,7 @@ const SCG_AREAS=[['HBP','Hígado, vías biliares y páncreas'],['EST','Esófago 
 const SCG_CODE=Object.fromEntries(SCG_AREAS.map(([c,n])=>[n,c]));
 function bankMode(uid){try{return localStorage.getItem('am_bank:'+uid)||'T'}catch(e){return 'T'}}
 const FCM_AREAS=[['MI','Medicina Interna'],['CIR','Cirugía'],['PED','Pediatría'],['GO','Gineco-Obstetricia']];
-function pickBank(all,uid){const smi=all.filter(q=>q.area==='SMI');const fcm=all.filter(q=>q.area==='FCM');const scg=all.filter(q=>q.area==='SCG');const tr=all.filter(q=>q.area!=='SMI'&&q.area!=='FCM'&&q.area!=='SCG');window.__HAS_SMI=smi.length>0;window.__HAS_FCM=fcm.length>0;window.__HAS_SCG=scg.length>0;window.__FCM=false;window.__SCG=false;document.documentElement.classList.remove('una');
+function pickBank(all,uid,prof){if(prof&&!prof.is_admin){const on=d=>d&&new Date(d)>new Date();const okF=on(prof.fcm_until)||isTrial(prof),okS=on(prof.smi_until),okC=on(prof.scg_until);all=all.filter(q=>q.area==='FCM'?okF:q.area==='SMI'?okS:q.area==='SCG'?okC:true)}const smi=all.filter(q=>q.area==='SMI');const fcm=all.filter(q=>q.area==='FCM');const scg=all.filter(q=>q.area==='SCG');const tr=all.filter(q=>q.area!=='SMI'&&q.area!=='FCM'&&q.area!=='SCG');window.__HAS_SMI=smi.length>0;window.__HAS_FCM=fcm.length>0;window.__HAS_SCG=scg.length>0;window.__FCM=false;window.__SCG=false;document.documentElement.classList.remove('una');
   if(window.__HAS_FCM&&(bankMode(uid)==='FCM'||!tr.length)){window.__SMI=true;window.__FCM=true;document.documentElement.classList.add('una');window.__SMI_AREAS=FCM_AREAS;return fcm.map(q=>Object.assign({},q,{area:q.fa||'MI'}))}
   if(window.__HAS_SCG&&(bankMode(uid)==='SCG'||(!tr.length&&!smi.length))){window.__SMI=true;window.__SCG=true;document.documentElement.classList.add('sub');window.__SMI_AREAS=SCG_AREAS;return scg.map(q=>Object.assign({},q,{area:SCG_CODE[q.t]||'OTR'}))}
   if(window.__HAS_SMI&&(bankMode(uid)==='SMI'||!tr.length)){window.__SMI=true;document.documentElement.classList.add('sub');window.__SMI_AREAS=SMI_AREAS;return smi.map(q=>Object.assign({},q,{area:SMI_CODE[q.t]||'CAR'}))}
@@ -2153,9 +2153,9 @@ async function route(depth){depth=depth||0;
     if(rd&&rd.data>0){setTimeout(async()=>{try{const st=await sb.rpc('device_status');const c=st&&st.data&&st.data.cambios;if(c>=3)devWarn(c,st.data.limite,st.data.horas)}catch(_){}},2500)}}catch(e){clog('register_device',(e&&e.message)||e)}
   startPing();
   try{
-    const bank0=await loadBank();
+    const bank0=await loadBank(Object.assign({id:uid},prof));
     window.__uid=uid;
-    const bank=pickBank(bank0,uid);window.__BN=bank.length;
+    const bank=pickBank(bank0,uid,prof);window.__BN=bank.length;
     window.__docRef={
       get:async()=>{const {data,error}=await sb.from(window.__FCM?'progress_fcm':window.__SCG?'progress_scg':window.__SMI?'progress_smi':'progress').select('data').eq('user_id',uid).maybeSingle();if(error)throw error;return {exists:!!data,data:()=>data?data.data:null}},
       set:async(obj)=>{const {error}=await sb.from(window.__FCM?'progress_fcm':window.__SCG?'progress_scg':window.__SMI?'progress_smi':'progress').upsert({user_id:uid,data:obj,updated_at:new Date().toISOString()});if(error)throw error}
