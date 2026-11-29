@@ -41,10 +41,10 @@
 @media (prefers-color-scheme: dark){:root.una:not([data-theme="light"]){--bg:#0A0F24; --surface:#121A3D; --fg:#E6E9F5; --muted:#9AA3C7; --line:#26306A; --accent:#F2C14E; --accent-soft:#2B2A3A; --cta:#F2C14E; --cta-fg:#0D1433; color-scheme:dark;}}
 :root.una[data-theme="dark"]{--bg:#0A0F24; --surface:#121A3D; --fg:#E6E9F5; --muted:#9AA3C7; --line:#26306A; --accent:#F2C14E; --accent-soft:#2B2A3A; --cta:#F2C14E; --cta-fg:#0D1433; color-scheme:dark;}
 
-/* Bancos de Subespecialidad (SMI y SCG): paleta propia (esmeralda + cobre) */
-:root.sub{--bg:#F3F7F4; --surface:#FFFFFF; --fg:#0E2A20; --muted:#4F6A5F; --line:#D6E3DC; --accent:#A2532B; --accent-soft:#F7E8DE; --cta:#A2532B; --cta-fg:#FFFFFF;}
-@media (prefers-color-scheme: dark){:root.sub:not([data-theme="light"]){--bg:#0B1A15; --surface:#12271E; --fg:#EEF4EF; --muted:#A9BFB5; --line:#24413A; --accent:#E39B6B; --accent-soft:#3A2A20; --cta:#E39B6B; --cta-fg:#2A140A; color-scheme:dark;}}
-:root.sub[data-theme="dark"]{--bg:#0B1A15; --surface:#12271E; --fg:#EEF4EF; --muted:#A9BFB5; --line:#24413A; --accent:#E39B6B; --accent-soft:#3A2A20; --cta:#E39B6B; --cta-fg:#2A140A; color-scheme:dark;}
+/* Bancos de Subespecialidad (SMI y SCG): paleta propia (esmeralda + champán) */
+:root.sub{--bg:#F3F7F4; --surface:#FFFFFF; --fg:#0E2A20; --muted:#4F6A5F; --line:#D6E3DC; --accent:#1F5A43; --accent-soft:#E3EFE8; --cta:#1F5A43; --cta-fg:#FFFFFF;}
+@media (prefers-color-scheme: dark){:root.sub:not([data-theme="light"]){--bg:#0B1A15; --surface:#12271E; --fg:#EEF4EF; --muted:#A9BFB5; --line:#24413A; --accent:#E6C990; --accent-soft:#2C3524; --cta:#E6C990; --cta-fg:#2A2210; color-scheme:dark;}}
+:root.sub[data-theme="dark"]{--bg:#0B1A15; --surface:#12271E; --fg:#EEF4EF; --muted:#A9BFB5; --line:#24413A; --accent:#E6C990; --accent-soft:#2C3524; --cta:#E6C990; --cta-fg:#2A2210; color-scheme:dark;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h1,h2,h3,.big,.cheer,.rs-t{line-height:1.22}
@@ -1684,7 +1684,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.11.28-e';let nlog=0;
+const VER='2026.11.28-f';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
