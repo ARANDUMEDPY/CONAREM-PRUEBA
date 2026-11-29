@@ -41,6 +41,10 @@
 @media (prefers-color-scheme: dark){:root.una:not([data-theme="light"]){--bg:#0A0F24; --surface:#121A3D; --fg:#E6E9F5; --muted:#9AA3C7; --line:#26306A; --accent:#F2C14E; --accent-soft:#2B2A3A; --cta:#F2C14E; --cta-fg:#0D1433; color-scheme:dark;}}
 :root.una[data-theme="dark"]{--bg:#0A0F24; --surface:#121A3D; --fg:#E6E9F5; --muted:#9AA3C7; --line:#26306A; --accent:#F2C14E; --accent-soft:#2B2A3A; --cta:#F2C14E; --cta-fg:#0D1433; color-scheme:dark;}
 
+/* Bancos de Subespecialidad (SMI y SCG): paleta propia (bordó + dorado champagne) */
+:root.sub{--bg:#FAF5F3; --surface:#FFFFFF; --fg:#2A0F17; --muted:#6E5357; --line:#EADBD8; --accent:#8A2440; --accent-soft:#F6E5E9; --cta:#8A2440; --cta-fg:#FFFFFF;}
+@media (prefers-color-scheme: dark){:root.sub:not([data-theme="light"]){--bg:#160A0F; --surface:#22101A; --fg:#F6EDE6; --muted:#C9B1AD; --line:#3E1E28; --accent:#E9C48A; --accent-soft:#3A1E24; --cta:#E9C48A; --cta-fg:#1A0B10; color-scheme:dark;}}
+:root.sub[data-theme="dark"]{--bg:#160A0F; --surface:#22101A; --fg:#F6EDE6; --muted:#C9B1AD; --line:#3E1E28; --accent:#E9C48A; --accent-soft:#3A1E24; --cta:#E9C48A; --cta-fg:#1A0B10; color-scheme:dark;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h1,h2,h3,.big,.cheer,.rs-t{line-height:1.22}
@@ -1680,7 +1684,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.11.28-c';let nlog=0;
+const VER='2026.11.28-d';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -1973,8 +1977,8 @@ function bankMode(uid){try{return localStorage.getItem('am_bank:'+uid)||'T'}catc
 const FCM_AREAS=[['MI','Medicina Interna'],['CIR','Cirugía'],['PED','Pediatría'],['GO','Gineco-Obstetricia']];
 function pickBank(all,uid){const smi=all.filter(q=>q.area==='SMI');const fcm=all.filter(q=>q.area==='FCM');const scg=all.filter(q=>q.area==='SCG');const tr=all.filter(q=>q.area!=='SMI'&&q.area!=='FCM'&&q.area!=='SCG');window.__HAS_SMI=smi.length>0;window.__HAS_FCM=fcm.length>0;window.__HAS_SCG=scg.length>0;window.__FCM=false;window.__SCG=false;document.documentElement.classList.remove('una');
   if(window.__HAS_FCM&&(bankMode(uid)==='FCM'||!tr.length)){window.__SMI=true;window.__FCM=true;document.documentElement.classList.add('una');window.__SMI_AREAS=FCM_AREAS;return fcm.map(q=>Object.assign({},q,{area:q.fa||'MI'}))}
-  if(window.__HAS_SCG&&(bankMode(uid)==='SCG'||(!tr.length&&!smi.length))){window.__SMI=true;window.__SCG=true;window.__SMI_AREAS=SCG_AREAS;return scg.map(q=>Object.assign({},q,{area:SCG_CODE[q.t]||'OTR'}))}
-  if(window.__HAS_SMI&&(bankMode(uid)==='SMI'||!tr.length)){window.__SMI=true;window.__SMI_AREAS=SMI_AREAS;return smi.map(q=>Object.assign({},q,{area:SMI_CODE[q.t]||'CAR'}))}
+  if(window.__HAS_SCG&&(bankMode(uid)==='SCG'||(!tr.length&&!smi.length))){window.__SMI=true;window.__SCG=true;document.documentElement.classList.add('sub');window.__SMI_AREAS=SCG_AREAS;return scg.map(q=>Object.assign({},q,{area:SCG_CODE[q.t]||'OTR'}))}
+  if(window.__HAS_SMI&&(bankMode(uid)==='SMI'||!tr.length)){window.__SMI=true;document.documentElement.classList.add('sub');window.__SMI_AREAS=SMI_AREAS;return smi.map(q=>Object.assign({},q,{area:SMI_CODE[q.t]||'CAR'}))}
   window.__SMI=false;return tr}
 function bankSelUI(){if(!window.__HAS_SMI&&!window.__HAS_FCM&&!window.__HAS_SCG)return;const cur=window.__FCM?'FCM':window.__SCG?'SCG':window.__SMI?'SMI':'T';const tb=document.querySelector('header .topbar');if(!tb||document.getElementById('bankSel'))return;
   const d=document.createElement('div');d.className='banksel';d.id='bankSel';d.setAttribute('role','group');d.setAttribute('aria-label','Banco de preguntas');
