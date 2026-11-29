@@ -169,6 +169,276 @@ input:focus{border-color:var(--teal)}
 @keyframes invIn{to{opacity:1;transform:none}}@keyframes invBreath{50%{transform:scale(1.03)}}
 @keyframes invSweep{0%{left:-60%}25%,100%{left:130%}}
 @keyframes invBurst{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(240deg)}}
+
+/* Oferta Plan Completo */
+.offer{position:relative;border-radius:22px;padding:1.5px;background:linear-gradient(150deg,#818CF8,#1E293B 40%,#1E293B 62%,#F59E0B);box-shadow:0 24px 54px -24px #818CF866;margin:14px 0}
+.offer>.in{border-radius:21px;padding:20px 18px 18px;background:radial-gradient(110% 70% at 100% 0%,#1B2347 0%,#131C2E 52%,#0B1220 100%);overflow:hidden;position:relative}
+.offer .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.offer .tag{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FBBF24}
+.offer .clock{font-size:.72rem;font-weight:700;color:#C7D2FE;background:#818CF81a;border:1px solid #818CF855;border-radius:99px;padding:5px 10px;white-space:nowrap}
+.offer h3{font-size:1.32rem;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em;color:#fff}
+.offer h3 em{font-style:normal;background:linear-gradient(90deg,#FDE68A,#FBBF24 55%,#F59E0B);-webkit-background-clip:text;color:transparent}
+.offer .lead{font-size:.9rem;color:#A9B4C6;margin:0 0 16px;line-height:1.45}
+.offer ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px}
+.offer li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#E3EAEE;line-height:1.35}
+.offer li i{flex:none;width:20px;height:20px;border-radius:50%;background:#34D39922;color:#34D399;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.72rem;font-weight:900;margin-top:1px}
+.offer .price{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;margin-bottom:16px}
+.offer .price small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#8FA1AB;font-weight:700}
+.offer .price b{display:block;font-size:2.1rem;line-height:1.05;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.offer .price b span{font-size:1rem;color:#818CF8;margin-right:4px;font-weight:800}
+.offer .price .side{text-align:right;font-size:.75rem;color:#8FA1AB;line-height:1.35}
+.offer .price .side strong{display:inline-block;color:#FBBF24;background:transparent;border:1px solid #FBBF2488;border-radius:6px;padding:2px 7px;font-size:.68rem;letter-spacing:.06em;margin-bottom:4px}
+.offer .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;text-decoration:none;font-weight:800;font-size:1rem;color:#0E161B;padding:15px;border-radius:14px;background:linear-gradient(100deg,#FCD34D,#FBBF24 45%,#F59E0B);box-shadow:0 12px 28px -12px #F59E0BAA}
+.offer .go svg{width:20px;height:20px}
+.offer .note{font-size:.74rem;color:#8FA1AB;text-align:center;margin:10px 0 0}
+
+/* Informe de desempeño */
+.rep h3{margin:0 0 4px}.rep .sub{font-size:.82rem;color:#8FA1AB;margin:0 0 14px}
+.rep .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.rep .kpi{background:#0E161B;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.rep .kpi b{display:block;font-size:1.25rem;color:#fff;letter-spacing:-.01em}.rep .kpi span{font-size:.68rem;color:#8FA1AB;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.rep .rrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin-top:12px;font-size:.88rem}
+.rep .rbar{grid-column:1/3;height:9px;border-radius:99px;background:#0E161B;overflow:hidden}.rep .rbar i{display:block;height:100%;border-radius:99px}
+.rep .lv{font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.rep .lv.f{background:#34D39922;color:#34D399}.rep .lv.m{background:#94A3B822;color:#CBD5E1}.rep .lv.r{background:#FB718522;color:#FDA4AF}
+.rep .diag{margin-top:16px;padding:12px 14px;border-radius:14px;background:#0E161B;border:1px solid var(--line);font-size:.86rem;line-height:1.5;color:#C9D5DB}
+.rep .diag b{color:#fff}
+
+.rep{background:linear-gradient(180deg,#131C2E,#0F1726)!important;border-color:#1E293B!important}
+.rep .kpi,.rep .diag{background:#0B1220!important;border-color:#1E293B!important}
+.rep .rbar{background:#0B1220!important}.rep .sub{color:#94A3B8}
+.rep .kpi:nth-child(3) b{color:#FBBF24}
+
+/* Tipografía oferta e informe */
+.offer h3,.rep h3{font-family:var(--f-head);font-weight:800;letter-spacing:-.015em}
+.offer .price b,.rep .kpi b,.rep .rrow b,.offer .clock{font-family:var(--f-head);font-weight:800;font-variant-numeric:tabular-nums}
+.offer .price b{font-size:2.3rem;letter-spacing:-.035em}
+.offer .price b span{font-family:var(--f-head);font-size:.95rem;letter-spacing:0}
+.rep .kpi b{font-size:1.35rem;letter-spacing:-.02em}
+.rep .rrow b{font-weight:700;font-size:.85rem}
+.offer .tag,.offer .price small,.rep .kpi span{font-size:.62rem;letter-spacing:.16em}
+.offer .price .side strong{font-size:.6rem;letter-spacing:.12em}
+.offer .go{font-family:var(--f-head);font-weight:800;letter-spacing:-.005em}
+
+.hero.res{background:radial-gradient(120% 90% at 100% 0%,#232C5C 0%,#141C33 50%,#0B1220 100%)!important;border:1px solid #2A3557!important;box-shadow:0 20px 50px -25px #818CF866}
+.hero.res .kicker{background:#818CF822!important;color:#C7D2FE!important;border:1px solid #818CF866}
+.hero.res .score{font-family:var(--f-head);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero.res p{color:#C9D3E3}
+.offer h3 em{filter:drop-shadow(0 0 14px #FBBF2440)}.rep .diag b{color:#FDE68A}
+.offer .clock{padding:5px 7px 5px 10px!important;display:inline-flex;align-items:center}
+.offcd{display:inline-flex;align-items:center;gap:5px;perspective:300px}
+.offcd .fl-l{font-family:var(--f-body);font-weight:600;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#FDE68A;margin-right:2px}
+.offcd .fg{display:inline-flex;align-items:baseline;gap:2px}
+.offcd .fg i{font-style:normal;font-size:.6rem;color:#FBBF24;margin-left:1px;font-weight:800}
+.offcd .fd{position:relative;display:inline-block;width:1.05em;text-align:center;padding:3px 0;border-radius:4px;color:#fff;font-family:var(--f-head);font-weight:800;font-size:.82rem;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#2B3556 0%,#222B47 49%,#151C31 51%,#1B2340 100%);box-shadow:0 2px 0 #0B1220,inset 0 1px 0 #ffffff1a;transform-origin:50% 50%}
+.offcd .fd:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0B1220cc}
+.offcd .fd.fp{animation:flipd .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flipd{0%{transform:rotateX(90deg);filter:brightness(1.6)}60%{transform:rotateX(-12deg)}100%{transform:rotateX(0);filter:none}}
+
+.offer .urg{display:flex;justify-content:center;margin:0 0 14px;padding:12px 10px;border-radius:14px;background:#0B1220;border:1px solid #FBBF2433}
+.offer .urg .offcd{gap:8px}
+.offer .urg .fl-l{white-space:nowrap;font-size:.6rem;line-height:1.25;text-align:right;margin-right:6px}
+.offer .urg .fd{width:1.25em;font-size:1.35rem;padding:6px 0;border-radius:6px}
+.offer .urg .fg{gap:3px}.offer .urg .fg i{font-size:.8rem}
+
+/* ===== Tema azul noche (simulacro) ===== */
+:root{--bg:#0B1220;--panel:#131C2E;--panel2:#0F1726;--line:#1E293B;--fg:#E5ECF6;--mut:#94A3B8;
+  --teal:#A5B4FC;--ok:#34D399;--bad:#FB7185;--orange:#FBBF24;--cta:#6366F1;--cta-fg:#fff;--gold:#FBBF24}
+body{background:radial-gradient(900px 600px at 100% -10%,#312E8133,transparent 70%),radial-gradient(700px 500px at -10% 110%,#78350F22,transparent 70%),var(--bg)}
+.brand span{color:#FBBF24}
+.btn:not(.sec):not(.warn):not(.go){background:linear-gradient(100deg,#818CF8,#6366F1 55%,#4F46E5);color:#fff;box-shadow:0 12px 26px -14px #6366F1CC}
+.btn.warn{color:#A5B4FC;border-color:#6366F1}
+.hero{background:radial-gradient(120% 90% at 100% 0%,#2A2F6B 0%,#161D3A 48%,#0B1220 100%)!important;border:1px solid #2A3557!important;box-shadow:0 26px 60px -30px #6366F166}
+.hero .mark,.hero h1 em,.when .wt em{color:#FBBF24}
+.pill,.hero .kicker{background:#FBBF241f!important;color:#FDE68A!important;border:1px solid #FBBF2466}
+.checks li::before{background:#FBBF24}
+.when{background:#FBBF2412;border:1px solid #FBBF2466}
+.when .cal i{background:#6366F1}
+.blk{background:#0B122099;border-color:#ffffff14}
+.prizes{background:radial-gradient(500px 300px at 100% 0%,#2A2F6B 0%,#161D3A 50%,#0F1726 100%)!important;border:1.5px solid #FBBF2488!important;box-shadow:0 0 0 4px #FBBF2410,0 24px 48px -28px #000c!important}
+.trialsh{background:radial-gradient(120% 90% at 100% 0%,#1B2347,#131C2E 60%)!important;border:1px solid #2A3557!important}
+.trialsh .btn{background:linear-gradient(100deg,#818CF8,#6366F1)!important;color:#fff!important}
+.opt.on{border-color:#818CF8;background:#1E2550}
+.opt.on .l{background:#818CF8;color:#0B1220;border-color:#818CF8}
+.grid button.ans{background:#1E2550;color:#fff;border-color:#3B4280}
+.grid button.cur{outline:2px solid #FBBF24}
+.timer.low{color:#FBBF24}
+/* Pantalla de inicio */
+.ready{text-align:center;padding:26px 20px}
+.ready .rb{font-family:var(--f-head);font-weight:800;font-size:2.1rem;letter-spacing:-.03em;margin:4px 0 2px}
+.ready .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.ready .meta span{font-size:.78rem;font-weight:700;padding:6px 11px;border-radius:99px;background:#818CF81f;color:#C7D2FE;border:1px solid #818CF844}
+.ready .go1{font-size:1.15rem;padding:18px;border-radius:16px}
+.ready .lim{margin-top:14px;font-size:.86rem;color:var(--mut)}
+.ready .lim b{font-family:var(--f-head);color:#FDE68A;font-variant-numeric:tabular-nums}
+
+:root{--bg:#07130F!important;--panel:#0F1E19!important;--panel2:#0B1814!important;--line:#1D3129!important;--fg:#EEF3EE!important;--mut:#9DB3A8!important;--teal:#F3D99B!important}
+body{background:radial-gradient(900px 600px at 100% -10%,#1F5C4955,transparent 70%),#07130F!important}
+.brand span{color:#E2C68A!important}
+.hero,.hero.res{background:radial-gradient(120% 90% at 100% 0%,#1F5C49 0%,#0F2E25 50%,#07130F 100%)!important;border-color:#1D3129!important;box-shadow:0 26px 60px -30px #1F5C4955!important}
+.hero .mark,.when .wt em,.hero h1 em{color:#E2C68A!important}
+.pill,.hero .kicker,.hero.res .kicker{background:#E2C68A1f!important;color:#F6E7C1!important;border-color:#E2C68A66!important}
+.checks li::before{background:#E2C68A!important}
+.when{background:#E2C68A12!important;border-color:#E2C68A66!important}.when .cal i{background:#1F7A5F!important}
+.prizes{background:radial-gradient(500px 300px at 100% 0%,#1F5C49,#0F2E25 55%,#0B1814)!important;border-color:#E2C68A88!important}
+.btn:not(.sec):not(.warn):not(.go){background:linear-gradient(100deg,#3AA585,#1F7A5F)!important;color:#fff!important;box-shadow:0 12px 26px -14px #1F7A5Fcc!important}
+.ready .meta span{background:#3AA5851f!important;color:#EEF3EE!important;border-color:#3AA58544!important}.ready .lim b{color:#F6E7C1!important}
+.offer{background:linear-gradient(150deg,#3AA585,#1D3129 40%,#1D3129 62%,#E2C68A)!important;box-shadow:0 24px 54px -24px #1F5C4955!important}
+.offer>.in{background:radial-gradient(110% 70% at 100% 0%,#0F2E25 0%,#0F1E19 52%,#07130F 100%)!important}
+.offer .tag{color:#E2C68A!important}.offer h3 em{background:linear-gradient(90deg,#F6E7C1,#E2C68A 55%,#C9A55F)!important;-webkit-background-clip:text!important}
+.offer .price b span{color:#3AA585!important}.offer .price .side strong{color:#E2C68A!important;border-color:#E2C68A88!important}
+.offer .go{background:linear-gradient(100deg,#F6E7C1,#E2C68A 45%,#C9A55F)!important;color:#1A1408!important;box-shadow:0 12px 28px -12px #C9A55Faa!important}
+.offer li i{background:#3AA58522!important;color:#3AA585!important}
+.offer .urg{background:#07130F!important;border-color:#E2C68A33!important}.offcd .fl-l{color:#F6E7C1!important}.offcd .fg i{color:#E2C68A!important}
+.offcd .fd{background:linear-gradient(180deg,#1D3129 0%,#0F1E19 49%,#0B1814 51%,#0F1E19 100%)!important}
+.rep{background:linear-gradient(180deg,#0F1E19,#0B1814)!important;border-color:#1D3129!important}
+.rep .kpi,.rep .diag,.rep .rbar{background:#07130F!important;border-color:#1D3129!important}
+.rep .kpi:nth-child(3) b,.rep .diag b{color:#E2C68A!important}
+
+/* ===== Limpieza para celular ===== */
+body{font-size:16px}.small{font-size:.9rem;line-height:1.55}
+.hero,.hero.res{box-shadow:none!important}
+.offer{background:none!important;border:1px solid #E2C68A55!important;box-shadow:none!important;padding:0!important;border-radius:20px!important}
+.offer>.in{border-radius:20px!important;padding:22px 20px 20px!important}
+.offer .tag{display:block;font-size:.66rem!important;letter-spacing:.14em;margin-bottom:10px}
+.offer h3{font-size:1.4rem!important;font-weight:700!important;line-height:1.2;margin:0 0 8px!important}
+.offer h3 em{filter:none!important;font-weight:800}
+.offer .lead{font-size:.95rem!important;color:#B9CCC2!important;margin:0 0 16px!important}
+.offer ul{gap:8px!important;margin:0 0 20px!important}
+.offer li{font-size:.92rem!important;color:#DCE7E1!important;padding-left:18px;position:relative;display:block!important}
+.offer li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#E2C68A}
+.offer .price{display:block!important;border:0!important;padding:0!important;margin:0 0 8px!important}
+.offer .price b{font-size:2.4rem!important}
+.offer .price small{display:block;margin-top:2px;font-size:.8rem!important;letter-spacing:0!important;text-transform:none!important;color:#9DB3A8!important;font-weight:500!important}
+.offer .urg{background:none!important;border:0!important;padding:0!important;margin:12px 0 18px!important;justify-content:flex-start!important}
+.offer .urg .fl-l{font-size:.78rem!important;letter-spacing:0!important;text-transform:none!important;color:#9DB3A8!important;font-weight:500!important;margin-right:4px!important}
+.offer .urg .fd{font-size:1.1rem!important;width:1.2em!important;padding:5px 0!important}
+.offer .go{font-weight:700!important;padding:16px!important;border-radius:14px!important;box-shadow:0 14px 30px -14px #C9A55Fcc!important}
+.offer .note{margin-top:10px!important;font-size:.78rem!important}
+.rep .kpis{gap:0!important;margin-bottom:18px!important}
+.rep .kpi{background:none!important;border:0!important;padding:4px 0!important}
+.rep .kpi+.kpi{border-left:1px solid #1D3129!important}
+.rep .kpi b{font-size:1.5rem!important}.rep .kpi span{font-weight:600!important}
+.rep .diag{background:none!important;border:0!important;border-left:2px solid #E2C68A!important;border-radius:0!important;padding:2px 0 2px 12px!important;margin-top:18px!important}
+.rep .rrow{margin-top:14px}.rep .rrow b{font-weight:600!important}
+.rep .lv{font-weight:700}
+h1,h2{font-weight:800}h3{font-weight:700}
+.blk{border:0!important}
+.opt.on{border-color:#3AA585!important;background:#123A2E!important}.opt.on .l{background:#3AA585!important;color:#07130F!important;border-color:#3AA585!important}
+.grid button.ans{background:#123A2E!important;color:#fff!important;border-color:#2B6B55!important}.grid button.cur{outline-color:#E2C68A!important}
+.blk{background:#07130F99!important}.timer.low{color:#E2C68A!important}
+.when .cal i{background:#1F7A5F!important}
+/* Contraste de texto chico */
+:root{--mut:#C3D4CB!important}
+.mut,.small.mut,p.mut{color:#C3D4CB!important}
+.hero p,.hero .mut,.hero .small{color:#E3EDE7!important}
+.offer .lead{color:#D3E2DA!important}.offer li{color:#EEF4F0!important}
+.offer .price small,.offer .urg .fl-l,.offer .note{color:#C3D4CB!important;font-size:.84rem!important}
+.rep .sub{color:#C3D4CB!important;font-size:.84rem}
+.rep .kpi span{color:#C3D4CB!important;font-size:.68rem!important}
+.rep .lv{font-size:.7rem!important}.rep .lv.m{color:#E3EDE7!important;background:#ffffff14!important}
+.rep .diag{color:#E3EDE7!important}
+.chip{color:#D9E5DF!important}
+.grid button{color:#D9E5DF!important;font-weight:600}
+.ready .lim{color:#D3E2DA!important;font-size:.92rem}
+.small{font-size:.92rem}
+
+/* ===== Sistema tipográfico (4 tamaños) ===== */
+:root{--t1:1.6rem;--t2:1.25rem;--t3:1rem;--t4:.86rem}
+h1{font-size:var(--t1)}h2{font-size:var(--t2)}h3{font-size:var(--t3)}
+.timer,#cd,.big,.score,.ready .lim b{font-family:var(--f-head)!important;font-variant-numeric:tabular-nums}
+.kicker,.pill,.hero .kicker{text-transform:none!important;letter-spacing:.02em!important;font-size:.8rem!important}
+.rep .kpi span,.rep .lv,.offer .price .side strong{text-transform:none!important;letter-spacing:.01em!important}
+/* ===== Animaciones con propósito ===== */
+.btn,.inv-box .btn,.trialsh .btn{animation:none!important}
+.btn::after{display:none!important}
+.offer .go{position:relative;overflow:hidden;isolation:isolate}
+@media (prefers-reduced-motion:no-preference){
+ .offer.anim{opacity:0;transform:translateY(18px);animation:offIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+ .offer .go::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 4s 1.2s ease-in-out infinite}
+ .rep .rbar i{transform-origin:left;transform:scaleX(0);animation:barIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+}
+@keyframes offIn{to{opacity:1;transform:none}}
+@keyframes shine{0%{left:-60%}22%,100%{left:130%}}
+@keyframes barIn{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== Confianza y venta ===== */
+.offer .pday{font-size:.84rem;color:#E2C68A;margin-top:2px;font-weight:600}
+.offer .pay{margin:10px 0 0;font-size:.82rem;color:#C3D4CB;text-align:center}
+.offer .proof{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:.84rem;color:#D3E2DA}
+.offer .proof .av{display:inline-flex}.offer .proof .av i{width:22px;height:22px;border-radius:50%;border:2px solid #0F1E19;margin-left:-7px;display:inline-block}
+.offer .proof .av i:first-child{margin-left:0}
+.share-link{display:block;text-align:center;margin:4px 0 0;font-size:.9rem;color:#C3D4CB;text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:18px;padding:18px 4px 0;border-top:1px solid var(--line);font-size:.8rem;color:#A9BDB2;text-align:center;line-height:1.7}
+.foot a{color:#D3E2DA;text-decoration:none}.foot b{color:#E3EDE7}
+
+/* ===== Cronómetros ===== */
+.sw{display:inline-flex;align-items:center;justify-content:center;gap:.35em}
+.big.sw{display:flex}
+.swi{width:1em;height:1em;flex:none;color:#E2C68A}
+.big .swi{width:.9em;height:.9em}
+.timer.sw .swi{width:1.05em;height:1.05em}
+.timer.low .swi{color:#FBBF24}.timer.crit .swi,.timer.crit{color:#FB7185!important}
+@media (prefers-reduced-motion:no-preference){.swi:not(.static) .hand{transform-origin:12px 13.5px;animation:swTick 60s steps(60) infinite}}
+@keyframes swTick{to{transform:rotate(360deg)}}
+.offcd{display:inline-flex;align-items:center;gap:8px}
+.offcd .swi{width:22px;height:22px}
+.offcd .swd{font-family:var(--f-head);font-weight:800;font-size:1.35rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#F6E7C1}
+.offer .urg{margin:10px 0 18px!important}
+/* ===== Números en champán ===== */
+.score #scN,.big #cd,.rep .kpi b,.offer .price b,.ready .lim b{background:linear-gradient(180deg,#FBF1D6,#E2C68A 70%,#C9A55F);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.offer .price b span{-webkit-text-fill-color:initial}
+.timer #tm{color:#F6E7C1}
+/* ===== Ánimo del puntaje ===== */
+.mood{display:inline-flex;align-items:center;gap:8px;margin:6px 0 4px;padding:6px 14px;border-radius:99px;background:#ffffff12;font-weight:600;font-size:.95rem;color:#fff}
+.mood .emo{font-size:1.3rem;line-height:1}
+@media (prefers-reduced-motion:no-preference){.mood .emo{display:inline-block;animation:emoPop .6s 1.3s cubic-bezier(.2,1.6,.4,1) both}}
+@keyframes emoPop{0%{transform:scale(0) rotate(-20deg)}100%{transform:none}}
+.offer .price b{background:none!important;color:#F1DDA8!important;-webkit-text-fill-color:#F1DDA8!important}.offer .price b span{-webkit-text-fill-color:#3AA585!important}
+/* ===== Tema final: colores Arandu intensos ===== */
+
+:root{--bg:#0F171C!important;--panel:#17222A!important;--panel2:#121B21!important;--line:#27363F!important;--fg:#EEF3F5!important;--mut:#BCCAD1!important;--teal:#5ED3C4!important}
+body{background:radial-gradient(900px 600px at 100% -10%,#3FC4B333,transparent 70%),#0F171C!important}
+.brand span{color:#F48A5C!important}
+.hero,.hero.res{background:radial-gradient(120% 90% at 100% 0%,#2D6A65 0%,#173033 50%,#0F171C 100%)!important;border-color:#27363F!important;box-shadow:0 26px 60px -30px #3FC4B333!important}
+.hero .mark,.when .wt em,.hero h1 em{color:#F48A5C!important}
+.pill,.hero .kicker,.hero.res .kicker{background:#F48A5C1f!important;color:#F9A47C!important;border-color:#F48A5C66!important}
+.checks li::before{background:#F48A5C!important}
+.when{background:#F48A5C12!important;border-color:#F48A5C66!important}.when .cal i{background:#3FC4B3!important}
+.prizes{background:radial-gradient(500px 300px at 100% 0%,#2D6A65,#173033 55%,#121B21)!important;border-color:#F48A5C88!important}
+.btn:not(.sec):not(.warn):not(.go){background:linear-gradient(100deg,#6ED9CB,#3FC4B3)!important;color:#fff!important;box-shadow:0 12px 26px -14px #3FC4B3cc!important}
+.ready .meta span{background:#6ED9CB1f!important;color:#EEF3F5!important;border-color:#6ED9CB44!important}.ready .lim b{color:#F9A47C!important}
+.offer{background:linear-gradient(150deg,#6ED9CB,#27363F 40%,#27363F 62%,#F48A5C)!important;box-shadow:0 24px 54px -24px #3FC4B333!important}
+.offer>.in{background:radial-gradient(110% 70% at 100% 0%,#173033 0%,#17222A 52%,#0F171C 100%)!important}
+.offer .tag{color:#F48A5C!important}.offer h3 em{background:linear-gradient(90deg,#F9A47C,#F48A5C 55%,#E8723F)!important;-webkit-background-clip:text!important}
+.offer .price b span{color:#6ED9CB!important}.offer .price .side strong{color:#F48A5C!important;border-color:#F48A5C88!important}
+.offer .go{background:linear-gradient(100deg,#F9A47C,#F48A5C 45%,#E8723F)!important;color:#3A1A0B!important;box-shadow:0 12px 28px -12px #E8723Faa!important}
+.offer li i{background:#6ED9CB22!important;color:#6ED9CB!important}
+.offer .urg{background:#0F171C!important;border-color:#F48A5C33!important}.offcd .fl-l{color:#F9A47C!important}.offcd .fg i{color:#F48A5C!important}
+.offcd .fd{background:linear-gradient(180deg,#27363F 0%,#17222A 49%,#121B21 51%,#17222A 100%)!important}
+.rep{background:linear-gradient(180deg,#17222A,#121B21)!important;border-color:#27363F!important}
+.rep .kpi,.rep .diag,.rep .rbar{background:#0F171C!important;border-color:#27363F!important}
+.rep .kpi:nth-child(3) b,.rep .diag b{color:#F48A5C!important}
+
+.btn:not(.sec):not(.warn):not(.go){color:#0F3F3A!important}
+.score #scN,.big #cd,.rep .kpi b,.ready .lim b{background:none!important;color:#F4C95D!important;-webkit-text-fill-color:#F4C95D!important}
+.offer .price b{color:#F4C95D!important;-webkit-text-fill-color:#F4C95D!important}.offer .price b span{-webkit-text-fill-color:#5ED3C4!important}
+.offcd .swd,.timer #tm{color:#F4C95D!important}.swi{color:#F48A5C!important}
+.offer li:before{background:#5ED3C4!important}.offer .pday{color:#F4C95D!important}
+.rep .lv.f{background:#5ED3C422!important;color:#5ED3C4!important}.rep .lv.r{background:#F48A5C22!important;color:#F48A5C!important}
+.rep .kpi:nth-child(3) b{color:#F48A5C!important;-webkit-text-fill-color:#F48A5C!important}
+.rep .diag{border-left-color:#F48A5C!important}.rep .diag b{color:#F48A5C!important}
+.opt.on{background:#174640!important;border-color:#3FC4B3!important}.opt.on .l{background:#3FC4B3!important;color:#0F171C!important;border-color:#3FC4B3!important}
+.grid button.ans{background:#174640!important;color:#BDEFE8!important;border-color:#2E8F84!important}.grid button.cur{outline-color:#F48A5C!important}
+.pill,.hero .kicker,.hero.res .kicker,.kicker{background:#F4C95D1f!important;color:#F4C95D!important;border-color:#F4C95D55!important}
+.hero .mark,.hero h1 em,.when .wt em{color:#F4C95D!important}
+.offer{border:1px solid #F48A5C55!important}
+.mood{background:#F4C95D1a!important;color:#F4C95D!important}
+.blk .q small{color:#F4C95D!important}.when .cal i{background:#E8723F!important}
+.ready .meta span{background:#5ED3C41f!important;color:#BDEFE8!important;border-color:#5ED3C444!important}
+
+.kicker{display:inline-block}
 </style>
 </head>
 <body>
@@ -200,7 +470,7 @@ const hhmm=d=>new Date(d).toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-d
 const mmss=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const dhm=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return (d?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s'};
 function stopTick(){if(tick){clearInterval(tick);tick=null}}
-function view(html){stopTick();$('nav').classList.add('hidden');$('view').innerHTML=html;window.scrollTo(0,0)}
+function view(html){stopTick();$('nav').classList.add('hidden');$('view').innerHTML=html+`<footer class="foot"><b>AranduMed</b> · Paraguay · <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> · <a href="legal.html#terminos" target="_blank" rel="noopener">Términos</a> · <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a><br>Recurso independiente, sin vínculo oficial con el INS ni con la CONAREM.</footer>`;window.scrollTo(0,0)}
 function errText(e){const m=(e&&e.message)||String(e);
   if(/Invalid login/i.test(m))return 'Correo o contraseña incorrectos.';
   if(/already registered/i.test(m))return 'Ese correo ya tiene cuenta. Ingresá con tu contraseña.';
@@ -331,26 +601,26 @@ function invite(){
     for(let k=0;k<22;k++){const s=document.createElement('i');s.className='inv-sp';const a=Math.random()*Math.PI*2,dd=50+Math.random()*80;
       s.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;background:'+cs[k%4]+';--x:'+Math.cos(a)*dd+'px;--y:'+(Math.sin(a)*dd-20)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}},420);
 }
-function showWaiting(){
+async function showWaiting(){await loadPaid();
   view(`<div class="card hero center"><div class="kicker">Ya estás inscripto <svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>El simulacro empieza el<br>${esc(fmtDate(st.starts_at))}</h2>
-    <div class="big" id="cd" style="margin:14px 0"></div>
+    <div class="big sw" style="margin:14px 0"><svg class="swi" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1.5" width="4" height="2.6" rx="1" fill="currentColor"/><path d="M18.2 5.6l1.3-1.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="13.5" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g class="hand"><path d="M12 13.5V8.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/></svg><span id="cd"></span></div>
     <p class="mut small">Entrá desde este mismo link unos minutos antes. Usá una conexión estable y tené el celular cargado.</p>
-    <p class="mut small">Bloque I: 40 preguntas en 40 min · descanso opcional de hasta 10 min · Bloque II: 30 preguntas en 30 min.</p></div>${trialCard()}`+heroHTML());
+    <p class="mut small">Bloque I: 40 preguntas en 40 min · descanso opcional de hasta 10 min · Bloque II: 30 preguntas en 30 min.</p></div>${(paidPlan||hadTrial)?'':trialCard()}`+heroHTML());
   bindTrial();setTimeout(invite,350);
   const starts=+new Date(st.starts_at);
-  const f=()=>{const r=starts-now();if(r<=0){stopTick();route();return}$('cd').textContent=dhm(r)};f();tick=setInterval(f,1000);
+  const f=()=>{const r=starts-now();if(r<=0){stopTick();route();return}$('cd').textContent=r<864e5?[Math.floor(r/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)].map(x=>String(x).padStart(2,'0')).join(':'):dhm(r)};f();tick=setInterval(f,1000);
 }
 function showReady(){
   const last=+new Date(st.last_start);
-  view(`<div class="card center"><div class="kicker">¡Ya empezó!</div><h2>Bloque I</h2>
-    <p>40 preguntas · 40 minutos<br><span class="mut small">Cirugía, Medicina Interna y Salud Pública</span></p>
-    <p class="mut small">El reloj arranca cuando tocás el botón. Si se te corta internet, volvé a entrar: tus respuestas quedan guardadas en este celular y el reloj sigue corriendo.</p>
-    <button class="btn" id="bGo">Empezar el Bloque I</button>
-    <p class="small mut" style="margin-top:12px">Podés empezar hasta dentro de <b id="cl"></b></p></div>`);
-  const f=()=>{const r=last-now();if(r<=0){stopTick();route();return}$('cl').textContent=mmss(r)};f();tick=setInterval(f,1000);
+  view(`<div class="card hero ready"><div class="kicker">¡Ya empezó! · En vivo</div><div class="rb">Bloque I</div>
+    <div class="meta"><span>40 preguntas</span><span>40 minutos</span><span>CIR · MI · SP</span></div>
+    <button class="btn go1" id="bGo">Empezar el Bloque I →</button>
+    <p class="lim">Tenés <b id="cl"></b> para empezar</p>
+    <p class="small" style="color:rgba(255,255,255,.7);margin:10px 0 0">El reloj arranca cuando tocás el botón. Si se te corta internet, volvé a entrar: tus respuestas quedan guardadas y el reloj sigue corriendo.</p></div>`);
+  const f=()=>{const r=last-now();if(r<=0){stopTick();route();return}const m=Math.floor(r/6e4),sx=Math.floor(r%6e4/1e3);$('cl').textContent=(m?m+' min ':'')+sx+' s'};f();tick=setInterval(f,1000);
   $('bGo').onclick=()=>{$('bGo').disabled=true;startBlock(1)};
 }
-function showClosed(t){view(`<div class="card center"><h2>Simulacro cerrado</h2><p class="mut">${esc(t)}</p><a class="btn" style="text-decoration:none" href="index.html">Ir a AranduMed</a></div>`)}
+async function showClosed(t){await loadPaid();view(`<div class="card center"><h2>Simulacro cerrado</h2><p class="mut">${esc(t)}</p><a class="btn sec" style="text-decoration:none" href="index.html">Ir a AranduMed</a></div>`+(paidPlan?'':offerCard('closed')));offerTick()}
 
 /* ---------- Bloques ---------- */
 const lsKey=b=>'sim:'+SIM+':'+(user&&user.id)+':b'+b;
@@ -366,14 +636,14 @@ async function startBlock(b){
   $('nav').classList.remove('hidden');
   $('bPrev').onclick=()=>{if(exam.i>0){exam.i--;renderQ()}};
   $('bNext').onclick=()=>{if(exam.i<exam.qs.length-1){exam.i++;renderQ()}else confirmSubmit()};
-  const f=()=>{const left=exam.deadline-now();const el=$('tm');if(el){el.textContent=mmss(left);el.className='timer'+(left<60e3?' crit':left<5*60e3?' low':'')}
+  const f=()=>{const left=exam.deadline-now();const el=$('tm');if(el){el.textContent=mmss(left);const w=$('tmw');if(w)w.className='timer sw'+(left<60e3?' crit':left<5*60e3?' low':'')}
     if(left<=0){stopTick();submit(true)}};
   f();tick=setInterval(f,500);
 }
 function renderQ(){
   const {b,qs,ans,i}=exam,q=qs[i],n=Object.keys(ans).length;
   const opts=(q.o||[]).map((t,k)=>t==null?'':`<button class="opt${ans[q.pos]===k?' on':''}" data-k="${k}"><span class="l">${'ABCDE'[k]}</span><span>${esc(t)}</span></button>`).join('');
-  $('view').innerHTML=`<div class="bar"><div><b>Bloque ${b===1?'I':'II'}</b> <span class="prog">· ${n}/${qs.length} respondidas</span></div><div class="timer" id="tm"></div></div>
+  $('view').innerHTML=`<div class="bar"><div><b>Bloque ${b===1?'I':'II'}</b> <span class="prog">· ${n}/${qs.length} respondidas</span></div><div class="timer sw" id="tmw"><svg class="swi static" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1.5" width="4" height="2.6" rx="1" fill="currentColor"/><path d="M18.2 5.6l1.3-1.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="13.5" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g class="hand"><path d="M12 13.5V8.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/></svg><span id="tm"></span></div></div>
    <div class="card"><div class="qarea" style="color:var(--${String(q.area).toLowerCase()})">${esc(AREAS[q.area]||q.area)} · Pregunta ${i+1} de ${qs.length}</div>
    <div class="qtext">${esc(q.q)}</div>${opts}</div>
    <div class="card"><div class="small mut" style="margin-bottom:8px">Ir a la pregunta</div><div class="grid">${qs.map((x,k)=>`<button class="${ans[x.pos]!=null?'ans':''}${k===i?' cur':''}" data-g="${k}">${k+1}</button>`).join('')}</div>
@@ -406,16 +676,54 @@ async function submit(auto){
   $('view').innerHTML='<div class="card center"><h2>No pudimos enviar tus respuestas</h2><p class="mut">Revisá tu conexión y tocá el botón. Tenés unos minutos de tolerancia.</p><button class="btn" id="bRe">Enviar de nuevo</button></div>';
   $('bRe').onclick=()=>submit(auto);
 }
-function showBreak(){
+async function showBreak(){await loadPaid();
   const ends=+new Date(st.break_ends_at);
   view(`<div class="card center"><div class="kicker">Bloque I entregado <svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Descanso opcional</h2>
     <p class="mut">Podés empezar el Bloque II cuando quieras. Si no lo iniciás, el reloj del Bloque II arranca solo en:</p>
-    <div class="big" id="cd" style="margin:10px 0"></div>
+    <div class="big sw" style="margin:10px 0"><svg class="swi" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1.5" width="4" height="2.6" rx="1" fill="currentColor"/><path d="M18.2 5.6l1.3-1.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="13.5" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g class="hand"><path d="M12 13.5V8.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/></svg><span id="cd"></span></div>
     <p>Bloque II: 30 preguntas · 30 minutos<br><span class="mut small">Pediatría y Gineco-Obstetricia</span></p>
-    <button class="btn" id="bGo">Empezar el Bloque II ahora</button></div>`);
-  const f=()=>{const r=ends-now();if(r<=0){stopTick();startBlock(2);return}$('cd').textContent=mmss(r)};f();tick=setInterval(f,1000);
+    <button class="btn" id="bGo">Empezar el Bloque II ahora</button></div>`+(paidPlan?'':offerCard('break')));
+  const f=()=>{const r=ends-now();if(r<=0){stopTick();startBlock(2);return}$('cd').textContent=mmss(r)};f();offerTick();tick=setInterval(f,1000);
   $('bGo').onclick=()=>{$('bGo').disabled=true;startBlock(2)};
 }
+
+
+/* ---------- Oferta Plan Completo (pausa y resultado) ---------- */
+let paidPlan=null,hadTrial=false;
+async function loadPaid(){if(paidPlan!==null||!user)return paidPlan;
+  try{const {data}=await sb.from('profiles').select('access_until,trial_started').eq('id',user.id).maybeSingle();hadTrial=!!(data&&data.trial_started);
+    paidPlan=!!(data&&data.access_until&&+new Date(data.access_until)-Date.now()>30*864e5)}catch(_){paidPlan=false}
+  return paidPlan}
+function offerCard(kind,weak){
+  const brk=kind==='break',cls=kind==='closed';
+  const msg=cls?'Hola, me perdí el Simulacro Nacional y quiero el Plan Completo a Gs. 240.000.':brk?'Hola, estoy en el Simulacro Nacional y quiero el Plan Completo a Gs. 240.000.':'Hola, terminé el Simulacro Nacional y quiero el Plan Completo a Gs. 240.000.';
+  const tag=cls?'Tu revancha':brk?'Mientras descansás':'Tu próximo paso';
+  const title=cls?'Te lo perdiste, pero <em>la CONAREM no espera</em>':brk?'Así se siente <em>la CONAREM</em>':(weak?'Reforzá <em>'+esc(weak)+'</em>':'Convertí este resultado en <em>tu ventaja</em>');
+  const lead=cls?'Entrená con simulacros ilimitados, con el mismo formato y reloj.':brk?'Llegá al examen habiendo resuelto cientos de preguntas como estas.':(weak&&QN[weak]?QN[weak]+' preguntas de '+esc(weak)+' te esperan en el banco, todas comentadas.':'Entrená pregunta por pregunta hasta el día del examen.');
+  const wa='<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3.5A12.4 12.4 0 0 0 5.4 22.3L3.7 28.6l6.5-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.6c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26.1zm5.7-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.7.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.3.2-1.5l-.5-.3z"/></svg>';
+  return `<div class="offer${kind==='result'?' anim':''}" style="${kind==='result'?'animation-delay:1.4s':''}"><div class="in">
+    <span class="tag">${tag}</span>
+    <h3>${title}</h3><p class="lead">${lead}</p>
+    <div class="proof"><span class="av"><i style="background:#3AA585"></i><i style="background:#E2C68A"></i><i style="background:#7BCDB8"></i></span>Más de 140 estudiantes y médicos ya entrenan con AranduMed</div>
+    <ul><li>+1.600 preguntas de la CONAREM 2016–2026, comentadas</li><li>Simulacros ilimitados y plan diario hasta el examen</li></ul>
+    <div class="price"><div><b><span>Gs.</span>240.000</b><small>Plan Completo · Black November</small><div class="pday">${perDay()}</div></div></div>
+    <div class="urg"><span class="offcd">Termina el 30/11</span></div>
+    <a class="go" href="https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" onclick="offerClick('${kind}')">${wa}Quiero el Plan Completo</a>
+    <p class="pay">Coordinás el pago y la activación por WhatsApp${brk?' · se abre en otra pestaña, tu simulacro sigue acá':''}</p>
+  </div></div>`}
+function countScore(){const e=$('scN');if(!e)return;const v=+e.dataset.v;if(!v||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),D=1200;const f=t=>{const k=Math.min(1,(t-t0)/D),x=1-Math.pow(1-k,3);e.textContent=Math.round(v*x);if(k<1)requestAnimationFrame(f)};e.textContent='0';requestAnimationFrame(f);document.querySelectorAll('.rep .rbar i').forEach((b,i)=>b.style.animationDelay=(.3+i*.12)+'s')}
+function scoreMood(v){if(v==null||v==='')return'';v=+v;const m=v>=85?['🏆','¡Nivel podio!']:v>=70?['🔥','¡Muy buen nivel!']:v>=60?['💪','Vas por buen camino']:v>=50?['📈','Hay base: ahora a sumar puntos']:['🎯','Este es tu punto de partida'];return `<div class="mood"><span class="emo">${m[0]}</span>${m[1]}</div>`}
+function perDay(){const ex=new Date('2027-03-07T08:00:00-03:00'),d=Math.max(1,Math.ceil((ex-Date.now())/864e5)),v=Math.ceil(240000/d/100)*100;return 'Menos de Gs. '+v.toLocaleString('es-PY')+' por día hasta el examen'}
+const QN={'Cirugía':356,'Medicina Interna':353,'Gineco-Obstetricia':338,'Pediatría':325,'Salud Pública':244};
+function offerClick(k){try{const sid=(user&&user.id)||('simanon'+Date.now().toString(36));sb.rpc('track',{p_ev:'buy',p_src:'simulacro',p_sid:sid,p_info:'sim1_'+k}).then(()=>{},()=>{})}catch(_){}}
+function offerTick(){const end=+new Date('2026-11-30T23:59:00-03:00'),r=end-Date.now();
+  const h=Math.max(0,Math.floor(r/36e5)),m=Math.max(0,Math.floor(r%36e5/6e4)),sec=Math.max(0,Math.floor(r%6e4/1e3)),p2=x=>String(x).padStart(2,'0');
+  document.querySelectorAll('.offcd').forEach(e=>{
+    if(r<=0){e.textContent='Oferta finalizada';return}
+    if(!e.dataset.b){e.dataset.b=1;e.innerHTML=SWI+'<span class="fl-l">Termina en</span><b class="swd"></b>'}
+    e.querySelector('.swd').textContent=p2(h)+':'+p2(m)+':'+p2(sec)})}
+const SWI='<svg class="swi" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1.5" width="4" height="2.6" rx="1" fill="currentColor"/><path d="M18.2 5.6l1.3-1.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="13.5" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g class="hand"><path d="M12 13.5V8.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/></svg>';
+setInterval(offerTick,1000);
 
 /* ---------- Resultados ---------- */
 async function showResults(){
@@ -425,19 +733,34 @@ async function showResults(){
   const areas=['CIR','MI','SP','PED','GO'].filter(a=>ba[a]).map(a=>{const x=ba[a],p=Math.round(x.ok/x.total*100);
     return `<div class="ar"><span>${AREAS[a]}</span><div class="track"><i style="width:${p}%;background:var(--${a.toLowerCase()})"></i></div><b style="text-align:right">${x.ok}/${x.total}</b></div>`}).join('');
   const reviewAt=+new Date((st&&st.review_at)||0);
+  await loadPaid();const wk=['CIR','MI','SP','PED','GO'].filter(a=>ba[a]&&ba[a].total).sort((x,y)=>ba[x].ok/ba[x].total-ba[y].ok/ba[y].total)[0];const weak=wk?AREAS[wk]:'';
+  const AK=['CIR','MI','SP','PED','GO'].filter(a=>ba[a]&&ba[a].total);
+  const pc=a=>Math.round(ba[a].ok/ba[a].total*100);
+  const lvl=p=>p>=70?['f','FUERTE','linear-gradient(90deg,#10B981,#34D399)']:p>=50?['m','EN CAMINO','#94A3B8']:['r','A REFORZAR','linear-gradient(90deg,#F43F5E,#FB7185)'];
+  const tOk=AK.reduce((n,a)=>n+ba[a].ok,0),tAll=AK.reduce((n,a)=>n+ba[a].total,0);
+  const best=AK.slice().sort((x,y)=>pc(y)-pc(x))[0];
+  const beat=(me.pos&&rk&&rk.participants>1)?Math.round((rk.participants-me.pos)/(rk.participants-1)*100):null;
+  const rows=AK.map(a=>{const p=pc(a),l=lvl(p);return `<div class="rrow"><span>${esc(AREAS[a])}<span class="lv ${l[0]}">${l[1]}</span></span><b>${ba[a].ok}/${ba[a].total} · ${p}%</b><div class="rbar"><i style="width:${p}%;background:${l[2]}"></i></div></div>`}).join('');
+  const reportHTML=AK.length?`<div class="card rep"><h3>Tu informe de desempeño</h3><p class="sub">Simulacro Nacional #1 · ${tAll} preguntas corregidas</p>
+    <div class="kpis"><div class="kpi"><b>${tOk}/${tAll}</b><span>Correctas</span></div><div class="kpi"><b>${me.pos?'#'+me.pos:'—'}</b><span>Puesto</span></div><div class="kpi"><b>${beat!=null?beat+'%':'—'}</b><span>Superaste</span></div></div>
+    ${rows}
+    <div class="diag">${best&&AK.length>1?'Tu fuerte es <b>'+esc(AREAS[best])+'</b> ('+pc(best)+'%). ':''}${weak?'Donde más puntos podés sumar es <b>'+esc(weak)+'</b>: ahí está tu margen de mejora para la CONAREM.':''}</div></div>`
+    :`<div class="card"><h3>Por materia</h3><div class="areas">${areas||'<span class="mut">—</span>'}</div></div>`;
+
   const top=(rk&&rk.top||[]).map(r=>`<div class="rk${me.pos===r.pos?' me':''}"><span>#${r.pos} · ${esc(r.alias)}</span><b>${r.score}</b></div>`).join('');
   const share=`¡Hice el Simulacro Nacional de AranduMed! Saqué ${me.score??'-'}/100 y quedé en el puesto ${me.pos??'-'} de ${rk?rk.participants:'-'} 💪 ${location.origin+location.pathname}`;
-  view(`<div class="card hero center"><div class="kicker">Tu resultado</div><div class="score">${me.score??st.score??'-'}<span style="font-size:1.2rem;color:rgba(255,255,255,.7)">/100</span></div>
-     <p>${me.pos?'Puesto <b>#'+me.pos+'</b> de '+rk.participants+' participantes hasta ahora':''}</p>
+  view(`<div class="card hero res center"><div class="kicker">Tu resultado</div><div class="score"><span id="scN" data-v="${me.score??st.score??''}">${me.score??st.score??'-'}</span><span style="font-size:1.2rem;color:rgba(255,255,255,.7)">/100</span></div>
+     ${scoreMood(me.score??st.score)}<p>${me.pos?'Puesto <b>#'+me.pos+'</b> de '+rk.participants+' participantes hasta ahora':''}</p>
      <p class="small">El ranking se actualiza a medida que terminan los demás. El oficial se publica al cierre.</p></div>
-    <div class="card"><h3>Por materia</h3><div class="areas">${areas||'<span class="mut">—</span>'}</div></div>
+    ${reportHTML}
+    ${paidPlan?'':offerCard('result',weak)}
     <div class="card"><h3>Ranking nacional</h3>${top||'<p class="mut">Todavía no hay resultados.</p>'}</div>
     <div class="card" id="rvBox"><h3>Corrección con explicaciones</h3>
       ${now()>=reviewAt?'<button class="btn" id="bRv">Ver la corrección</button>':'<p class="mut small">Se habilita cuando terminan todos, a las '+hhmm(reviewAt)+'.</p><p class="big center" id="cd" style="font-size:1.6rem"></p>'}</div>
-    ${trialCard()}
-    <a class="btn sec" style="text-decoration:none;text-align:center" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Compartir mi resultado por WhatsApp</a>
-    <a class="btn sec" style="text-decoration:none;text-align:center" href="https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent('Hola, hice el Simulacro Nacional y quiero información de los planes de AranduMed.')}" target="_blank" rel="noopener">Quiero seguir preparándome con AranduMed</a>`);
-  bindTrial();
+    ${(paidPlan||hadTrial)?'':trialCard()}
+    <a class="share-link" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Compartir mi resultado por WhatsApp</a>
+    ${paidPlan?`<a class="btn sec" style="text-decoration:none;text-align:center" href="https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent('Hola, hice el Simulacro Nacional.')}" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>`:''}`);countScore();
+  bindTrial();offerTick();
   if($('bRv'))$('bRv').onclick=loadReview;
   else{const f=()=>{const r=reviewAt-now();if(r<=0){stopTick();showResults();return}if($('cd'))$('cd').textContent=mmss(r)};f();tick=setInterval(f,1000)}
 }
