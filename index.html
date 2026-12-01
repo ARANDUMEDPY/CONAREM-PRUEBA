@@ -1193,6 +1193,29 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .seqgo{align-self:stretch;justify-content:center;margin-top:6px;background:color-mix(in srgb,#FFC94A 14%,var(--surface));border:1.5px solid color-mix(in srgb,#FFC94A 60%,transparent);color:var(--fg);animation:oxIn .4s 1.2s ease both}
 .card.seq.s2 .key{animation:oxIn .4s ease both}
 @media (prefers-reduced-motion:reduce){.card.seq .opt .ox,.seqgo,.card.seq.s2 .key{animation:none}}
+
+/* ===== Opciones respondidas: diseño nuevo ===== */
+.opts.ansd{gap:8px}
+.opts.ansd .opt{align-items:flex-start;padding:12px!important;border-radius:14px;box-shadow:none!important;background:transparent;border:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.opts.ansd .opt::after{content:none!important}
+.opts.ansd .fx-ck{display:none}
+.opts.ansd .opt .l{margin-top:1px}
+.opts.ansd .opt .ot{gap:7px}
+.opts.ansd .opt .otx{font-weight:600;line-height:1.4}
+.opts.ansd .opt:not(.right):not(.wrong) .otx{font-weight:500;color:color-mix(in srgb,var(--fg) 78%,var(--muted))}
+.opts.ansd .opt:not(.right):not(.wrong) .l{background:transparent;color:var(--muted);border-color:color-mix(in srgb,var(--line) 90%,transparent)}
+.ost{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
+.ost.ok{color:#04261c;background:var(--ok)}
+.ost.bad{color:#2a0606;background:var(--bad)}
+.opts.ansd .opt.right{background:linear-gradient(160deg,color-mix(in srgb,var(--ok) 16%,var(--surface)),color-mix(in srgb,var(--ok) 6%,var(--surface)));border:1.5px solid color-mix(in srgb,var(--ok) 70%,transparent)}
+.opts.ansd .opt.wrong{background:linear-gradient(160deg,color-mix(in srgb,var(--bad) 14%,var(--surface)),color-mix(in srgb,var(--bad) 5%,var(--surface)));border:1.5px solid color-mix(in srgb,var(--bad) 65%,transparent)}
+.opts.ansd .opt .ox{border-top:0;padding:0;font-size:.86rem;line-height:1.55;color:var(--muted)}
+.opts.ansd .opt.right .ox,.opts.ansd .opt.wrong .ox{padding:9px 11px;border-radius:10px;color:var(--fg);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.opts.ansd .opt.right .ox{border-left:3px solid var(--ok)}
+.opts.ansd .opt.wrong .ox{border-left:3px solid var(--bad)}
+html:not([data-theme=dark]) .opts.ansd .opt.right .ox,html:not([data-theme=dark]) .opts.ansd .opt.wrong .ox{background:rgba(255,255,255,.75)}
+.card.seq .opts.ansd .opt .ost{animation:oxIn .3s ease both}
+html:not([data-theme=dark]) .ost{color:#fff}
 </style>
 </head>
 <body>
@@ -1576,8 +1599,9 @@ function qCard(q,chosen,onPick,idx,total,tag){
   h+='</div><p class="stem">'+rich(q.q)+'</p>'+(q.img?'<figure class="qfig"><img src="'+esc(q.img)+'" alt="'+esc(q.imgAlt||'Imagen de la pregunta')+'" loading="lazy"></figure>':'')+(answered?'<div class="verd '+(chosen===q.a?'ok':'bad')+'">'+(chosen===q.a?'✓ Correcto':'✗ Incorrecto · la respuesta es '+L[q.a])+'</div>':'')+'<div class="opts'+(answered&&chosen===q.a&&!onPick&&!q.w?' okc':'')+(answered?' ansd':'')+'">';
   q.o.forEach((o,i)=>{
     let cls='opt';if(answered){if(i===q.a)cls+=' right';else if(i===chosen)cls+=' wrong'}
-    const ox=!answered?'':i===q.a?(q.x||q.e?'<span class="ox">'+rich(q.x||q.e)+'</span>':''):(q.w&&q.w[i]?'<span class="ox">'+(i===chosen?'<b class="oxm">Tu respuesta · </b>':'')+rich(q.w[i])+'</span>':'');
-    h+='<button class="'+cls+'" data-i="'+i+'"'+(answered?' disabled':'')+'><span class="l">'+L[i]+'</span><span class="ot"><span class="otx">'+rich(o)+'</span>'+ox+'</span></button>';
+    const ox=!answered?'':i===q.a?(q.x||q.e?'<span class="ox">'+rich(q.x||q.e)+'</span>':''):(q.w&&q.w[i]?'<span class="ox">'+rich(q.w[i])+'</span>':'');
+    const ost=!answered?'':i===q.a?'<span class="ost ok">✓ Respuesta correcta</span>':i===chosen?'<span class="ost bad">✕ Tu respuesta</span>':'';
+    h+='<button class="'+cls+'" data-i="'+i+'"'+(answered?' disabled':'')+'><span class="l">'+L[i]+'</span><span class="ot">'+ost+'<span class="otx">'+rich(o)+'</span>'+ox+'</span></button>';
   });
   h+='</div>';
   if(answered){
@@ -2005,7 +2029,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-h';let nlog=0;
+const VER='2026.12.01-i';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
