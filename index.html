@@ -991,7 +991,6 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
 <button class="themebtn" id="themeBtn" type="button"></button>
 <div class="gate" id="gate">
 <a class="loginbtn" href="#acceso" data-go="login">Iniciar sesión</a>
-<div class="simcta" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:56px 0 14px;padding:14px 18px;border-radius:16px;background:radial-gradient(500px 220px at 100% 0%,#1d9a84,#0F7A66 45%,#0B4D44);border:1.5px solid #FFC94A"><div><div style="font:800 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#FFC94A">Domingo 29/11 · 17:00 hs · Gratis</div><div style="font:800 1.12rem var(--display,var(--body));color:#fff">Simulacro Nacional #1</div></div><a class="btn buy" href="simulacro.html" style="text-decoration:none">Regístrate gratis →</a></div>
   <div class="doors" id="doors">
   <a class="door d-banco" href="#landing" data-nv="landing"><span class="dr-k">Banco CONAREM</span><b>+1.600 preguntas<br><em>de la CONAREM</em></b><span class="dr-s">Comentadas, simulacro real y tu puesto estimado.</span><span class="dr-go">Ver banco →</span><span class="dr-ph"><img src="img/app-shot.jpg" alt="" width="390" height="780"></span></a>
   <a class="door d-una" href="#una" data-nv="una"><span class="dr-k">Banco FCM-UNA</span><b>Examen Único<br><em>de Residencias</em></b><span class="dr-s">Exámenes 2021 a 2026, todos comentados.</span><span class="dr-go">Ver banco UNA →</span><span class="dr-seal" aria-hidden="true">FCM<small>UNA</small></span></a>
@@ -1767,7 +1766,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.11.29-c';let nlog=0;
+const VER='2026.12.01-a';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
