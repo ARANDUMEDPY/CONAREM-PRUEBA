@@ -430,7 +430,7 @@ function renderRes(){try{renderTraffic()}catch(e){}try{loadCls()}catch(e){}const
 const hm=m=>{m=m||0;return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 
 /* ---------- Atención ---------- */
-function mNoAct(){return '¡Hola! 👋 Vimos que te registraste en AranduMed. Te falta un solo paso: entrá con tu correo en '+SITE+' y tocá «Empezar mis 50 preguntas gratis». Tenés 50 preguntas reales de 2025 y 2026 comentadas, sin vencimiento, los simulacros y tu puesto estimado. ¡Cualquier duda, escribinos por acá!'}
+function mNoAct(){return '¡Hola! 👋 Vimos que te registraste en AranduMed. Te falta un solo paso: entrá con tu correo en '+SITE+' y tocá «Empezar mis 50 preguntas gratis». Tenés 50 preguntas de 2025 y 2026 comentadas, sin vencimiento, los simulacros y tu puesto estimado. ¡Cualquier duda, escribinos por acá!'}
 function mEnds(){const p=priceNow();return '¡Hola! 🔥 Vemos que venís aprovechando tu prueba gratis de AranduMed. Si te está sirviendo, podés seguir con el plan Completo (hasta el examen) a '+gs(p.full)+(p.note?' — '+p.note:'')+', y mantenés todo tu progreso. ¿Te paso los datos para pagar?'}
 function mEnded(){const p=priceNow();return '¡Hola! 🎓 Terminaste tus 50 preguntas gratis en AranduMed. ¿Qué te pareció? Tu progreso sigue guardado: si querés seguir con las más de 1.500 restantes, el plan Completo está a '+gs(p.full)+(p.note?' ('+p.note+')':'')+'. ¿Te paso los datos para pagar?'}
 function waBtn(p,fn){if(!p.whatsapp||!p.wa_optin)return '';return '<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/'+p.whatsapp+'?text='+encodeURIComponent(fn())+'">WhatsApp</a>'}

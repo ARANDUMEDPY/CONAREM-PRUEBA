@@ -563,7 +563,7 @@ function showRegister(){
     try{await rpc('sim_register',{p_sim:SIM,p_alias:$('al').value.trim(),p_whatsapp:wa});justReg=true;route()}
     catch(e){m.textContent=errText(e);$('bReg').disabled=false}};
 }
-function trialCard(){return `<div class="card trialsh" style="border:1.5px solid #FFC94A;background:linear-gradient(135deg,#0F7A66,#0B4D44)"><span class="pill">Banco de preguntas</span><h3 style="margin:10px 0 6px">Seguí practicando con la CONAREM</h3><p class="small" style="color:rgba(255,255,255,.9)">Ya tenés tu cuenta: tocá y activamos tu prueba de 50 preguntas reales de 2025 y 2026, comentadas, con simulacro y tu puesto estimado. Sin tarjeta y sin vencimiento.</p><a class="btn" style="text-decoration:none;text-align:center;display:block;margin-top:12px" href="index.html" id="bTrialSim">Probar 50 preguntas gratis →</a><p class="small" id="trSimMsg" style="margin-top:8px"></p></div>`}
+function trialCard(){return `<div class="card trialsh" style="border:1.5px solid #FFC94A;background:linear-gradient(135deg,#0F7A66,#0B4D44)"><span class="pill">Banco de preguntas</span><h3 style="margin:10px 0 6px">Seguí practicando con la CONAREM</h3><p class="small" style="color:rgba(255,255,255,.9)">Ya tenés tu cuenta: tocá y activamos tu prueba de 50 preguntas de 2025 y 2026, comentadas, con simulacro y tu puesto estimado. Sin tarjeta y sin vencimiento.</p><a class="btn" style="text-decoration:none;text-align:center;display:block;margin-top:12px" href="index.html" id="bTrialSim">Probar 50 preguntas gratis →</a><p class="small" id="trSimMsg" style="margin-top:8px"></p></div>`}
 let justReg=false;
 function bindTrial(){
   const bt=$('bTrialSim');if(bt)bt.onclick=e=>{e.preventDefault();startTrial(bt)};
