@@ -191,3 +191,9 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- ---------- Códigos de acceso por banco (2026-11-29) ----------
 -- access_codes.bank in ('CONAREM','FCM','SMI','SCG','CARRERA'); redeem_code_v2(p_code) -> {bank, until};
 -- redeem_code(p_code) queda como envoltorio; admin_create_codes(p_n,p_days,p_note,p_bank). Ver migración access_codes_por_banco.
+
+-- ---------- Prueba gratis de 50 preguntas (2026-12-01) ----------
+-- trial_set(qid): 50 preguntas fijas (10 por especialidad, 2025-2026). profiles.trial_active marca la prueba.
+-- trg_trial_guard: cualquier cambio de access_until fuera de start_trial/admin_activate_trial apaga trial_active.
+-- trial_limited() = trial_active; políticas de questions: en prueba solo se leen las del trial_set; FCM solo con has_fcm().
+-- start_trial / admin_activate_trial: acceso hasta el examen (07/03/2027) con trial_active = true. Ver migración prueba_50_preguntas.

@@ -563,7 +563,7 @@ function showRegister(){
     try{await rpc('sim_register',{p_sim:SIM,p_alias:$('al').value.trim(),p_whatsapp:wa});justReg=true;route()}
     catch(e){m.textContent=errText(e);$('bReg').disabled=false}};
 }
-function trialCard(){return `<div class="card trialsh" style="border:1.5px solid #FFC94A;background:linear-gradient(135deg,#0F7A66,#0B4D44)"><span class="pill">Banco de preguntas</span><h3 style="margin:10px 0 6px">Seguí practicando con la CONAREM</h3><p class="small" style="color:rgba(255,255,255,.9)">Ya tenés tu cuenta: tocá y activamos tu prueba de 3 días con los exámenes 2025 y 2026 completos y comentados, los simulacros y tu puesto estimado. Sin tarjeta.</p><a class="btn" style="text-decoration:none;text-align:center;display:block;margin-top:12px" href="index.html" id="bTrialSim">Probar el banco 3 días gratis →</a><p class="small" id="trSimMsg" style="margin-top:8px"></p></div>`}
+function trialCard(){return `<div class="card trialsh" style="border:1.5px solid #FFC94A;background:linear-gradient(135deg,#0F7A66,#0B4D44)"><span class="pill">Banco de preguntas</span><h3 style="margin:10px 0 6px">Seguí practicando con la CONAREM</h3><p class="small" style="color:rgba(255,255,255,.9)">Ya tenés tu cuenta: tocá y activamos tu prueba de 50 preguntas reales de 2025 y 2026, comentadas, con simulacro y tu puesto estimado. Sin tarjeta y sin vencimiento.</p><a class="btn" style="text-decoration:none;text-align:center;display:block;margin-top:12px" href="index.html" id="bTrialSim">Probar 50 preguntas gratis →</a><p class="small" id="trSimMsg" style="margin-top:8px"></p></div>`}
 let justReg=false;
 function bindTrial(){
   const bt=$('bTrialSim');if(bt)bt.onclick=e=>{e.preventDefault();startTrial(bt)};
@@ -583,7 +583,7 @@ function invite(){
   const d=document.createElement('div');d.className='inv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','invT');
   d.innerHTML='<div class="inv-c"><button type="button" class="inv-x" aria-label="Cerrar">×</button>'
    +'<div class="inv-ok"><i>'+ck+'</i><div><b>¡Listo, estás inscripto!</b><small>'+esc((x=>x.charAt(0).toUpperCase()+x.slice(1))(fmtDate(st.starts_at)))+'. Te esperamos.</small></div></div>'
-   +'<div class="inv-box"><span class="pill" style="margin:0">Mientras esperás el domingo</span><h3 id="invT" aria-label="Probá el banco 3 días gratis"><span class="tx"></span><span class="cur" aria-hidden="true"></span></h3>'
+   +'<div class="inv-box"><span class="pill" style="margin:0">Mientras esperás el domingo</span><h3 id="invT" aria-label="Probá 50 preguntas gratis"><span class="tx"></span><span class="cur" aria-hidden="true"></span></h3>'
    +'<p class="small" style="margin:0;color:rgba(255,255,255,.9)">Llegá al simulacro con ritmo de examen. Ya tenés tu cuenta: activamos la prueba con un toque.</p>'
    +'<ul>'+items.map((t,i)=>'<li style="animation-delay:'+(1.9+i*.18)+'s">'+ck+'<span>'+t+'</span></li>').join('')+'</ul>'
    +'<a class="btn" href="index.html" id="bInvTrial" style="text-decoration:none;text-align:center">Activar mi prueba gratis →</a></div>'
@@ -593,7 +593,7 @@ function invite(){
   d.querySelector('.inv-x').onclick=close;d.querySelector('.inv-no').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});document.addEventListener('keydown',esc_);
   const b=$('bInvTrial');b.onclick=e=>{e.preventDefault();startTrial(b)};
   /* título que se escribe solo */
-  const T='Probá el banco 3 días gratis',tx=d.querySelector('.tx');
+  const T='Probá 50 preguntas gratis',tx=d.querySelector('.tx');
   if(RM){tx.textContent=T}else{let i=0;setTimeout(function w(){tx.textContent=T.slice(0,++i);if(i<T.length)setTimeout(w,38)},1100)}
   try{const c=d.querySelector('.inv-c');c.tabIndex=-1;c.style.outline='none';c.focus({preventScroll:true})}catch(_){}
   /* chispas desde el check */
