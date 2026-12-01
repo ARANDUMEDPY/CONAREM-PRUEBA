@@ -998,7 +998,8 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
  header .topbar h1{font-size:1.35rem}
  body:has(#app:not([hidden])) .themebtn{width:36px;height:36px;padding:0;top:32px;right:16px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
  body:has(#app:not([hidden])) .themebtn .tl{display:none}
- body:has(#app:not([hidden])) header .topbar .tbr{margin-right:44px}
+ body:has(#app:not([hidden])) header .topbar .tbr{margin-right:88px}
+ body:has(#app:not([hidden])) .fsbtn{display:inline-flex}
  header .count{margin-top:8px}header .count>div{padding:7px 12px}header .count b{font-size:1.05rem}header .count span{font-size:.62rem}
  /* base */
  #view .card{padding:16px;border-radius:16px}
@@ -1216,11 +1217,17 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
 html:not([data-theme=dark]) .opts.ansd .opt.right .ox,html:not([data-theme=dark]) .opts.ansd .opt.wrong .ox{background:rgba(255,255,255,.75)}
 .card.seq .opts.ansd .opt .ost{animation:oxIn .3s ease both}
 html:not([data-theme=dark]) .ost{color:#fff}
+
+/* ===== Botón «Aa» de tamaño de letra (celular, dentro de la app) ===== */
+.fsbtn{display:none;position:absolute;top:32px;right:60px;z-index:30;width:36px;height:36px;padding:0;align-items:baseline;justify-content:center;gap:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:800 1rem/36px var(--body);cursor:pointer}
+.fsbtn .a1{font-size:1.05rem}.fsbtn .a2{font-size:.78rem}
+.fsbtn:active{transform:scale(.94)}
+@media (min-width:561px){body:has(#app:not([hidden])) .fsbtn{display:none}}
 </style>
 </head>
 <body>
 
-<button class="themebtn" id="themeBtn" type="button"></button>
+<button class="themebtn" id="themeBtn" type="button"></button><button class="fsbtn" id="fsBtn" type="button" aria-label="Tamaño de letra" title="Tamaño de letra"><span class="a1">A</span><span class="a2">a</span></button>
 <div class="gate" id="gate">
 <a class="loginbtn" href="#acceso" data-go="login">Iniciar sesión</a>
   <div class="tophero" id="topHero">
@@ -1992,7 +1999,7 @@ function fsOpen(){let o=document.getElementById('masSheet');if(o)o.remove();o=do
   o.innerHTML='<div class="ms-dim" data-x></div><div class="ms-sh fs-sh"><div class="ms-grab" data-x></div><h3>Tamaño de letra</h3><p>Se aplica a toda la app en este dispositivo.</p><div class="fs-seg"></div><button type="button" class="btn fs-ok" data-x>Listo</button></div>';draw();
   o.onclick=e=>{const b=e.target.closest('[data-fs]');if(b){fsSet(b.dataset.fs);draw();return}if(e.target.closest('[data-x]'))o.remove()};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('show'))}
 function masOpen(){let o=document.getElementById('masSheet');if(o){o.remove();return}o=document.createElement('div');o.id='masSheet';o.setAttribute('role','dialog');o.setAttribute('aria-label','Más secciones');const it=[['sim','Simulacro','140 preguntas con reloj, como el día del examen',document.querySelector('#tab-sim svg')],['prog','Mi centro','Tu avance, puesto estimado y ranking',document.querySelector('#tab-prog svg')],['res','Resúmenes','Lo más preguntado de cada tema y los PDF',document.querySelector('#tab-res svg')],['err','Errores','Repasá las que fallaste',document.querySelector('#tab-err svg')],['guia','Guía del examen','Fechas, documentos y reglas',document.querySelector('#sbGuia svg')],['fs','Tamaño de letra','Chica, normal o grande',document.querySelector('#sbFs svg')],['code','Tengo un código','Activá el banco de tu código: CONAREM, FCM-UNA o subespecialidad',document.querySelector('#sbCode svg')],['cta','Mi cuenta','Plan, cerrar sesión y más',document.querySelector('#sbCta svg')]];o.innerHTML='<div class="ms-dim" data-x></div><div class="ms-sh"><div class="ms-grab" data-x></div>'+it.map(([k,t,d,ic])=>'<button type="button" class="ms-it'+(view===k?' on':'')+'" data-k="'+k+'"><span class="ms-ic">'+(ic?ic.outerHTML:'')+'</span><span><b>'+t+'</b><small>'+d+'</small></span></button>').join('')+'</div>';o.onclick=e=>{if(e.target.closest('[data-x]')){o.remove();return}const b=e.target.closest('[data-k]');if(!b)return;o.remove();const k=b.dataset.k;if(k==='cta')toAcct();else if(k==='code')window.openCode();else if(k==='fs')fsOpen();else if(k==='fc')location.href='flashcards.html';else go(k);window.scrollTo(0,0)};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('show'))}
-document.querySelectorAll('#mainNav button').forEach(b=>{const t=b.querySelector('span');if(t&&!b.title)b.title=t.textContent});document.getElementById('tab-mas').onclick=masOpen;document.getElementById('sbGuia').onclick=()=>go('guia');document.getElementById('sbCta').onclick=toAcct;document.getElementById('sbCode').onclick=()=>window.openCode();document.getElementById('sbFs').onclick=()=>fsOpen();
+document.querySelectorAll('#mainNav button').forEach(b=>{const t=b.querySelector('span');if(t&&!b.title)b.title=t.textContent});document.getElementById('tab-mas').onclick=masOpen;document.getElementById('sbGuia').onclick=()=>go('guia');document.getElementById('sbCta').onclick=toAcct;document.getElementById('sbCode').onclick=()=>window.openCode();document.getElementById('sbFs').onclick=()=>fsOpen();document.getElementById('fsBtn').onclick=()=>fsOpen();
 {const col=document.getElementById('sbCol');const ap=m=>{document.documentElement.classList.toggle('sb-min',m);col.setAttribute('aria-label',m?'Expandir menú':'Contraer menú');col.querySelector('span').textContent=m?'Expandir menú':'Contraer menú'};let m0=false;try{m0=localStorage.getItem('am_sbmin')==='1'}catch(_){}ap(m0);col.onclick=()=>{const m=!document.documentElement.classList.contains('sb-min');ap(m);try{localStorage.setItem('am_sbmin',m?'1':'0')}catch(_){}}}
 document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;e.preventDefault();const id=b.dataset.save;S.saved=S.saved||{};if(S.saved[id])delete S.saved[id];else S.saved[id]=todayKey();persist();const on=!!S.saved[id];document.querySelectorAll('[data-save="'+id.replace(/"/g,'')+'"]').forEach(x=>{x.classList.toggle('on',on);x.textContent=x.closest('.mc-b')?(on?'★ Quitar de guardados':'☆ Guardar'):(on?'★ Guardado':'☆ Guardar')})});
 document.getElementById('tab-guia').onclick=()=>go('guia');
@@ -2029,7 +2036,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-i';let nlog=0;
+const VER='2026.12.01-j';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
