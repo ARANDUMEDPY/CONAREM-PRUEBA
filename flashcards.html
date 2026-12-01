@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flashcards · Arandú Med</title>
 <meta name="theme-color" content="#0B1318">
+<script>try{var fz={s:"90%",l:"112%"}[localStorage.getItem("am_fs")];if(fz)document.documentElement.style.fontSize=fz}catch(e){}</script>
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,6 +222,9 @@ body.cfg{overflow:hidden}
 .sheet .filters{flex-wrap:wrap;overflow:visible}
 .okb{font:inherit;background:var(--acc);color:var(--ink);border:0;border-radius:14px;padding:13px;font-weight:800;font-size:1rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+/* Igual que la app: botones de Mandú’a en una línea */
+.rb b{white-space:nowrap;font-size:.78rem}
+@media (max-width:380px){.rb .re{font-size:1.1rem}.rb b{font-size:.72rem}}
 </style>
 <style>.prc{display:grid;gap:10px;margin:14px 0 6px;text-align:left}.prc .pt{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "d p";gap:2px 12px;align-items:center;text-decoration:none;color:var(--fg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}.prc .pt.rec{border-color:var(--acc)}.prc .pn{grid-area:n;font-weight:800}.prc .pp{grid-area:p;font-weight:800;font-size:1.15rem;color:var(--acc)}.prc .pd{grid-area:d;font-size:.85rem;color:var(--mut)}</style></head>
 <body>
