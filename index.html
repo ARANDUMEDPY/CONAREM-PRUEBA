@@ -2,7 +2,7 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script>try{var fz={s:"90%",l:"112%"}[localStorage.getItem("am_fs")];if(fz)document.documentElement.style.fontSize=fz}catch(e){}</script>
+<script>try{var fz={s:"90%",l:"112%"}[localStorage.getItem("am_fs")||"s"];if(fz)document.documentElement.style.fontSize=fz}catch(e){}</script>
 <script>try{var th=localStorage.getItem("tema");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
 <meta name="theme-color" content="#0E161B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1164,6 +1164,16 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .tb-bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
 /* Portada en el celular: el bloque de abajo ya no repite el titular */
 @media (max-width:640px){.gate.lp .tophero~.hero{padding:0!important;margin:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important}.gate.lp .tophero~.hero>*{display:none!important}}
+
+/* ===== Respuesta: cada opción con su porqué ===== */
+.verd{margin:-4px 0 -4px;font-weight:800;font-size:1rem}.verd.ok{color:var(--ok)}.verd.bad{color:var(--bad)}
+.opt .ot{display:flex;flex-direction:column;gap:6px;min-width:0;text-align:left}
+.opts.ansd .opt{opacity:1}
+.opts.ansd .opt:not(.right):not(.wrong){background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.opt .ox{display:block;font-size:.86rem;line-height:1.5;font-weight:400;color:var(--muted);padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--line) 80%,transparent)}
+.opt.right .ox{color:var(--fg)}.opt.wrong .ox{color:var(--fg)}
+.opt .oxm{color:var(--bad);font-weight:700}
+.opt .ox .hl{color:var(--accent)!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -1536,20 +1546,14 @@ function qCard(q,chosen,onPick,idx,total,tag){
   const answered=chosen!==null&&chosen!==undefined;
   let h='<div class="card"><div class="meta">'+(tag?'<span class="rep">'+tag+'</span>':'')+'<span class="chip '+q.area+'">'+ANAME[q.area]+'</span>'+yl(q)+difB(q)+(q.t&&q.t!==ANAME[q.area]?'<span class="tagt">'+esc(q.t)+'</span>':'')+(q.dudosa?'<span class="dud" title="El PDF marca esta clave como la que suele aceptar el examen, no como definitiva">⚠️ Clave dudosa</span>':'')+'';
   if(total)h+='<span class="yr" style="margin-left:auto">'+(idx+1)+' de '+total+'</span>';
-  h+='</div><p class="stem">'+rich(q.q)+'</p>'+(q.img?'<figure class="qfig"><img src="'+esc(q.img)+'" alt="'+esc(q.imgAlt||'Imagen de la pregunta')+'" loading="lazy"></figure>':'')+'<div class="opts'+(answered&&chosen===q.a&&!onPick?' okc':'')+'">';
+  h+='</div><p class="stem">'+rich(q.q)+'</p>'+(q.img?'<figure class="qfig"><img src="'+esc(q.img)+'" alt="'+esc(q.imgAlt||'Imagen de la pregunta')+'" loading="lazy"></figure>':'')+(answered?'<div class="verd '+(chosen===q.a?'ok':'bad')+'">'+(chosen===q.a?'✓ Correcto':'✗ Incorrecto · la respuesta es '+L[q.a])+'</div>':'')+'<div class="opts'+(answered&&chosen===q.a&&!onPick&&!q.w?' okc':'')+(answered?' ansd':'')+'">';
   q.o.forEach((o,i)=>{
     let cls='opt';if(answered){if(i===q.a)cls+=' right';else if(i===chosen)cls+=' wrong'}
-    h+='<button class="'+cls+'" data-i="'+i+'"'+(answered?' disabled':'')+'><span class="l">'+L[i]+'</span><span>'+rich(o)+'</span></button>';
+    const ox=!answered?'':i===q.a?(q.x||q.e?'<span class="ox">'+rich(q.x||q.e)+'</span>':''):(q.w&&q.w[i]?'<span class="ox">'+(i===chosen?'<b class="oxm">Tu respuesta · </b>':'')+rich(q.w[i])+'</span>':'');
+    h+='<button class="'+cls+'" data-i="'+i+'"'+(answered?' disabled':'')+'><span class="l">'+L[i]+'</span><span class="ot"><span class="otx">'+rich(o)+'</span>'+ox+'</span></button>';
   });
   h+='</div>';
   if(answered){
-    const ok=chosen===q.a;
-    h+='<div class="why"><strong style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Correcto':'Incorrecto · la respuesta es '+L[q.a])+'</strong><p>'+rich(q.x||q.e)+'</p></div>';
-    if(q.w){
-      const order=q.w.map((t,i)=>i).filter(i=>q.w[i]);
-      if(chosen!==q.a){order.sort((x,y)=>(y===chosen)-(x===chosen))}
-      h+='<div class="nots"><strong>Por qué no las otras</strong><ul>'+order.map(i=>'<li'+(i===chosen?' class="mine"':'')+'><span class="l">'+L[i]+'</span><span>'+rich(q.w[i])+'</span></li>').join('')+'</ul></div>';
-    }
     if(q.fig)h+='<figure class="qfig"><img src="'+esc(q.fig)+'" alt="'+esc(q.figAlt||'Esquema')+'" loading="lazy"></figure>';
     if(q.k||q.r||q.tb||q.tip){
       h+='<div class="key"><div class="khead"><strong>Para recordar</strong>'+(q.id?'<button type="button" class="ksave'+((S.saved||{})[q.id]?' on':'')+'" data-save="'+esc(q.id)+'">'+((S.saved||{})[q.id]?'★ Guardado':'☆ Guardar')+'</button>':'')+'</div>';
@@ -1929,8 +1933,8 @@ function go(v){if(v!==view){simRev=null;PEEK=null;if(v!=='res')resOpen=null}view
 document.querySelectorAll('#mainNav [role=tab]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 try{if(localStorage.getItem('am_cls_seen2')==='1'){const n=document.getElementById('clsNew');if(n)n.remove()}}catch(_){}
 function toAcct(){const a=document.getElementById('acct');if(view!=='prog')go('prog');setTimeout(()=>{const b=document.getElementById('acct');if(b)b.scrollIntoView({behavior:'smooth',block:'center'})},60)}
-function fsCur(){try{return localStorage.getItem('am_fs')||'m'}catch(_){return 'm'}}
-function fsSet(k){try{if(k==='m')localStorage.removeItem('am_fs');else localStorage.setItem('am_fs',k)}catch(_){}document.documentElement.style.fontSize={s:'90%',l:'112%'}[k]||''}
+function fsCur(){try{return localStorage.getItem('am_fs')||'s'}catch(_){return 's'}}
+function fsSet(k){try{localStorage.setItem('am_fs',k)}catch(_){}document.documentElement.style.fontSize={s:'90%',l:'112%'}[k]||''}
 function fsOpen(){let o=document.getElementById('masSheet');if(o)o.remove();o=document.createElement('div');o.id='masSheet';o.className='fs-on';o.setAttribute('role','dialog');o.setAttribute('aria-label','Tamaño de letra');
   const op=[['s','Chica','1rem'],['m','Normal','1.3rem'],['l','Grande','1.65rem']];
   const draw=()=>{const c=fsCur();o.querySelector('.fs-seg').innerHTML=op.map(([k,t,z])=>'<button type="button" data-fs="'+k+'" aria-pressed="'+(c===k)+'"><b style="font-size:'+z+'">A</b><small>'+t+'</small></button>').join('')};
@@ -1974,7 +1978,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-f';let nlog=0;
+const VER='2026.12.01-g';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
