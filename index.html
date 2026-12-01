@@ -1223,6 +1223,12 @@ html:not([data-theme=dark]) .ost{color:#fff}
 .fsbtn .a1{font-size:1.05rem}.fsbtn .a2{font-size:.78rem}
 .fsbtn:active{transform:scale(.94)}
 @media (min-width:561px){body:has(#app:not([hidden])) .fsbtn{display:none}}
+
+/* botón para ver el enunciado completo */
+.stemtg{all:unset;display:none;cursor:pointer;align-self:flex-start;margin:-4px 0 4px;font-size:.8rem;font-weight:700;color:var(--accent)}
+.card.seq .stemtg{display:inline-block}
+.stemtg .o2{display:none}
+.card.seq .stem.open+.stemtg .o1{display:none}.card.seq .stem.open+.stemtg .o2{display:inline}
 </style>
 </head>
 <body>
@@ -1496,6 +1502,7 @@ function putRate(h,id,nextLabel){return seqWrap(putRate0(h,id,nextLabel),id)}
 function seqWrap(h,id){const M='<div class="card"><div class="meta">';const at=h.lastIndexOf(M);if(at<0)return h;const hasK=h.indexOf('<div class="key">',at)>=0;const open=!hasK||window.__seqOpen[id];
   h=h.slice(0,at)+'<div class="card seq'+(open?' s2':'')+'" data-sq="'+esc(id||'')+'"><div class="meta">'+h.slice(at+M.length);
   if(hasK)h=h.replace('<div class="key">','<button type="button" class="btn seqgo" data-seq>Ver «Para recordar» ↓</button><div class="key">');
+  {const ps=h.indexOf('<p class="stem">',at);const pe=ps>=0?h.indexOf('</p>',ps):-1;if(pe>0)h=h.slice(0,pe+4)+'<button type="button" class="stemtg" data-stg><span class="o1">Ver enunciado completo ▾</span><span class="o2">Ocultar enunciado ▴</span></button>'+h.slice(pe+4)}
   return h}
 function putRate0(h,id,nextLabel){const o=S.srs&&S.srs[id];
   if(!o||!o.ok)return h.replace('<!--RATE-->','<div class="mnd bad"><div class="mnd-ok show"><span class="mnd-ic">↻</span><span><b>Vuelve mañana</b><small>La repasás para fijarla</small></span></div><button class="btn cta" data-next>'+nextLabel+' →</button></div>');
@@ -1593,7 +1600,9 @@ function showTip(el){const k=el.dataset.k;TIP.innerHTML='<b>'+esc(k)+'</b> · '+
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr.ab');if(a){e.preventDefault();e.stopPropagation();showTip(a);return}if(!e.target.closest||!e.target.closest('#tip'))TIP.hidden=true},true);
 document.addEventListener('keydown',e=>{const t=e.target;if(!(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&view!=='sim'&&!document.querySelector('.rdr,[role=dialog]:not([hidden])')){const k=e.key.toLowerCase();const ops=[...document.querySelectorAll('#view .opt:not([disabled])')];const ix='abcde'.indexOf(k)>=0?'abcde'.indexOf(k):'12345'.indexOf(k);if(ops.length&&ix>=0&&ops[ix]){e.preventDefault();ops[ix].click();return}const rb=!ops.length&&'123'.indexOf(k)>=0&&document.querySelector('#view .mnd [data-rate="'+'123'.indexOf(k)+'"]');if(rb){e.preventDefault();rb.click();return}if(k==='arrowleft'){const bq=document.getElementById('pkPrev')||document.getElementById('backQ');if(bq&&!bq.disabled){e.preventDefault();bq.click();return}}const pb=document.getElementById('pkBack');if(pb&&(k==='enter'||k==='arrowright')){e.preventDefault();pb.click();return}const sq=document.querySelector('#view .card.seq:not(.s2) [data-seq]');if(sq&&(k==='enter'||k==='arrowright')){e.preventDefault();sq.click();return}const nx=document.querySelector('#view [data-next]');if(nx&&(k==='enter'||k==='arrowright')&&!(t&&t.matches&&t.matches('button:not([data-next]),a,summary'))){e.preventDefault();nx.click();return}}const a=document.activeElement;if((e.key==='Enter'||e.key===' ')&&a&&a.matches&&a.matches('abbr.ab')){e.preventDefault();showTip(a)}if(e.key==='Escape')TIP.hidden=true});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-seq]');if(g){const c=g.closest('.card.seq');if(c){c.classList.add('s2');window.__seqOpen[c.dataset.sq]=1;const k=c.querySelector('.key');if(k)setTimeout(()=>k.scrollIntoView({behavior:rm()?'auto':'smooth',block:'start'}),60)}return}
-  const st=e.target.closest('.card.seq .stem');if(st&&!e.target.closest('abbr'))st.classList.toggle('open')});
+  const tg=e.target.closest('[data-stg]');if(tg){const c=tg.closest('.card.seq');const p=c&&c.querySelector('.stem');if(p)p.classList.toggle('open');return}
+  const st=e.target.closest('.card.seq .stem');if(st&&st.classList.contains('open')&&!e.target.closest('abbr'))st.classList.remove('open')});
+document.addEventListener('click',e=>{const st=e.target.closest('.card.seq .stem:not(.open)');if(st){e.preventDefault();e.stopPropagation();st.classList.add('open')}},true);
 let tipAt=0;window.addEventListener('scroll',()=>{if(Date.now()-tipAt>400)TIP.hidden=true},{passive:true});
 
 const DNAME={1:'Básica',2:'Intermedia',3:'Difícil'};
@@ -2036,7 +2045,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-q';let nlog=0;
+const VER='2026.12.01-r';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
