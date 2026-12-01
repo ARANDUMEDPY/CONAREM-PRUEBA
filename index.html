@@ -1229,6 +1229,21 @@ html:not([data-theme=dark]) .ost{color:#fff}
 .card.seq .stemtg{display:inline-block}
 .stemtg .o2{display:none}
 .card.seq .stem.open+.stemtg .o1{display:none}.card.seq .stem.open+.stemtg .o2{display:inline}
+
+/* botón «Tip para recordar» grande y tocable */
+.seqgo{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:10px;padding:12px 14px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+ background:linear-gradient(135deg,#FFD66B,#F4B23E);color:#3A2A00;box-shadow:0 6px 18px -6px rgba(244,178,62,.65),inset 0 1px 0 rgba(255,255,255,.5);
+ animation:oxIn .4s 1.2s ease both,sgPulse 2.4s 2s ease-in-out infinite;transition:transform .12s}
+.seqgo:active{transform:scale(.97)}
+.seqgo .sgi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.55);font-size:1.25rem}
+.seqgo .sgt{flex:1;display:flex;flex-direction:column;gap:1px;text-align:left;line-height:1.2}
+.seqgo .sgt b{font-size:1rem;font-weight:800}
+.seqgo .sgt small{font-size:.78rem;font-weight:600;opacity:.75}
+.seqgo .sga{flex:none;font-size:1.2rem;font-weight:800;animation:sgBob 1.4s ease-in-out infinite}
+@keyframes sgPulse{0%,100%{box-shadow:0 6px 18px -6px rgba(244,178,62,.65),0 0 0 0 rgba(244,178,62,.45)}50%{box-shadow:0 6px 18px -6px rgba(244,178,62,.65),0 0 0 7px rgba(244,178,62,0)}}
+@keyframes sgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.card.seq.s2 .seqgo{display:none}
+@media (prefers-reduced-motion:reduce){.seqgo,.seqgo .sga{animation:none}}
 </style>
 </head>
 <body>
@@ -1501,7 +1516,7 @@ window.__seqOpen=window.__seqOpen||{};
 function putRate(h,id,nextLabel){return seqWrap(putRate0(h,id,nextLabel),id)}
 function seqWrap(h,id){const M='<div class="card"><div class="meta">';const at=h.lastIndexOf(M);if(at<0)return h;const hasK=h.indexOf('<div class="key">',at)>=0;const open=!hasK||window.__seqOpen[id];
   h=h.slice(0,at)+'<div class="card seq'+(open?' s2':'')+'" data-sq="'+esc(id||'')+'"><div class="meta">'+h.slice(at+M.length);
-  if(hasK)h=h.replace('<div class="key">','<button type="button" class="btn seqgo" data-seq>Ver «Para recordar» ↓</button><div class="key">');
+  if(hasK)h=h.replace('<div class="key">','<button type="button" class="btn seqgo" data-seq><span class="sgi">💡</span><span class="sgt"><b>Tip para recordar</b><small>Tocá para ver la clave</small></span><span class="sga">↓</span></button><div class="key">');
   {const ps=h.indexOf('<p class="stem">',at);const pe=ps>=0?h.indexOf('</p>',ps):-1;if(pe>0)h=h.slice(0,pe+4)+'<button type="button" class="stemtg" data-stg><span class="o1">Ver enunciado completo ▾</span><span class="o2">Ocultar enunciado ▴</span></button>'+h.slice(pe+4)}
   return h}
 function putRate0(h,id,nextLabel){const o=S.srs&&S.srs[id];
@@ -2045,7 +2060,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-r';let nlog=0;
+const VER='2026.12.01-s';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
