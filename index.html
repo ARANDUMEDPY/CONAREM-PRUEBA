@@ -1244,6 +1244,13 @@ html:not([data-theme=dark]) .ost{color:#fff}
 @keyframes sgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 .card.seq.s2 .seqgo{display:none}
 @media (prefers-reduced-motion:reduce){.seqgo,.seqgo .sga{animation:none}}
+
+/* anuncio de diciembre */
+.ann-pr{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.ann-pr>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.ann-pr>div.hi{border-color:var(--accent);background:var(--accent-soft)}
+.ann-pr span{font-weight:800;font-family:var(--display)}.ann-pr small{display:block;font-weight:500;font-family:var(--body);font-size:.75rem;color:var(--muted)}
+.ann-pr b{font-family:var(--display);font-weight:800;text-align:right;white-space:nowrap}.ann-pr s{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2060,7 +2067,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-s';let nlog=0;
+const VER='2026.12.01-t';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2340,6 +2347,23 @@ async function purchaseUI(prof){let p=null;
   if(seen&&!/[?&]wel/.test(location.search))return;
   if(new Date(p.until)<new Date())return;
   welcomeModal(p);try{localStorage.setItem(k,'1')}catch(_){}}
+window.annModal=(...a)=>annModal(...a);
+// Anuncio de diciembre (una sola vez): precio de verano para quien está en prueba, novedades para quien ya tiene plan
+function annModal(p,tries){if(!p||p.is_admin)return;const tr=isTrial(p);const k='am_ann:2612'+(tr?'t':'p');
+  try{if(localStorage.getItem(k)==='1')return}catch(_){return}
+  if(document.getElementById('amModal')){if((tries||0)<5)setTimeout(()=>annModal(p,(tries||0)+1),6000);return}
+  if(tr&&new Date()>=new Date('2027-01-15T00:00:00-03:00'))return;
+  try{localStorage.setItem(k,'1')}catch(_){}
+  const li=(n,t,d)=>'<li><b>'+n+'</b><span><strong>'+t+'</strong>'+d+'</span></li>';
+  const html=tr?'<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">☀️</div><span class="bs-k">Precio de verano</span><h3>Hasta el 14 de enero</h3><p class="bs-s">El 15 de enero suben los planes. Si comprás ahora, seguís con todo tu progreso de la prueba.</p>'
+     +'<div class="ann-pr"><div class="hi"><span>Completo<small>Hasta el examen 2027</small></span><b>Gs. 280.000<s>Gs. 320.000</s></b></div><div><span>Mensual<small>30 días</small></span><b>Gs. 110.000<s>Gs. 120.000</s></b></div><div><span>2 exámenes<small>CONAREM 2027 y 2028</small></span><b>Gs. 420.000<s>Gs. 480.000</s></b></div></div>'
+     +'<button type="button" class="btn buy big" id="annBuy">Ver planes</button><button type="button" class="btn try big" data-x>Seguir con mi prueba</button>'
+    :'<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">✨</div><span class="bs-k">Novedades</span><h3>Así se estudia ahora</h3><ul class="wel-s">'
+     +li('1','Cada opción con su porqué','Al responder, el enunciado se achica y cada opción te dice por qué está bien o mal. Tocalo si querés volver a leerlo.')
+     +li('💡','Tip para recordar','Después de las opciones, el botón dorado te muestra la clave de la pregunta.')
+     +li('Aa','Letra a tu medida','Con el botón Aa de arriba elegís el tamaño de letra.')
+     +'</ul><button type="button" class="btn buy big" data-x>¡Dale!</button>';
+  const m=modal(html,'ann');const b=m.querySelector('#annBuy');if(b)b.onclick=openPlans;try{trk('ann',tr?'trial':'paid')}catch(_){}}
 function modal(html,cls){let m=document.getElementById('amModal');if(m)m.remove();m=document.createElement('div');m.id='amModal';m.className='bsheet amodal '+(cls||'');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML='<div class="bs-in">'+html+'</div>';document.body.appendChild(m);const close=()=>m.remove();m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))close()};return m}
 function welcomeModal(p){const pl=String(p.plan||'');const isRes=/^Reserva BF · /.test(pl);const nm=pl.replace(/^(Reserva BF|Completa reserva) · /,'');const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">'+(isRes?'🔒':'🎉')+'</div><span class="bs-k">'+(isRes?'Reserva confirmada':'Compra confirmada')+'</span>'+(isRes?'<h3>¡Ya podés empezar a estudiar!</h3><p class="bs-s">Tenés acceso hasta el <b>'+fDay(p.until)+'</b> y te quedó congelado el plan <b>'+escH(nm)+'</b> al precio de Black Friday. Completás el saldo hasta el 31 de diciembre y seguís hasta el día del examen.</p>':'<h3>¡Bienvenido/a al plan '+escH(nm)+'!</h3><p class="bs-s">Tenés acceso completo hasta el <b>'+fDay(p.until)+'</b>. Gracias por confiar en AranduMed 🩺</p>')+'<ol class="wel-s"><li><b>1</b><span><strong>Medí dónde estás</strong>Hacé un simulacro antes de arrancar.</span></li><li><b>2</b><span><strong>Seguí tu plan diario</strong>En «Hoy» tenés las preguntas del día.</span></li><li><b>3</b><span><strong>Calificá cada pregunta</strong>El Método Mandú’a te la vuelve a mostrar antes de que la olvides.</span></li></ol><button type="button" class="btn buy big" data-x id="welGo">¡Empezar a estudiar!</button><button type="button" class="btn try big" id="welRec">Ver mi constancia</button>','wel');
   $('welRec').onclick=e=>{e.stopPropagation();receiptModal(p)}}
@@ -2475,7 +2499,7 @@ async function route(depth){depth=depth||0;
     const ib=document.getElementById('installBtn');if(ib)ib.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;ib.hidden=true};
     $('logout').onclick=logout;
     if(!prof.is_admin||/[?&]wel/.test(location.search))purchaseUI(prof);
-    setTimeout(()=>cuadModal(false),500);setTimeout(()=>{try{if(!document.getElementById('amModal'))pedModal()}catch(_){}},1400);setTimeout(()=>repReplies(bank0),3000);
+    setTimeout(()=>cuadModal(false),500);setTimeout(()=>{try{if(!document.getElementById('amModal'))pedModal()}catch(_){}},1400);setTimeout(()=>repReplies(bank0),3000);setTimeout(()=>{try{annModal(prof)}catch(_){}},2200);
   }catch(e){clearTimeout(slowT);started=false;clog('load_fail',(e&&e.message)||e);show('fLogin');msg('lMsg',e&&e.message==='timeout'?'La conexión está muy lenta y no se pudieron descargar las preguntas. Revisá tu internet y volvé a entrar.':'No se pudieron cargar las preguntas: '+tr(e))}
 }
 sb.auth.onAuthStateChange((ev)=>{
