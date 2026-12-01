@@ -853,7 +853,10 @@ h2{font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .bkb-s{flex:none;width:54px;height:54px;border-radius:50%;border:2px solid #E6C990;color:#E6C990;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 .95rem/1 var(--display);transform:rotate(-8deg)}
 .bkb-s small{font-size:.5rem;letter-spacing:.18em;margin-top:2px;color:#E6C990}
 .bkban small{display:block}
-@media (max-width:430px){.banksel .bk-l{display:none}.banksel button{padding:6px 11px;gap:6px}}
+.banksel .bk-sh{display:none}
+@media (max-width:430px){.banksel .bk-l{display:none}.banksel{gap:2px;padding:3px}.banksel button{min-height:32px;padding:4px 7px;gap:4px;font-size:.76rem;border-radius:10px}.banksel .bk-d{width:8px;height:8px}.banksel .bk-lg{display:none}.banksel .bk-sh{display:inline}}
+/* Celular: preguntas y opciones más compactas */
+@media (max-width:560px){.stem{font-size:1.02rem;line-height:1.45}.opts{gap:7px}.opt{padding:9px 11px;gap:10px;font-size:.94rem;line-height:1.4;border-radius:10px}.opt .l{width:24px;height:24px;min-width:24px;font-size:.72rem}}
 
 /* Puerta Sub: celular con la app real (captura en modo oscuro de la sub) */
 .d-sub{padding-right:44%;min-height:270px}
@@ -1766,7 +1769,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-a';let nlog=0;
+const VER='2026.12.01-b';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2068,7 +2071,7 @@ function pickBank(all,uid,prof){if(prof&&!prof.is_admin){const on=d=>d&&new Date
   window.__SMI=false;return tr}
 function bankSelUI(){if(!window.__HAS_SMI&&!window.__HAS_FCM&&!window.__HAS_SCG)return;const cur=window.__FCM?'FCM':window.__SCG?'SCG':window.__SMI?'SMI':'T';const tb=document.querySelector('header .topbar');if(!tb||document.getElementById('bankSel'))return;
   const d=document.createElement('div');d.className='banksel';d.id='bankSel';d.setAttribute('role','group');d.setAttribute('aria-label','Banco de preguntas');
-  const B=[['T','Troncal','CONAREM troncal','#0F7A66',1],['SMI','Sub MI','Subespecialidad de Medicina Interna','#1F5A43',window.__HAS_SMI],['SCG','Sub Cirugía','Subespecialidad de Cirugía General','#1F5A43',window.__HAS_SCG],['FCM','FCM-UNA','Examen de admisión de la FCM-UNA','#1B2766',window.__HAS_FCM]];
+  const B=[['T','Troncal','CONAREM troncal','#0F7A66',1],['SMI','Sub MI','Subespecialidad de Medicina Interna','#1F5A43',window.__HAS_SMI],['SCG','<span class="bk-lg">Sub Cirugía</span><span class="bk-sh">Sub Cx</span>','Subespecialidad de Cirugía General','#1F5A43',window.__HAS_SCG],['FCM','FCM-UNA','Examen de admisión de la FCM-UNA','#1B2766',window.__HAS_FCM]];
   d.innerHTML='<span class="bk-l">Banco</span>'+B.filter(b=>b[4]).map(b=>'<button type="button" data-bk="'+b[0]+'" aria-pressed="'+(cur===b[0])+'" title="'+b[2]+'"><i class="bk-d'+(b[0]==='SMI'||b[0]==='SCG'?' sub':'')+'" style="--c:'+b[3]+'"></i>'+b[1]+'</button>').join('');
   d.onclick=e=>{const b=e.target.closest('[data-bk]');if(!b)return;const m=b.dataset.bk;if(m===cur)return;try{localStorage.setItem('am_bank:'+window.__uid,m)}catch(_){}location.reload()};
   tb.after(d);
