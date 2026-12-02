@@ -485,6 +485,9 @@ async function boot(){
   const {data:{session}}=await sb.auth.getSession();
   user=session&&session.user||null;
   sb.auth.onAuthStateChange((ev,s)=>{const u=s&&s.user||null;if((u&&u.id)!==(user&&user.id)){user=u;route()}});
+
+/* En línea: latido cada 60 s mientras la página está en pantalla (lo ve el panel de admin) */
+(function(){const u=navigator.userAgent,lab=(/iPhone|iPad/.test(u)?'iPhone':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux':'Otro')+' · '+(/Mobi|Android|iPhone/.test(u)?'celular':'computadora');let busy=false;const go=()=>{if(document.hidden||busy||!sb)return;busy=true;sb.auth.getSession().then(({data})=>data&&data.session?sb.rpc('presence_ping',{p_donde:'simulacro',p_label:lab}):null).catch(()=>{}).finally(()=>{busy=false})};go();setInterval(go,60000);document.addEventListener('visibilitychange',go)})();
   route();
 }
 async function route(){

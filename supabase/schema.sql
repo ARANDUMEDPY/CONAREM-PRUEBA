@@ -201,3 +201,5 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- ---------- En línea ahora (2026-12-02) ----------
 -- admin_online(): solo admins. «En línea» = devices.last_seen en los últimos 150 s (device_ping late cada 60 s con la app en pantalla).
 -- Devuelve {ahora, online:[{email,last,equipos}], ultima_hora, hoy}. Ver migración admin_online.
+-- presence(user_id pk, last_seen, donde, label) + presence_ping(p_donde, p_label): latido del simulacro y los mazos (flashcards).
+-- admin_online() une devices (app) y presence. Ver migración presence_all_pages.

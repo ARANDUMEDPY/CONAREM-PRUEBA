@@ -163,7 +163,7 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 <main>
 
 <section class="view on" id="v-res">
-  <div class="card" id="onCard"><div class="ahead"><h2><span class="dot pl"></span> En línea ahora <b id="onN"></b></h2><span class="hint" id="onSub"></span></div><div class="onl" id="onL"></div><p class="hint">Se actualiza solo cada 30 segundos. Cuenta a quien tiene la app abierta y en pantalla (el simulacro y los mazos sueltos no cuentan). Tocá un nombre para ver su ficha.</p></div>
+  <div class="card" id="onCard"><div class="ahead"><h2><span class="dot pl"></span> En línea ahora <b id="onN"></b></h2><span class="hint" id="onSub"></span></div><div class="onl" id="onL"></div><p class="hint">Se actualiza solo cada 30 segundos. Cuenta a quien tiene abierta y en pantalla la app, el simulacro o los mazos (con su cuenta iniciada). Tocá un nombre para ver su ficha.</p></div>
   <div class="kpis" id="kpiA"></div>
   <div class="grid2">
     <div class="card"><div class="ahead"><h2>Registros de los últimos 14 días</h2><span class="hint" id="regTot"></span></div><div class="bars" id="bars"></div></div>
@@ -403,7 +403,7 @@ async function loadOnline(){const {data,error}=await sb.rpc('admin_online');if(e
   $('onN').textContent=L.length?'· '+L.length:'';
   $('onSub').textContent=(data.ultima_hora||0)+' en la última hora · '+(data.hoy||0)+' hoy';
   const now=new Date(data.ahora).getTime(),hace=t=>{const x=Math.max(0,Math.round((now-new Date(t).getTime())/1000));return x<60?'ahora':'hace '+Math.round(x/60)+' min'};
-  const eq=u=>(u.equipos||[]).map(e=>e.model||e.label).filter(Boolean).join(', ');
+  const DW={app:'en la app',simulacro:'en el simulacro',mazos:'en los mazos'},eq=u=>(u.equipos||[]).map(e=>[e.label,DW[e.donde]||e.donde].filter(Boolean).join(' ')).filter(Boolean).join(' · ');
   $('onL').innerHTML=L.length?L.map(u=>{const p=P.find(x=>(x.email||'').toLowerCase()===(u.email||'').toLowerCase());return '<span data-on="'+esc(u.email)+'" title="'+esc(eq(u))+'"><i class="dot"></i>'+esc(u.email)+(p?' '+tag(status(p)):'')+' <small>'+hace(u.last)+(eq(u)?' · '+esc(eq(u)):'')+'</small></span>'}).join(''):'<p class="hint" style="margin:0">Nadie conectado en este momento.</p>';
   $('onL').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{UF='all';goTab('users');$('uQ').value=b.dataset.on;$('uQ').dispatchEvent(new Event('input'));setTimeout(()=>{const tr=document.querySelector('#uBody tr.r');if(tr)tr.click()},50)});
   if(had!==[...ONLINE].join()&&TAB==='users'&&!document.querySelector('#uBody tr.det'))renderUsers()}
