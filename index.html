@@ -2070,7 +2070,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.01-u';let nlog=0;
+const VER='2026.12.02-a';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2296,7 +2296,7 @@ async function saveWa(inp,chk,out){const v=($(inp).value||'').trim();if(!v)retur
 function isTrial(p){return !!(p&&p.trial_active&&!p.is_admin)}
 function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),6000)}
 function trialLeft(){const AM=window.__AM;if(!AM)return null;const B=AM.bank||[],A=AM.ans()||{};const done=B.filter(q=>A[q.id]).length;return {done,total:B.length,left:Math.max(0,B.length-done)}}
-function trialBar(p){const old=document.getElementById('trialBar');if(old)old.remove();if(!isTrial(p))return;
+function trialBar(p){const old=document.getElementById('trialBar');if(old)old.remove();if(!isTrial(p)||window.__SMI||window.__FCM)return; /* la prueba es del banco troncal: no se muestra en Sub ni FCM */
   const d=document.createElement('div');d.id='trialBar';d.className='trialbar';
   const hdr=document.querySelector('#app header');hdr.parentNode.insertBefore(d,hdr.nextSibling);window.__tbUpd();}
 window.__tbUpd=function(){const d=document.getElementById('trialBar');if(!d)return;const t=trialLeft();if(!t)return;
@@ -2306,7 +2306,7 @@ window.openCode=openCode;function openCode(){openPlans();$('cTitle').textContent
 function openPlans(){const m=document.getElementById('amModal');if(m)m.remove();$('app').hidden=true;$('gate').hidden=false;show('fCode');$('trialBox').hidden=true;$('waAsk').hidden=true;$('backApp').hidden=false;$('cInfo').textContent='Elegí tu plan: se abre un chat de WhatsApp para pagar y después activás acá tu código. Tu progreso se mantiene.';window.scrollTo({top:0})}
 function lsFlag(k,v){try{if(v===undefined)return localStorage.getItem('am_'+k+'_'+(window.__uid||''));localStorage.setItem('am_'+k+'_'+(window.__uid||''),v)}catch(_){return null}}
 window.__lockSheet=function(){const n=Object.values(window.__LOCK||{}).reduce((a,b)=>a+b,0);const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">🔒</div><span class="bs-k">Plan completo</span><h3>Desbloqueá los 11 exámenes</h3><p class="bs-s">Tu prueba tiene <b>50 preguntas</b> de 2025 y 2026. Con el plan se suman <b>'+n.toLocaleString('es-PY')+' preguntas</b> más, de 2016 a 2026, y seguís con todo tu progreso.</p><button type="button" class="btn buy big" id="lkBuy">Ver planes</button><button type="button" class="btn try big" data-x>Seguir con mi prueba</button>','lock');m.querySelector('#lkBuy').onclick=openPlans};
-window.__nudge=function(S){try{window.__tbUpd&&window.__tbUpd()}catch(_){}if(!window.__TRIAL||S.simRun)return;const t=trialLeft();if(!t)return;const B=(window.__AM.bank||[]).map(q=>q.id),a=B.map(id=>S.ans[id]).filter(Boolean);const pc=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):0;
+window.__nudge=function(S){try{window.__tbUpd&&window.__tbUpd()}catch(_){}if(!window.__TRIAL||window.__SMI||window.__FCM||S.simRun)return;const t=trialLeft();if(!t)return;const B=(window.__AM.bank||[]).map(q=>q.id),a=B.map(id=>S.ans[id]).filter(Boolean);const pc=a.length?Math.round(100*a.filter(x=>x.ok).length/a.length):0;
   let k=null;if(t.left===0&&!lsFlag('n50'))k='n50';else if(t.done>=30&&t.left>0&&!lsFlag('n30'))k='n30';if(!k)return;lsFlag(k,'1');
   setTimeout(()=>{const fin=k==='n50';const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">'+(fin?'🎓':'🔥')+'</div><span class="bs-k">'+(fin?'Prueba completa':'¡Vas con todo!')+'</span><h3>'+(fin?'Terminaste tus '+t.total+' preguntas gratis':'Ya respondiste '+t.done+' de tus '+t.total+' preguntas')+'</h3><p class="bs-s">Acertaste el <b>'+pc+' %</b>. '+(fin?'Con el plan seguís con las otras <b>1.566 preguntas</b> de 2016 a 2026, los resúmenes y las flashcards, y conservás todo tu progreso.':'Te quedan '+t.left+'. Si comprás ahora seguís con todo tu progreso y se suman las más de 1.500 preguntas restantes.')+'</p><button type="button" class="btn buy big" id="nBuy">Ver planes</button><button type="button" class="btn try big" data-x>'+(fin?'Ahora no':'Seguir probando')+'</button>','lock');m.querySelector('#nBuy').onclick=openPlans},900)};
 window.__amReady=function(){const AM=window.__AM;if(!window.__TRIAL||!AM||lsFlag('onb')||cuadPending()||document.getElementById('amModal'))return;if(Object.keys(AM.ans()).length||AM.st().simRun)return;lsFlag('onb','1');const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">🎯</div><span class="bs-k">Primer paso</span><h3>¿Cómo te iría hoy en la CONAREM?</h3><p class="bs-s">Hacé un <b>mini simulacro de 10 preguntas</b>: 2 de cada especialidad, 1 minuto por pregunta, como el examen. Al terminar ves cuántas acertaste y en qué puesto estarías.</p><button type="button" class="btn buy big" id="onbGo">Empezar mini simulacro</button><button type="button" class="btn try big" data-x>Ahora no, prefiero explorar</button>','lock');m.querySelector('#onbGo').onclick=()=>{m.remove();AM.go('sim');AM.simStart({src:'mix',size:10,sec:60,blk:false,mini:true})}};
@@ -2352,7 +2352,7 @@ async function purchaseUI(prof){let p=null;
   welcomeModal(p);try{localStorage.setItem(k,'1')}catch(_){}}
 window.annModal=(...a)=>annModal(...a);
 // Anuncio de diciembre (una sola vez): precio de verano para quien está en prueba, novedades para quien ya tiene plan
-function annModal(p,tries){if(!p||p.is_admin)return;const tr=isTrial(p);const k='am_ann:2612'+(tr?'t':'p');
+function annModal(p,tries){if(!p||p.is_admin)return;const _on=d=>d&&new Date(d)>new Date();const tr=isTrial(p)&&!_on(p.smi_until)&&!_on(p.scg_until)&&!_on(p.fcm_until);const k='am_ann:2612'+(tr?'t':'p');
   try{if(localStorage.getItem(k)==='1')return}catch(_){return}
   if(document.getElementById('amModal')){if((tries||0)<5)setTimeout(()=>annModal(p,(tries||0)+1),6000);return}
   if(tr&&new Date()>=new Date('2027-01-15T00:00:00-03:00'))return;
