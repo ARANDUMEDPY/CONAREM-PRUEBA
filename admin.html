@@ -133,6 +133,10 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 .btn.wa{background:#25D366;color:#06281a;border-color:#25D366;text-decoration:none}
 .fx-sk{display:grid;gap:9px;padding:4px 0}.fx-sk i{display:block;height:12px;border-radius:6px;background:var(--line)}.fx-sk i:nth-child(1){width:72%}.fx-sk i:nth-child(3){width:56%}
 @media (prefers-reduced-motion:no-preference){.fx-sk i{background:linear-gradient(90deg,var(--line) 0,color-mix(in srgb,var(--line) 40%,var(--surface)) 50%,var(--line) 100%);background-size:200% 100%;animation:fxSk 1.2s linear infinite}@keyframes fxSk{from{background-position:100% 0}to{background-position:-100% 0}}}
+.ucf{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:4px 0 12px}
+.ucf summary{cursor:pointer;font-weight:700}.ucf summary b{margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--line)}
+.ucr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.ucr .em{font-weight:600;word-break:break-all}.ucr small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}.ucr .ac{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -244,6 +248,7 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
   <div class="card">
     <div class="ahead"><h2>Usuarios</h2><div class="row" style="gap:8px"><button class="btn gh sm" id="uRef" type="button">Actualizar</button><button class="btn gh sm" id="uCsv" type="button">Descargar Excel (CSV)</button></div></div>
     <div class="row"><label style="flex:2">Buscar<input id="uQ" placeholder="Correo…"></label></div>
+    <div id="uConf"></div>
     <div class="pills" id="uF"></div>
     <p class="msg" id="uMsg"></p>
     <div class="scroll"><table><thead><tr><th>Correo</th><th>Estado</th><th>Alta</th><th>Acceso hasta</th><th>Preguntas<br>7 d · total</th><th>Aciertos</th><th>Última vez</th><th>Disp.</th></tr></thead><tbody id="uBody"></tbody></table></div>
@@ -393,8 +398,22 @@ async function loadAll(){
   P=pr.data||[];ST={};(st.data||[]).forEach(s=>ST[(s.email||'').toLowerCase()]=s);DS={};(ds.data||[]).forEach(s=>DS[(s.email||'').toLowerCase()]=s);
   TR=tr&&tr.data||[];SALES=sl.data||[];REPS=rp.data||[];PROMO_LEFT=typeof pl.data==='number'?pl.data:null;
   $('emList').innerHTML=P.filter(p=>!p.is_admin).map(p=>'<option value="'+esc(p.email)+'">').join('');
-  renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();
+  renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();
 }
+
+/* ---------- Cuentas sin confirmar el correo ---------- */
+function cfMsg(em){return '¡Hola! Te escribimos de AranduMed 😊\n\nYa confirmamos tu cuenta ('+em+'). Entrá a '+SITE+' e iniciá sesión con tu correo y la contraseña que elegiste.\n\nSi no te acordás la contraseña, tocá «Olvidé mi contraseña» y te llega un correo para cambiarla.\n\nCualquier duda, escribinos por acá.'}
+async function loadConf(){const el=$('uConf');if(!el)return;const {data,error}=await sb.rpc('admin_unconfirmed');
+  if(error){el.innerHTML='<p class="hint">Sin confirmar: no se pudo cargar ('+esc(error.message)+').</p>';return}
+  const r=data||[];const was=el.querySelector('details');const op=was?was.open:r.length>0;
+  el.innerHTML='<details class="ucf"'+(op?' open':'')+'><summary>📧 Sin confirmar el correo <b>'+r.length+'</b></summary>'+(r.length
+    ?'<p class="hint">Crearon la cuenta pero no pusieron el código que les llega por correo. Si alguno te escribe porque no le llega (o le cae en spam), confirmalo acá: ya puede entrar con su correo y contraseña.</p>'+r.map(u=>'<div class="ucr"><span class="em">'+esc(u.email)+'<small>Creada el '+fd(u.created_at)+'</small></span><span class="ac"><button class="btn sm cta" type="button" data-cf="'+u.id+'" data-em="'+esc(u.email)+'">Confirmar correo</button><button class="btn sm gh" type="button" data-cm="'+esc(u.email)+'">Copiar mensaje</button>'+(u.whatsapp?'<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/'+String(u.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(cfMsg(u.email))+'">WhatsApp</a>':'')+'</span></div>').join('')
+    :'<p class="hint">Nadie pendiente: todas las cuentas tienen el correo confirmado.</p>')+'</details>';
+  el.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>copy(cfMsg(b.dataset.cm),b,'Copiado ✓'));
+  el.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>twice(b,'¿Confirmar? Tocá de nuevo',async()=>{b.disabled=true;
+    const {error}=await sb.rpc('admin_confirm_email',{p_id:b.dataset.cf});b.disabled=false;
+    if(error){msg('uMsg',error.message);return}
+    await copy(cfMsg(b.dataset.em));msg('uMsg','Correo confirmado: '+b.dataset.em+' ya puede iniciar sesión. Te copié el mensaje para avisarle.',true);loadConf()}))}
 
 /* ---------- Resumen ---------- */
 var ONLINE=new Set(),onT=null;

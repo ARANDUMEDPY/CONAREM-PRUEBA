@@ -203,3 +203,7 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- Devuelve {ahora, online:[{email,last,equipos}], ultima_hora, hoy}. Ver migración admin_online.
 -- presence(user_id pk, last_seen, donde, label) + presence_ping(p_donde, p_label): latido del simulacro y los mazos (flashcards).
 -- admin_online() une devices (app) y presence. Ver migración presence_all_pages.
+
+-- 2026-12-02 · Confirmar el correo desde el panel (admin)
+-- admin_unconfirmed(): cuentas con email_confirmed_at nulo. admin_confirm_email(p_id): lo marca confirmado.
+-- Ambas SECURITY DEFINER, solo is_admin(); ejecutables por authenticated.
