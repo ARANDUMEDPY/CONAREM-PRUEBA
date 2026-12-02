@@ -197,3 +197,7 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- trg_trial_guard: cualquier cambio de access_until fuera de start_trial/admin_activate_trial apaga trial_active.
 -- trial_limited() = trial_active; políticas de questions: en prueba solo se leen las del trial_set; FCM solo con has_fcm().
 -- start_trial / admin_activate_trial: acceso hasta el examen (07/03/2027) con trial_active = true. Ver migración prueba_50_preguntas.
+
+-- ---------- En línea ahora (2026-12-02) ----------
+-- admin_online(): solo admins. «En línea» = devices.last_seen en los últimos 150 s (device_ping late cada 60 s con la app en pantalla).
+-- Devuelve {ahora, online:[{email,last,equipos}], ultima_hora, hoy}. Ver migración admin_online.

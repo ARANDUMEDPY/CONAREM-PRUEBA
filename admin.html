@@ -43,6 +43,8 @@ h3{font-family:var(--display);font-weight:700;font-size:.98rem;margin:0}
 .kpi b{font-family:var(--display);font-size:1.7rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
 .kpi span{font-size:.8rem;color:var(--muted)}
 .kpi i{font-style:normal;font-size:.76rem;color:var(--muted)}
+.onl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.onl span{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;cursor:pointer}.onl small{color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(92,201,138,.22);flex:none}.dot.pl{animation:pl 2s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 6px rgba(92,201,138,0)}}
 .kpi.ac b{color:var(--accent)}.kpi.co b{color:var(--cta)}.kpi.ok b{color:var(--ok)}.kpi.bd b{color:var(--bad)}.kpi.vi b{color:var(--vio)}
 .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
 .kpi.ac::after{background:var(--accent)}.kpi.co::after{background:var(--cta)}.kpi.ok::after{background:var(--ok)}.kpi.bd::after{background:var(--bad)}.kpi.vi::after{background:var(--vio)}
@@ -161,6 +163,7 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 <main>
 
 <section class="view on" id="v-res">
+  <div class="card" id="onCard"><div class="ahead"><h2><span class="dot pl"></span> En línea ahora <b id="onN"></b></h2><span class="hint" id="onSub"></span></div><div class="onl" id="onL"></div><p class="hint">Se actualiza solo cada 30 segundos. Cuenta a quien tiene la app abierta y en pantalla (el simulacro y los mazos sueltos no cuentan). Tocá un nombre para ver su ficha.</p></div>
   <div class="kpis" id="kpiA"></div>
   <div class="grid2">
     <div class="card"><div class="ahead"><h2>Registros de los últimos 14 días</h2><span class="hint" id="regTot"></span></div><div class="bars" id="bars"></div></div>
@@ -394,6 +397,17 @@ async function loadAll(){
 }
 
 /* ---------- Resumen ---------- */
+var ONLINE=new Set(),onT=null;
+async function loadOnline(){const {data,error}=await sb.rpc('admin_online');if(error){$('onSub').textContent='No se pudo cargar: '+error.message;return}
+  const L=data.online||[],had=[...ONLINE].join();ONLINE=new Set(L.map(u=>(u.email||'').toLowerCase()));
+  $('onN').textContent=L.length?'· '+L.length:'';
+  $('onSub').textContent=(data.ultima_hora||0)+' en la última hora · '+(data.hoy||0)+' hoy';
+  const now=new Date(data.ahora).getTime(),hace=t=>{const x=Math.max(0,Math.round((now-new Date(t).getTime())/1000));return x<60?'ahora':'hace '+Math.round(x/60)+' min'};
+  const eq=u=>(u.equipos||[]).map(e=>e.model||e.label).filter(Boolean).join(', ');
+  $('onL').innerHTML=L.length?L.map(u=>{const p=P.find(x=>(x.email||'').toLowerCase()===(u.email||'').toLowerCase());return '<span data-on="'+esc(u.email)+'" title="'+esc(eq(u))+'"><i class="dot"></i>'+esc(u.email)+(p?' '+tag(status(p)):'')+' <small>'+hace(u.last)+(eq(u)?' · '+esc(eq(u)):'')+'</small></span>'}).join(''):'<p class="hint" style="margin:0">Nadie conectado en este momento.</p>';
+  $('onL').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{UF='all';goTab('users');$('uQ').value=b.dataset.on;$('uQ').dispatchEvent(new Event('input'));setTimeout(()=>{const tr=document.querySelector('#uBody tr.r');if(tr)tr.click()},50)});
+  if(had!==[...ONLINE].join()&&TAB==='users'&&!document.querySelector('#uBody tr.det'))renderUsers()}
+function startOnline(){clearInterval(onT);loadOnline();onT=setInterval(()=>{if(!document.hidden)loadOnline()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOnline()})}
 var TR=[];
 function renderTraffic(){const sum=k=>TR.reduce((a,r)=>a+(r[k]||0),0),last7=TR.slice(0,7),s7=k=>last7.reduce((a,r)=>a+(r[k]||0),0);
   const k=(v,l)=>'<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>';
@@ -578,8 +592,8 @@ function renderUsers(){
   $('uF').querySelectorAll('button').forEach(b=>b.onclick=()=>{UF=b.dataset.f;renderUsers()});
   const rows=P.filter(uMatch);
   $('uBody').innerHTML=rows.map(p=>{const s=status(p),st=ST[p.email.toLowerCase()]||{},dv=DS[p.email.toLowerCase()];const da=daysAgo(st.last_active);const on=p.access_until&&new Date(p.access_until)>new Date();
-    const last=st.last_active?(da===0?'hoy':da===1?'ayer':'hace '+da+' d'):'nunca';
-    return '<tr class="r" data-em="'+esc(p.email)+'" style="cursor:pointer"><td>'+(p.blocked_until&&new Date(p.blocked_until)>new Date()?'🔒 ':'')+esc(p.email)+'</td><td>'+tag(s)+'</td><td class="nw">'+fd(p.created_at)+'</td><td class="nw">'+fd(p.access_until)+'</td><td class="num nw">'+(st.answered_7d||0)+' · '+(st.answered||0)+'</td><td class="nw">'+pcs(pct(st.correct,st.answered))+'</td><td class="nw'+(on&&!p.is_admin&&(da==null||da>=3)?' idle':'')+'">'+last+'</td><td class="nw">'+(dv?dv.devices+(dv.kicks?' <span class="'+(dv.kicks>=15?'idle':'hint')+'" style="display:inline">· '+dv.kicks+' cambios'+(dv.kicks>=15?' ⚠':'')+'</span>':''):'—')+'</td></tr>'}).join('')||'<tr><td colspan="8"><div class="empty">Sin usuarios en este filtro.</div></td></tr>';
+    const last=ONLINE.has(p.email.toLowerCase())?'<b style="color:var(--ok)">en línea</b>':st.last_active?(da===0?'hoy':da===1?'ayer':'hace '+da+' d'):'nunca';
+    return '<tr class="r" data-em="'+esc(p.email)+'" style="cursor:pointer"><td>'+(ONLINE.has(p.email.toLowerCase())?'<span class="dot" title="En línea ahora"></span> ':'')+(p.blocked_until&&new Date(p.blocked_until)>new Date()?'🔒 ':'')+esc(p.email)+'</td><td>'+tag(s)+'</td><td class="nw">'+fd(p.created_at)+'</td><td class="nw">'+fd(p.access_until)+'</td><td class="num nw">'+(st.answered_7d||0)+' · '+(st.answered||0)+'</td><td class="nw">'+pcs(pct(st.correct,st.answered))+'</td><td class="nw'+(on&&!p.is_admin&&(da==null||da>=3)?' idle':'')+'">'+last+'</td><td class="nw">'+(dv?dv.devices+(dv.kicks?' <span class="'+(dv.kicks>=15?'idle':'hint')+'" style="display:inline">· '+dv.kicks+' cambios'+(dv.kicks>=15?' ⚠':'')+'</span>':''):'—')+'</td></tr>'}).join('')||'<tr><td colspan="8"><div class="empty">Sin usuarios en este filtro.</div></td></tr>';
   $('uBody').querySelectorAll('tr.r').forEach(tr=>tr.onclick=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('det')){nx.remove();return}
     $('uBody').querySelectorAll('tr.det').forEach(x=>x.remove());const p=P.find(x=>x.email===tr.dataset.em);const st=ST[p.email.toLowerCase()]||{};const a=st.areas||{};const w=weak(a);
     const det=document.createElement('tr');det.className='det';
@@ -754,7 +768,7 @@ $('fLogin').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.si
 async function init(){const {data:{session}}=await sb.auth.getSession();
   if(!session){$('fLogin').hidden=false;$('panel').hidden=true;return}
   const {data:adm}=await sb.rpc('is_admin');if(!adm){$('fLogin').hidden=false;msg('lMsg','Esta cuenta no es administradora.');return}
-  $('fLogin').hidden=true;$('panel').hidden=false;$('who').textContent=session.user.email;await loadAll()}
+  $('fLogin').hidden=true;$('panel').hidden=false;$('who').textContent=session.user.email;await loadAll();startOnline()}
 sb.auth.onAuthStateChange(()=>{});
 init();
 })();
