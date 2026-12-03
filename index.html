@@ -2076,7 +2076,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.03-b';let nlog=0;
+const VER='2026.12.03-c';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2475,11 +2475,12 @@ async function route(depth){depth=depth||0;
   let prof=null;
   try{const r=await withTimeout(sb.from('profiles').select('access_until,is_admin,email,trial_started,trial_active,revoked_reason,whatsapp,fcm_until,smi_until,scg_until').eq('id',uid).maybeSingle(),12000);
     if(r.error&&isAuthErr(r.error)){const rf=await withTimeout(sb.auth.refreshSession(),10000);if(rf.error||!rf.data.session||depth>0){recoverSession('refresh');return}return route(depth+1)}
+    if(r.error){clog('prof_err',r.error.message||String(r.error));if(depth<2){await new Promise(z=>setTimeout(z,1500));return route(depth+1)}$('app').hidden=true;$('gate').hidden=false;show('fLogin');msg('lMsg','No pudimos cargar tu cuenta (problema de conexión). Revisá tu internet y volvé a entrar; tu acceso y tu progreso están guardados.');return}
     prof=r.data}catch(e){recoverSession('profiles '+e.message);return}
   try{window.__uEmail=(prof&&prof.email)||session.user.email||''}catch(_){}
   try{sb.from('resumen_purchases').select('slug').then(({data})=>{window.__myRes=(prof&&prof.is_admin)?['endo','infecto','neuro','neumo','gastro','nefro','hemato','reuma','onco']:(data||[]).map(r=>r.slug);if(window.__myRes.length&&typeof render==='function'&&document.getElementById('app')&&!document.getElementById('app').hidden){try{render()}catch(_){}}})}catch(_){}
   const active=prof&&(prof.is_admin||(prof.access_until&&new Date(prof.access_until)>new Date())||(prof.fcm_until&&new Date(prof.fcm_until)>new Date())||(prof.smi_until&&new Date(prof.smi_until)>new Date())||(prof.scg_until&&new Date(prof.scg_until)>new Date()));
-  if(!active){$('gate').hidden=false;$('app').hidden=true;show('fCode');setTimeout(()=>cuadModal(prof&&!prof.trial_started),300);
+  if(!active){try{clog('no_access',prof?('au:'+prof.access_until+' tr:'+prof.trial_active+' rv:'+prof.revoked_reason):'sin perfil')}catch(_){}$('gate').hidden=false;$('app').hidden=true;show('fCode');setTimeout(()=>cuadModal(prof&&!prof.trial_started),300);
     const canTrial=prof&&!prof.trial_started;$('trialBox').hidden=!canTrial;$('waAsk').hidden=!(prof&&prof.trial_started&&!prof.whatsapp&&prof.revoked_reason!=='dispositivos');$('backApp').hidden=true;$('cTitle').textContent=(prof&&prof.revoked_reason==='dispositivos')?'Acceso retirado':canTrial?'¡Ya casi! Te falta un paso':'Activá tu acceso';
     if(canTrial){const tt=$('trialBox').querySelector('.tb-t'),tn=$('trialBox').querySelector('.note');tt.textContent='Activá tu prueba gratis con un toque';tn.textContent='50 preguntas de 2025 y 2026, comentadas, con simulacro y tu puesto estimado. Sin vencimiento y sin tarjeta.';$('bTrial').textContent='Empezar mis 50 preguntas gratis';}
     $('cInfo').textContent=(prof&&prof.revoked_reason==='dispositivos')?'Se te retiró el acceso porque tu cuenta se usó en más de 2 dispositivos, que es el máximo permitido por cuenta. Si creés que es un error, escribinos por WhatsApp (0994 314 870). Tu progreso sigue guardado.':canTrial?'Planes: tocá uno y se abre un chat de WhatsApp para pagar':(prof&&prof.trial_started&&isTrial(prof))?'Terminó tu prueba gratis. ¡Ojalá te haya servido! Elegí un plan y activalo con tu código: tu progreso sigue guardado.':(prof&&prof.access_until)?'Tu acceso venció el '+new Date(prof.access_until).toLocaleDateString('es-PY')+'. Ingresá un código nuevo para renovarlo.':'Ingresá el código que recibiste al comprar el acceso.';return}
