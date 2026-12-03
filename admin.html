@@ -625,10 +625,20 @@ function renderUsers(){
         '<div class="astat '+(on?'on':'off')+'">'+(on?'Acceso activo hasta el <b>'+fd(p.access_until)+'</b> · quedan '+dl+' días':'Sin acceso'+(p.revoked_reason==='dispositivos'?' · retirado por superar 2 dispositivos':''))+'</div>'+
         '<div class="agrp"><div class="agh">💳 Vendió algo</div><button class="btn cta sm" data-sellu="1" style="width:100%">Registrar venta →</button></div>'+
         '<div class="agrp"><div class="agh">🎁 Dar o extender acceso sin venta <span>(regalos o arreglos)</span></div><div class="xgrid">'+ext+'</div></div>'+
+        '<div class="agrp"><div class="agh">🔑 Contraseña <span>(nadie puede verla: está cifrada)</span></div><p class="hint" data-authinfo>Cargando…</p><div class="xgrid"><button class="btn gh sm" data-rst="1">Enviar enlace para crear una nueva</button><button class="btn gh sm" data-rstmsg="1">Copiar aviso para WhatsApp</button></div></div>'+
         (on?'<div class="agrp dz"><div class="agh">⛔ Quitar acceso <span>(su progreso queda guardado)</span></div><div class="xgrid"><button class="btn dg sm" data-rev="1">Quitar acceso</button><button class="btn dg sm" data-rev="dispositivos">Por más de 2 dispositivos</button></div></div>':'')+
         '</div>'})())+'</div></td>';
     tr.after(det);
     loadDevBox(det.querySelector('[data-devbox]'),p.email);
+    (async()=>{const el=det.querySelector('[data-authinfo]');if(!el)return;const {data,error}=await sb.rpc('admin_auth_info',{p_email:p.email});if(error){el.textContent='No se pudo cargar: '+error.message;return}
+      const a=(data||[])[0]||{};const dt=d=>d?fd(d)+' a las '+new Date(d).toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'}):'nunca';
+      el.innerHTML='Último inicio de sesión: <b>'+dt(a.last_sign_in_at)+'</b><br>Último pedido de recuperar contraseña: <b>'+dt(a.recovery_sent_at)+'</b>'+(a.email_confirmed_at?'':'<br><b style="color:var(--warn,#f0a35e)">Correo sin confirmar</b> (confirmalo arriba, en «Sin confirmar el correo»)')})();
+    const rstMsg=()=>'¡Hola! Te escribimos de AranduMed 😊\n\nTe mandamos un correo a '+p.email+' con un enlace para crear una contraseña nueva (si no lo ves, revisá Spam o Promociones).\n\nTocá el enlace, elegí tu nueva contraseña y vas a entrar directo. Tu progreso sigue guardado.\n\nSi no te llega en unos minutos, avisanos por acá.';
+    det.querySelectorAll('[data-rstmsg]').forEach(b=>b.onclick=e=>{e.stopPropagation();copy(rstMsg(),b,'Copiado ✓')});
+    det.querySelectorAll('[data-rst]').forEach(b=>b.onclick=e=>{e.stopPropagation();twice(b,'¿Enviar a '+p.email+'? Tocá de nuevo',async()=>{b.disabled=true;
+      const {error}=await sb.auth.resetPasswordForEmail(p.email,{redirectTo:SITE});b.disabled=false;
+      if(error){msg('uMsg','No se pudo enviar: '+error.message);return}
+      await copy(rstMsg());msg('uMsg','Listo: le llegó a '+p.email+' un correo para crear una contraseña nueva. Te copié el aviso para mandarle por WhatsApp.',true)})});
     det.querySelectorAll('[data-pl]').forEach(b=>b.onclick=e=>{e.stopPropagation();const u=untilFor(b.dataset.pl,p.access_until);twice(b,'¿Hasta el '+fd(u)+'? Tocá de nuevo',async()=>{b.disabled=true;const {error}=await sb.rpc('admin_set_access',{p_email:p.email,p_until:u.toISOString()});if(error){b.disabled=false;b.textContent='Error: '+error.message;return}msg('uMsg','Listo: '+p.email+' tiene acceso hasta el '+fd(u)+'.',true);loadAll()})});
     det.querySelectorAll('[data-sellu]').forEach(b=>b.onclick=e=>{e.stopPropagation();goTab('sell');$('sEmail').value=p.email;renderSellPrev()});
     det.querySelectorAll('[data-rev]').forEach(b=>b.onclick=e=>{e.stopPropagation();twice(b,'¿Seguro? Tocá de nuevo',async()=>{b.disabled=true;const {error}=await sb.rpc('admin_set_access',{p_email:p.email,p_until:new Date(Date.now()-60000).toISOString(),p_reason:b.dataset.rev==='dispositivos'?'dispositivos':null});if(error){b.disabled=false;b.textContent='Error: '+error.message;return}msg('uMsg','Acceso quitado a '+p.email+'. Su progreso queda guardado.',true);loadAll()})});

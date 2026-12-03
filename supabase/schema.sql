@@ -211,3 +211,5 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- 2026-12-02 · trg_trial_guard ahora es BEFORE UPDATE OF access_until y apaga la prueba siempre que se asigne
 -- access_until (aunque la fecha sea la misma), salvo am.trial_op='1'. Antes, vender el Completo (misma fecha que la
 -- prueba, hasta el examen) dejaba trial_active=true y la alumna seguía viendo solo 50 preguntas.
+
+-- 2026-12-03 · admin_auth_info(p_email): último inicio de sesión, último pedido de recuperar contraseña y confirmación del correo (solo admin).
