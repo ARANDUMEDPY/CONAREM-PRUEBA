@@ -2,6 +2,7 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script>try{var _h=location.hash+location.search;window.__REC=/(^|[#&?])type=recovery/.test(_h);window.__RECERR=/error_code=otp_expired|One-time|access_denied/.test(_h)&&!window.__REC}catch(e){}</script>
 <script>try{var fz={s:"90%",l:"112%"}[localStorage.getItem("am_fs")||"s"];if(fz)document.documentElement.style.fontSize=fz}catch(e){}</script>
 <script>try{var th=localStorage.getItem("tema");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
 <meta name="theme-color" content="#0E161B">
@@ -1381,6 +1382,7 @@ html:not([data-theme=dark]) .ost{color:#fff}
 
   <form class="card" id="fNewPass" hidden>
     <h2>Nueva contraseña</h2>
+    <p class="note">Elegí tu contraseña nueva (mínimo 6 caracteres). Con ella vas a entrar desde ahora.</p>
     <label>Contraseña nueva<input id="newpass" type="password" minlength="6" required autocomplete="new-password"></label>
     <p class="msg" id="nMsg" role="status"></p>
     <div class="row" style="justify-content:flex-start"><button class="btn" type="submit">Guardar</button></div>
@@ -2074,7 +2076,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.03-a';let nlog=0;
+const VER='2026.12.03-b';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2316,7 +2318,7 @@ window.__nudge=function(S){try{window.__tbUpd&&window.__tbUpd()}catch(_){}if(!wi
 window.__amReady=function(){const AM=window.__AM;if(!window.__TRIAL||!AM||lsFlag('onb')||cuadPending()||document.getElementById('amModal'))return;if(Object.keys(AM.ans()).length||AM.st().simRun)return;lsFlag('onb','1');const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">🎯</div><span class="bs-k">Primer paso</span><h3>¿Cómo te iría hoy en la CONAREM?</h3><p class="bs-s">Hacé un <b>mini simulacro de 10 preguntas</b>: 2 de cada especialidad, 1 minuto por pregunta, como el examen. Al terminar ves cuántas acertaste y en qué puesto estarías.</p><button type="button" class="btn buy big" id="onbGo">Empezar mini simulacro</button><button type="button" class="btn try big" data-x>Ahora no, prefiero explorar</button>','lock');m.querySelector('#onbGo').onclick=()=>{m.remove();AM.go('sim');AM.simStart({src:'mix',size:10,sec:60,blk:false,mini:true})}};
 $('outCode').onclick=()=>logout();
 try{$('cuadGate').addEventListener('click',()=>{trk('pdf','gate');try{localStorage.removeItem('am_cuad')}catch(_){}})}catch(_){}
-$('fNewPass').onsubmit=async ev=>{ev.preventDefault();const {error}=await sb.auth.updateUser({password:$('newpass').value});if(error){msg('nMsg',tr(error));return}msg('nMsg','Contraseña actualizada.',true);setTimeout(()=>route(),800)};
+$('fNewPass').onsubmit=async ev=>{ev.preventDefault();const {error}=await sb.auth.updateUser({password:$('newpass').value});if(error){msg('nMsg',tr(error));return}msg('nMsg','Contraseña actualizada. ¡Listo! Ya podés usarla para entrar.',true);window.__REC=false;try{history.replaceState(null,'',location.pathname)}catch(_){}setTimeout(()=>route(),900)};
 
 // ---- Banco guardado en el dispositivo (IndexedDB): solo se descarga si hay cambios ----
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('arandumed',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -2466,6 +2468,8 @@ function recoverSession(why){if(recovering||leaving)return;recovering=true;clog(
 async function route(depth){depth=depth||0;
   let session=null;
   try{session=(await withTimeout(sb.auth.getSession(),10000)).data.session}catch(e){recoverSession('getSession '+e.message);return}
+  if(session&&window.__REC){$('app').hidden=true;$('gate').hidden=false;show('fNewPass');try{$('newpass').focus()}catch(_){}return}
+  if(!session&&window.__RECERR){window.__RECERR=false;$('app').hidden=true;$('gate').hidden=false;show('fLogin');setMode('forgot');msg('lMsg','Ese enlace ya se usó o venció (cada enlace sirve una sola vez y solo el último que pediste). Escribí tu correo y pedí uno nuevo.');return}
   if(!session){$('app').hidden=true;$('gate').hidden=false;show('fLogin');let k=null;try{k=sessionStorage.getItem('am_kicked');sessionStorage.removeItem('am_kicked')}catch(e){}let rc=null;try{rc=sessionStorage.getItem('am_recover');sessionStorage.removeItem('am_recover')}catch(e){}let bl=null;try{bl=sessionStorage.getItem('am_blocked');sessionStorage.removeItem('am_blocked')}catch(e){}if(bl){let bo={};try{bo=JSON.parse(bl)}catch(_){bo={u:bl}}const d=new Date(bo.u);const hh=isNaN(d)?'':' hasta las '+d.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'})+(d.toDateString()!==new Date().toDateString()?' de mañana':'');msg('lMsg','🔒 Tu cuenta quedó bloqueada temporalmente'+hh+': se abrió en otro equipo mientras estaba en uso demasiadas veces esta semana (máximo 4). Cada cuenta es personal. Si creés que es un error, escribinos por WhatsApp (0994 314 870). Tu progreso está guardado.');try{let w=document.getElementById('blkWa');if(!w){w=document.createElement('a');w.id='blkWa';w.className='btn buy big';w.target='_blank';w.rel='noopener';w.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;background:#25D366;color:#0D1321;text-decoration:none';w.innerHTML='<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#0D1321" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.9 22 26.4 16 26.4z"/></svg>Escribinos por WhatsApp';$('lMsg').insertAdjacentElement('afterend',w)}w.href='https://wa.me/595994314870?text='+encodeURIComponent('¡Hola! Mi cuenta de AranduMed quedó bloqueada por cambios de dispositivo.'+(bo.e?' Mi correo es: '+bo.e:''))}catch(_){}return}if(rc&&!k)msg('lMsg','Por seguridad tu sesión se reinició. Ingresá de nuevo: tu progreso está guardado.',true);if(k)msg('lMsg','Tu cuenta se abrió en otro dispositivo. Cada cuenta puede estar abierta en un solo dispositivo a la vez; si ingresás acá, se cerrará en el otro. Ojo: si esto pasa más de 4 veces en una semana, la cuenta se bloquea 12 horas. Tu progreso está guardado.');return}
   const uid=session.user.id;
   let prof=null;
@@ -2510,7 +2514,7 @@ async function route(depth){depth=depth||0;
   }catch(e){clearTimeout(slowT);started=false;clog('load_fail',(e&&e.message)||e);show('fLogin');msg('lMsg',e&&e.message==='timeout'?'La conexión está muy lenta y no se pudieron descargar las preguntas. Revisá tu internet y volvé a entrar.':'No se pudieron cargar las preguntas: '+tr(e))}
 }
 sb.auth.onAuthStateChange((ev)=>{
-  if(ev==='PASSWORD_RECOVERY'){$('gate').hidden=false;$('app').hidden=true;show('fNewPass');return}
+  if(ev==='PASSWORD_RECOVERY'){window.__REC=true;$('gate').hidden=false;$('app').hidden=true;show('fNewPass');return}
   if(ev==='SIGNED_OUT'){if(!leaving){leaving=true;location.replace(location.pathname)}return}
   if(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')setTimeout(route,0);
 });
