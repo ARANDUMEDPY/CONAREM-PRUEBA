@@ -207,3 +207,7 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- 2026-12-02 · Confirmar el correo desde el panel (admin)
 -- admin_unconfirmed(): cuentas con email_confirmed_at nulo. admin_confirm_email(p_id): lo marca confirmado.
 -- Ambas SECURITY DEFINER, solo is_admin(); ejecutables por authenticated.
+
+-- 2026-12-02 · trg_trial_guard ahora es BEFORE UPDATE OF access_until y apaga la prueba siempre que se asigne
+-- access_until (aunque la fecha sea la misma), salvo am.trial_op='1'. Antes, vender el Completo (misma fecha que la
+-- prueba, hasta el examen) dejaba trial_active=true y la alumna seguía viendo solo 50 preguntas.
