@@ -1251,6 +1251,9 @@ html:not([data-theme=dark]) .ost{color:#fff}
 .ann-pr>div.hi{border-color:var(--accent);background:var(--accent-soft)}
 .ann-pr span{font-weight:800;font-family:var(--display)}.ann-pr small{display:block;font-weight:500;font-family:var(--body);font-size:.75rem;color:var(--muted)}
 .ann-pr b{font-family:var(--display);font-weight:800;text-align:right;white-space:nowrap}.ann-pr s{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}
+
+/* «¿Olvidaste tu contraseña?» debajo del campo */
+.linkbtn.fgt{display:block;margin:-6px 0 10px auto;font-size:.85rem;font-weight:700;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1347,6 +1350,7 @@ html:not([data-theme=dark]) .ost{color:#fff}
     <h2 id="lTitle">Ingresar</h2>
     <label>Correo<input id="email" type="email" required autocomplete="email"></label>
     <label id="passWrap">Contraseña<input id="pass" type="password" minlength="6" required autocomplete="current-password"></label>
+    <button class="linkbtn fgt" type="button" id="toForgot2">¿Olvidaste tu contraseña?</button>
     <label class="terms" id="termsWrap" hidden><input type="checkbox" id="terms"> <span>Acepto los <a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
     <p class="msg" id="lMsg" role="status"></p>
     <div class="row" style="justify-content:flex-start">
@@ -1354,7 +1358,7 @@ html:not([data-theme=dark]) .ost{color:#fff}
     </div>
     <div class="acctbar">
       <button class="linkbtn" type="button" id="toSignup">Crear cuenta</button>
-      <button class="linkbtn" type="button" id="toForgot">Olvidé mi contraseña</button>
+      <button class="linkbtn" type="button" id="toForgot" hidden>Olvidé mi contraseña</button>
       <button class="linkbtn" type="button" id="toLogin" hidden>Ya tengo cuenta</button>
     </div>
   </form>
@@ -2070,7 +2074,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.02-a';let nlog=0;
+const VER='2026.12.03-a';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2245,10 +2249,10 @@ function setMode(m){mode=m;okMail=null;$('bMain').hidden=false;
   $('bMain').textContent={login:'Entrar',signup:'Crear cuenta',forgot:'Enviar enlace'}[m];
   $('passWrap').hidden=(m==='forgot');$('pass').required=(m!=='forgot');
   $('pass').autocomplete=(m==='signup'?'new-password':'current-password');
-  $('toSignup').hidden=(m!=='login');$('toForgot').hidden=(m!=='login');$('toLogin').hidden=(m==='login');msg('lMsg','')}
+  $('toSignup').hidden=(m!=='login');$('toForgot').hidden=true;$('toForgot2').hidden=(m!=='login');$('toLogin').hidden=(m==='login');msg('lMsg','')}
 $('terms').addEventListener('invalid',()=>$('terms').setCustomValidity('Para crear la cuenta tenés que aceptar los términos y la política de privacidad.'));$('terms').addEventListener('change',()=>$('terms').setCustomValidity(''));
-$('toSignup').onclick=()=>setMode('signup');$('toForgot').onclick=()=>setMode('forgot');$('toLogin').onclick=()=>setMode('login');
-const ERR={'Invalid login credentials':'Correo o contraseña incorrectos.','Email not confirmed':'Todavía no confirmaste tu correo. Revisá tu bandeja de entrada (y spam).','User already registered':'Ese correo ya tiene una cuenta. Ingresá con tu contraseña.'};
+$('toSignup').onclick=()=>setMode('signup');$('toForgot').onclick=()=>setMode('forgot');$('toForgot2').onclick=()=>{const e=$('email').value;setMode('forgot');$('email').value=e;$('email').focus()};$('toLogin').onclick=()=>setMode('login');
+const ERR={'Invalid login credentials':'Correo o contraseña incorrectos. Si no te acordás la contraseña, tocá «¿Olvidaste tu contraseña?» y te mandamos un enlace para crear una nueva.','Email not confirmed':'Todavía no confirmaste tu correo. Revisá tu bandeja de entrada (y spam).','User already registered':'Ese correo ya tiene una cuenta. Ingresá con tu contraseña.'};
 function tr(e){const m=(e&&e.message)||String(e);return ERR[m]||m}
 
 // ---- Antes de crear la cuenta: confirmar el correo y detectar errores de tipeo ----
