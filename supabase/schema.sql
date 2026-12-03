@@ -213,3 +213,6 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- prueba, hasta el examen) dejaba trial_active=true y la alumna seguía viendo solo 50 preguntas.
 
 -- 2026-12-03 · admin_auth_info(p_email): último inicio de sesión, último pedido de recuperar contraseña y confirmación del correo (solo admin).
+
+-- 2026-12-03 · redeem_code_v2: un código CONAREM canjeado en prueba gratis suma los días desde hoy (antes, desde el final de la
+-- prueba = examen). admin.html: accBase(p) ignora el acceso de prueba al calcular ventas y regalos.
