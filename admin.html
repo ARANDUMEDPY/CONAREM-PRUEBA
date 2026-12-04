@@ -388,14 +388,19 @@ const GRP={pago:['pago'],prueba:['prueba'],regalo:['regalo'],recup:['pvencida','
 const tag=s=>'<span class="tag '+SCLS[s]+'">'+SLAB[s]+'</span>';
 
 async function loadAll(){
-  const [pr,st,ds,sl,rp,pl,tr]=await Promise.all([
+  const [pr,st,ds,sl,rp,pl,tr,bs]=await Promise.all([
     sb.from('profiles').select('id,email,access_until,created_at,is_admin,trial_started,trial_active,revoked_reason,whatsapp,wa_optin,fcm_until,carrera_until,smi_until,scg_until,blocked_until').order('created_at',{ascending:false}).limit(2000),
     sb.rpc('admin_student_stats'),sb.rpc('admin_device_stats'),
     sb.from('sales').select('*').order('at',{ascending:false}).limit(2000),
     sb.from('question_reports').select('*').order('at',{ascending:false}).limit(500),
-    sb.rpc('trial_promo_left'),sb.rpc('admin_traffic',{p_days:14})]);
+    sb.rpc('trial_promo_left'),sb.rpc('admin_traffic',{p_days:14}),sb.rpc('admin_bank_stats')]);
   if(pr.error){msg('uMsg',pr.error.message);}
-  P=pr.data||[];ST={};(st.data||[]).forEach(s=>ST[(s.email||'').toLowerCase()]=s);DS={};(ds.data||[]).forEach(s=>DS[(s.email||'').toLowerCase()]=s);
+  P=pr.data||[];ST={};(st.data||[]).forEach(s=>ST[(s.email||'').toLowerCase()]=s);
+  // Bancos aparte (Sub MI, Sub Cirugía, FCM-UNA): se suman a los totales y se guardan por banco para el detalle
+  (bs&&bs.data||[]).forEach(b=>{const k=(b.email||'').toLowerCase();const s=ST[k]||(ST[k]={email:b.email,answered:0,correct:0,answered_7d:0,correct_7d:0,sims:0,areas:{}});
+    if(!s.banks){s.banks={};s.banks.T={answered:s.answered||0,correct:s.correct||0,answered_7d:s.answered_7d||0}}
+    s.banks[b.bank]=b;s.answered=(s.answered||0)+b.answered;s.correct=(s.correct||0)+b.correct;s.answered_7d=(s.answered_7d||0)+b.answered_7d;s.correct_7d=(s.correct_7d||0)+b.correct_7d;s.sims=(s.sims||0)+(b.sims||0);
+    if(b.last_ans&&(!s.last_active||b.last_ans>s.last_active))s.last_active=b.last_ans});DS={};(ds.data||[]).forEach(s=>DS[(s.email||'').toLowerCase()]=s);
   TR=tr&&tr.data||[];SALES=sl.data||[];REPS=rp.data||[];PROMO_LEFT=typeof pl.data==='number'?pl.data:null;
   $('emList').innerHTML=P.filter(p=>!p.is_admin).map(p=>'<option value="'+esc(p.email)+'">').join('');
   renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();
@@ -619,7 +624,7 @@ function renderUsers(){
     $('uBody').querySelectorAll('tr.det').forEach(x=>x.remove());const p=P.find(x=>x.email===tr.dataset.em);const st=ST[p.email.toLowerCase()]||{};const a=st.areas||{};const w=weak(a);
     const det=document.createElement('tr');det.className='det';
     det.innerHTML='<td colspan="8"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;padding:6px 2px;position:sticky;left:0;max-width:min(100%,calc(100vw - 64px))"><div><span class="lab">Por especialidad</span>'+(Object.keys(a).length?Object.keys(ANM).filter(k=>a[k]).map(k=>{const pc=pct(a[k].ok,a[k].n);return '<div class="abar"><span>'+ANM[k]+'</span><i><b style="width:'+pc+'%"></b></i><span>'+a[k].ok+'/'+a[k].n+' · '+pc+'%</span></div>'}).join(''):'<p class="hint">Todavía no respondió preguntas.</p>')+'</div>'+
-      '<div><span class="lab">Actividad</span><p class="hint">Ingresos: '+(st.sessions_7d||0)+' en 7 días · '+(st.sessions_total||0)+' en total<br>Tiempo: '+hm(st.minutes_7d)+' en 7 días · '+hm(st.minutes_total)+' en total<br>Simulacros: '+(st.sims||0)+(st.sims?' · último '+(st.sim_last_pct??'—')+'% · mejor '+(st.sim_best_pct??'—')+'%':'')+'<br>Repasos pendientes: '+(st.srs_due||0)+(w?'<br>Área más floja: '+ANM[w.k]+' ('+w.p+'%)':'')+'<br>WhatsApp: '+(p.whatsapp?'<a target="_blank" rel="noopener" href="https://wa.me/'+p.whatsapp+'">0'+esc(String(p.whatsapp).replace(/^595/,''))+'</a>'+(p.wa_optin?'':' (no dio permiso)'):'no dejó')+'</p></div>'+
+      '<div><span class="lab">Actividad</span><p class="hint">'+(st.banks?'<b>Por banco:</b> '+[['T','Troncal'],['SMI','Sub MI'],['SCG','Sub Cirugía'],['FCM','FCM-UNA']].filter(([k])=>st.banks[k]&&(k!=='T'||st.banks[k].answered)).map(([k,l])=>{const b=st.banks[k];return l+' '+b.answered+(b.answered?' ('+pct(b.correct,b.answered)+'%)':'')}).join(' · ')+'<br>':'')+'Ingresos: '+(st.sessions_7d||0)+' en 7 días · '+(st.sessions_total||0)+' en total<br>Tiempo: '+hm(st.minutes_7d)+' en 7 días · '+hm(st.minutes_total)+' en total<br>Simulacros: '+(st.sims||0)+(st.sims?' · último '+(st.sim_last_pct??'—')+'% · mejor '+(st.sim_best_pct??'—')+'%':'')+'<br>Repasos pendientes: '+(st.srs_due||0)+(w?'<br>Área más floja: '+ANM[w.k]+' ('+w.p+'%)':'')+'<br>WhatsApp: '+(p.whatsapp?'<a target="_blank" rel="noopener" href="https://wa.me/'+p.whatsapp+'">0'+esc(String(p.whatsapp).replace(/^595/,''))+'</a>'+(p.wa_optin?'':' (no dio permiso)'):'no dejó')+'</p></div>'+
       '<div><span class="lab">Equipos</span><div class="devbox hint" data-devbox="1">Cargando…</div></div>'+
       (p.is_admin?'':(()=>{const on=p.access_until&&new Date(p.access_until)>new Date();const dl=on?Math.ceil((new Date(p.access_until)-Date.now())/864e5):0;
         const ext=[['month','+30 días'],['full','Completo'],['two','2 exámenes'],['year','Combo Anual'],['week','Regalo +1 sem.']].map(([k,l])=>'<button class="btn gh sm xb" data-pl="'+k+'">'+l+'<small>hasta '+fd(untilFor(k,accBase(p)))+'</small></button>').join('');

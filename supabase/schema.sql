@@ -216,3 +216,5 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 
 -- 2026-12-03 · redeem_code_v2: un código CONAREM canjeado en prueba gratis suma los días desde hoy (antes, desde el final de la
 -- prueba = examen). admin.html: accBase(p) ignora el acceso de prueba al calcular ventas y regalos.
+
+-- 2026-12-03 · admin_bank_stats(): progreso por alumno en progress_smi / progress_scg / progress_fcm (el panel solo leía progress).
