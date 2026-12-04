@@ -218,3 +218,5 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- prueba = examen). admin.html: accBase(p) ignora el acceso de prueba al calcular ventas y regalos.
 
 -- 2026-12-03 · admin_bank_stats(): progreso por alumno en progress_smi / progress_scg / progress_fcm (el panel solo leía progress).
+
+-- 2026-12-03 · page_events_ev_check ahora acepta 'pdf' y 'clase' (antes las vistas de clases y descargas de PDF se descartaban).
