@@ -1,0 +1,65 @@
+/* Dosis · fármacos y fuentes de las tandas 6 y 7 */
+(function(){const{IPS,F,SRC}=DZ;
+Object.assign(IPS,{
+metoclopramida:{n:'Metoclopramida',p:[['10 mg/2 mL ampolla','Hosp']]},
+sumatriptan:{n:'Sumatriptán',p:[]},
+dimenhidrinato:{n:'Dimenhidrinato',p:[]},
+olanzapina:{n:'Olanzapina',p:[['10 mg comprimido','Restr']]},
+quetiapina:{n:'Quetiapina',p:[['100 mg comprimido','Restr']]},
+alprazolam:{n:'Alprazolam',p:[['0,5 mg comprimido','Amb']]},
+clonazepam:{n:'Clonazepam',p:[['2 mg comprimido; 2,5 mg/mL gotas','Restr']]},
+ptu:{n:'Propiltiouracilo',p:[['50 mg comprimido','Restr']]},
+metimazol:{n:'Metimazol',p:[]},
+propranolol:{n:'Propranolol',p:[]},
+levotiroxina:{n:'Levotiroxina',p:[['50 y 100 mcg comprimido (no IV)','Restr']]},
+colchicina:{n:'Colchicina',p:[]},
+alopurinol:{n:'Alopurinol',p:[]},
+naproxeno:{n:'Naproxeno',p:[]},
+ciclobenzaprina:{n:'Ciclobenzaprina',p:[['10 mg comprimido','Restr']]},
+antirrabica:{n:'Vacuna antirrábica humana',p:null},
+igrabia:{n:'Inmunoglobulina antirrábica',p:null},
+arv:{n:'Antirretrovirales para profilaxis (PEP)',p:null},
+sro:{n:'Sales de rehidratación oral',p:[['Sobre para 1 L','Amb']]},
+loperamida:{n:'Loperamida',p:[]}
+});
+Object.assign(F,{
+metoclopramida:{cl:'Antiemético procinético (antagonista D2).',d:'10 mg IV en 15 min c/8 h; migraña: 10 mg IV.',dil:'En 50–100 mL SF en 15 min (menos acatisia).',r:'ClCr < 40: mitad de dosis.',h:'Reducir.',e:'Segura.',i:'Acatisia y distonía (tratar con difenhidramina o biperideno). No en obstrucción intestinal ni Parkinson.'},
+sumatriptan:{cl:'Triptán.',d:'6 mg SC o 50–100 mg VO; repetir a las 2 h, máx 200 mg VO/día.',r:'Sin ajuste.',h:'Máx 50 mg en moderada.',e:'Datos tranquilizadores.',i:'Contraindicado en cardiopatía isquémica, ACV, HTA no controlada. Síndrome serotoninérgico con ISRS.'},
+dimenhidrinato:{cl:'Antihistamínico antivertiginoso.',d:'50 mg VO o IV c/6–8 h, máx 3 días.',r:'Sin ajuste.',h:'Precaución.',e:'Usar si es necesario.',i:'Sedación, efecto anticolinérgico; retrasa la compensación vestibular si se prolonga.'},
+olanzapina:{cl:'Antipsicótico atípico.',d:'Agitación: 10 mg VO o IM (máx 20–30 mg/día).',r:'Sin ajuste.',h:'Reducir.',e:'Usar si es necesario.',i:'No combinar olanzapina IM con benzodiacepina IV (depresión respiratoria). Hipotensión.'},
+quetiapina:{cl:'Antipsicótico atípico.',d:'Delirium o agitación leve: 25–50 mg VO.',r:'Sin ajuste.',h:'Reducir.',e:'Usar si es necesario.',i:'Sedación, hipotensión, QT.'},
+alprazolam:{cl:'Benzodiacepina de acción corta.',d:'0,25–0,5 mg VO, dosis puntual.',r:'Sin ajuste.',h:'Reducir.',e:'Evitar.',i:'Dependencia; no como tratamiento crónico del pánico.'},
+clonazepam:{cl:'Benzodiacepina de acción larga.',d:'0,25–0,5 mg VO c/12 h, por tiempo limitado.',r:'Sin ajuste.',h:'Reducir.',e:'Evitar.',i:'Sedación, caídas, dependencia.'},
+ptu:{cl:'Antitiroideo.',d:'Tormenta tiroidea: 200 mg c/4 h VO o SNG (carga 500–1.000 mg).',r:'Sin ajuste.',h:'Hepatotoxicidad grave: controlar transaminasas.',e:'De elección en el 1.er trimestre.',i:'Agranulocitosis: suspender si hay fiebre y dolor de garganta.'},
+metimazol:{cl:'Antitiroideo.',d:'Tormenta: 20 mg c/4–6 h; mantenimiento 10–30 mg/día.',r:'Sin ajuste.',h:'Precaución.',e:'Evitar en el 1.er trimestre.',i:'Agranulocitosis.'},
+propranolol:{cl:'Betabloqueante no selectivo.',d:'Tormenta: 60–80 mg VO c/4 h.',r:'Sin ajuste.',h:'Reducir.',e:'Usar si es necesario.',i:'Evitar en asma; usar esmolol si hay IC.'},
+levotiroxina:{cl:'Hormona tiroidea.',d:'Mixedema: 200–400 mcg IV de carga, luego 1,6 mcg/kg/día (75 % IV). Sin IV en IPS: VO o SNG con absorción incierta.',r:'Sin ajuste.',h:'Sin ajuste.',e:'Aumentar dosis en el embarazo.',i:'Arritmias e isquemia en cardiópatas y ancianos: empezar bajo.'},
+colchicina:{cl:'Antiinflamatorio para gota.',d:'Crisis: 1,2 mg y 0,6 mg 1 h después (dentro de las 36 h).',r:'ClCr < 30: no repetir el curso antes de 14 días.',h:'Evitar en grave.',e:'Evitar.',i:'Toxicidad con claritromicina, azoles, ciclosporina, estatinas.'},
+alopurinol:{cl:'Inhibidor de la xantina oxidasa.',d:'Iniciar 100 mg/día (50 mg si ERC estadio 4), subir hasta uricemia < 6 mg/dL.',r:'Iniciar bajo y titular.',h:'Precaución.',e:'Evitar.',i:'Hipersensibilidad grave (HLA-B*5801); azatioprina.'},
+naproxeno:{cl:'AINE.',d:'500 mg VO c/12 h.',r:'Evitar si ClCr < 30.',h:'Precaución.',e:'Evitar en el 3.er trimestre.',i:'Sangrado digestivo.'},
+ciclobenzaprina:{cl:'Relajante muscular.',d:'5–10 mg VO c/8 h, máx 2–3 semanas.',r:'Sin ajuste.',h:'Reducir.',e:'Usar si es necesario.',i:'Sedación, anticolinérgico; síndrome serotoninérgico.'},
+antirrabica:{cl:'Vacuna.',d:'Esquema OMS: días 0, 3, 7 y 14 (IM) o intradérmico abreviado.',r:'Sin ajuste.',h:'Sin ajuste.',e:'Se puede usar.',i:'Provisión por el programa de rabia del Ministerio.'},
+igrabia:{cl:'Inmunoglobulina.',d:'20 UI/kg (humana) infiltrada en la herida el día 0.',r:'Sin ajuste.',h:'Sin ajuste.',e:'Se puede usar.',i:'Infiltrar todo lo posible en la herida; el resto IM lejos de la vacuna.'},
+arv:{cl:'Antirretrovirales.',d:'28 días: bictegravir/emtricitabina/tenofovir alafenamida, o dolutegravir + tenofovir + emtricitabina o lamivudina.',r:'Ajustar el tenofovir disoproxil si ClCr < 60.',h:'Sin ajuste.',e:'Dolutegravir aceptable.',i:'Separar de calcio, hierro y antiácidos.'},
+sro:{cl:'Rehidratación oral.',d:'Diarrea: 200–400 mL tras cada deposición; deshidratación leve-moderada 50–100 mL/kg en 4 h.',r:'Sin ajuste.',h:'Sin ajuste.',e:'Segura.',i:'Preparar con 1 L de agua segura.'},
+loperamida:{cl:'Antidiarreico.',d:'4 mg y luego 2 mg tras cada deposición, máx 16 mg/día.',r:'Sin ajuste.',h:'Precaución.',e:'Evitar.',i:'No usar con fiebre alta o sangre en heces.'}
+});
+Object.assign(SRC,{
+'ahs-mig':['Ailani J, et al. The American Headache Society Consensus Statement: Update on integrating new migraine treatments into clinical practice. Headache. 2021;61(7):1021–1039.','https://doi.org/10.1111/head.14153'],
+'grace3':['Edlow JA, et al. Guidelines for reasonable and appropriate care in the emergency department 3 (GRACE-3): Acute dizziness and vertigo. Acad Emerg Med. 2023;30(5):442–486.','https://doi.org/10.1111/acem.14728'],
+'aao-vppb':['Bhattacharyya N, et al. Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update). Otolaryngol Head Neck Surg. 2017;156(3 Suppl):S1–S47.','https://doi.org/10.1177/0194599816689667'],
+'aao-bell':['Baugh RF, et al. Clinical practice guideline: Bell’s palsy. Otolaryngol Head Neck Surg. 2013;149(3 Suppl):S1–S27.','https://doi.org/10.1177/0194599813505967'],
+'beta':['Wilson MP, et al. The psychopharmacology of agitation: consensus statement of the American Association for Emergency Psychiatry Project BETA. West J Emerg Med. 2012;13(1):26–34.','https://doi.org/10.5811/westjem.2011.9.6866'],
+'nice-ans':['NICE. Generalised anxiety disorder and panic disorder in adults: management (CG113). Actualizado 2020.','https://www.nice.org.uk/guidance/cg113'],
+'ata-hiper':['Ross DS, et al. 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis. Thyroid. 2016;26(10):1343–1421.','https://doi.org/10.1089/thy.2016.0229'],
+'ata-hipo':['Jonklaas J, et al. Guidelines for the treatment of hypothyroidism (American Thyroid Association). Thyroid. 2014;24(12):1670–1751.','https://doi.org/10.1089/thy.2014.0028'],
+'acr-gota':['FitzGerald JD, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744–760.','https://doi.org/10.1002/acr.24180'],
+'acp-lumb':['Qaseem A, et al. Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain: A Clinical Practice Guideline From the ACP. Ann Intern Med. 2017;166(7):514–530.','https://doi.org/10.7326/M16-2367'],
+'oms-rabia':['Organización Mundial de la Salud. Rabies vaccines: WHO position paper, April 2018. Wkly Epidemiol Rec. 2018;93(16):201–220.',''],
+'cdc-pep':['Tanner MR, et al. Antiretroviral Postexposure Prophylaxis After Sexual, Injection Drug Use, or Other Nonoccupational Exposure to HIV — CDC Recommendations, 2025. MMWR Recomm Rep. 2025;74(1):1–56.','https://doi.org/10.15585/mmwr.rr7401a1'],
+'idsa-flu':['Uyeki TM, et al. Clinical Practice Guidelines by the IDSA: 2018 Update on Diagnosis, Treatment, Chemoprophylaxis, and Institutional Outbreak Management of Seasonal Influenza. Clin Infect Dis. 2019;68(6):e1–e47.','https://doi.org/10.1093/cid/ciy866'],
+'idsa-diar':['Shane AL, et al. 2017 IDSA Clinical Practice Guidelines for the Diagnosis and Management of Infectious Diarrhea. Clin Infect Dis. 2017;65(12):e45–e80.','https://doi.org/10.1093/cid/cix669'],
+'acg-erge':['Katz PO, et al. ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease. Am J Gastroenterol. 2022;117(1):27–56.','https://doi.org/10.14309/ajg.0000000000001538'],
+'acg-hp':['Chey WD, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730–1753.','https://doi.org/10.14309/ajg.0000000000002968']
+});
+})();
