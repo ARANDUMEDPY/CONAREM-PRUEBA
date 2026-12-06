@@ -540,6 +540,41 @@ button,a,.row,.tile,.chip,.hcard{-webkit-user-select:none;user-select:none}
 .plan.rec{border-color:var(--goldfill)}
 .pbadge{position:absolute;top:12px;right:12px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--goldfill);color:var(--onGold)}
 .codes pre{white-space:pre-wrap;font-size:15px;font-weight:700;letter-spacing:.04em;background:var(--panel2);padding:12px;border-radius:12px;margin:0 0 8px;-webkit-user-select:text;user-select:text}
+/* v53: vista de escritorio (pantallas de 1100 px o más) */
+@media (min-width:1100px){
+body{padding-left:248px}
+.app{max-width:1200px;padding:0 28px 48px}
+.nav{left:0!important;top:0;bottom:0!important;transform:none!important;width:248px!important;max-width:none!important;border-radius:0!important;border:0;border-right:1px solid var(--soft);box-shadow:none!important;padding:104px 14px 24px}
+.nav::before{content:"Dosis";position:absolute;left:30px;top:30px;font:800 27px Sora,'Plus Jakarta Sans',sans-serif;color:var(--ink);letter-spacing:-.02em}
+.nav::after{content:"Indicaciones · Arandú Med";position:absolute;left:30px;top:66px;font-size:12.5px;color:var(--mute)}
+.nav div{display:flex!important;flex-direction:column;height:auto!important;gap:6px;padding:0!important}
+.nav a{flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;height:50px;padding:0 18px;font-size:15px!important;border-radius:14px}
+.nav a svg{width:22px;height:22px}
+.top{border-radius:0 0 26px 26px;border:1px solid var(--soft);border-top:0;padding-left:32px!important;padding-right:32px!important}
+.top h1{font-size:38px}
+.top>div:first-child .brand{visibility:hidden}
+.search{height:60px;max-width:720px}
+.pad{padding-left:4px;padding-right:4px}
+.hcards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.hcard{width:auto}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}
+.tile{height:132px;padding:16px}
+.tile b{font-size:18px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}
+.list .row:nth-child(odd){border-right:1px solid var(--soft)}
+.cgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.catb{padding:18px}
+.stk{border-radius:0 0 20px 20px}
+.sct{grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px}
+.sct button{flex-direction:row;gap:10px;min-height:52px}
+.idx{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.scn>.band{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:14px;align-items:start;padding:0 18px}
+.scn>.band>*{grid-column:1/-1}
+.scn>.band>.opt{grid-column:auto;margin:6px 0;height:calc(100% - 12px)}
+.scn>.band>.bh{margin-left:-18px;margin-right:-18px;width:calc(100% + 36px)}
+.jump{right:40px;bottom:32px}
+.wm{left:248px}
+}
 </style>
 
 <div class="wm" aria-hidden="true" hidden><span>Dr. [NOMBRE] · Dosis</span><span>Dr. [NOMBRE] · Dosis</span><span>Dr. [NOMBRE] · Dosis</span><span>Dr. [NOMBRE] · Dosis</span><span>Dr. [NOMBRE] · Dosis</span><span>Dr. [NOMBRE] · Dosis</span></div>
