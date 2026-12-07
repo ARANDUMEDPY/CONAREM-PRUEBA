@@ -1414,6 +1414,67 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-moz-o
 .wa-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.mc-col .mc-bar:hover .mc-ch{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}.mc-ch{transition:transform .2s,background .15s,color .15s}}
 </style>
+<style id="v2">
+/* ===== Rediseño v2 (dic 2026): un color de acción, superficies planas, títulos semibold, sin brillos ===== */
+:root{--r-card:20px;--r-ctl:14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not(.una):not(.sub){--bg:#0F1012;--surface:#18191C;--fg:#F1F1F3;--muted:#A4A7B0;--line:#26282D;--accent:#4CC2B7;--accent-soft:#1F2A29;--cta:#4CC2B7;--cta-fg:#0B2422}}
+:root[data-theme="dark"]:not(.una):not(.sub){--bg:#0F1012;--surface:#18191C;--fg:#F1F1F3;--muted:#A4A7B0;--line:#26282D;--accent:#4CC2B7;--accent-soft:#1F2A29;--cta:#4CC2B7;--cta-fg:#0B2422}
+:root[data-theme="light"]:not(.una):not(.sub){--cta:#0D6B66;--cta-fg:#FFFFFF}
+/* títulos */
+h1,h2,h3,.rs-t,.cheer,.big,.tb-t,.rec-l{font-weight:600!important;letter-spacing:-0.015em}
+#app h2{font-size:1.12rem}
+/* tarjetas y botones */
+#app .card{border-radius:var(--r-card);box-shadow:none}
+.btn{border-radius:99px!important;box-shadow:none!important;font-weight:700}
+.btn.buy{background:var(--cta)!important;border-color:var(--cta)!important;color:var(--cta-fg)!important;filter:none}
+.btn.cta{background:var(--cta);border-color:var(--cta);color:var(--cta-fg)}
+.btn.ghost,.btn.gh{background:transparent!important;border:1px solid color-mix(in srgb,var(--fg) 22%,var(--line))!important;color:var(--fg)!important}
+select,input[type=email],input[type=password],input[type=text],textarea{border-radius:var(--r-ctl)!important}
+/* Mi centro: tarjeta principal plana y botón de acción */
+.card.mc-top{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.card.mc-top *{text-shadow:none!important}
+.card.mc-top h2,.card.mc-top b{color:var(--fg)!important}.card.mc-top p,.card.mc-top small,.card.mc-top span{color:var(--muted)}
+.mc-go{background:var(--cta)!important;color:var(--cta-fg)!important;box-shadow:none!important;border-radius:99px!important}
+.mc-go b,.mc-go small,.mc-go span{color:var(--cta-fg)!important}
+.mc-top .mc-k>div,.mc-k>div{background:var(--bg)!important;border:1px solid var(--line)!important}
+.mc-top .mc-weak{background:var(--bg)!important;border:1px solid var(--line)!important}.mc-top .mc-weak .btn{color:var(--fg)!important;border-color:var(--line)!important}
+.card.mc-pr{background:var(--surface)!important;border:1px solid var(--line)!important}
+.dh-k div+div b{color:var(--fg)!important}
+/* novedades: puntito en vez de cartel */
+#mainNav .nw{font-size:0!important;width:8px;height:8px;min-width:0;padding:0!important;border-radius:50%!important;background:var(--accent)!important;box-shadow:none!important}
+/* tip y opciones */
+.seqgo{border-style:dashed!important;border-radius:16px!important}
+.opt{border-radius:16px!important}
+/* carrusel: tarjetas planas */
+.sh-c{border-radius:20px!important}.sh-go{border-radius:99px!important}
+/* aviso de prueba */
+.trialbar{background:transparent!important;border:1px dashed color-mix(in srgb,var(--fg) 25%,var(--line))!important;border-radius:16px!important}
+/* acceso: pantalla propia */
+.gate.auth>*:not(#acceso):not(.loginbtn){display:none!important}
+.gate.auth .loginbtn{display:none!important}
+.gate.auth #acceso{min-height:100svh;justify-content:center;padding:24px 0}
+.gate.auth #fLogin{background:transparent;border:0;padding:0}
+.au-top{display:none}.au-only{display:none!important}.gate.auth .au-only{display:grid!important}
+.gate.auth .au-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.au-back{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.au-logo{width:64px;height:64px;border-radius:20px;background:color-mix(in srgb,var(--fg) 4%,var(--bg));border:1px solid var(--line);display:grid;place-items:center;margin:8px 0 4px}
+.gate.auth #fLogin h2{font-size:1.75rem}
+.gate.auth #bMain{width:100%;min-height:52px;font-size:1rem}
+.gate.auth #fLogin .row{width:100%}
+/* carga */
+.ld2{display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 0 10px}
+.ld2 .au-logo{width:96px;height:96px;border-radius:28px;animation:fxPop2 .6s both}
+.ld2 b{font:700 1.4rem var(--display);letter-spacing:-.02em}.ld2 b span{color:var(--accent)}
+#loading{align-items:center;text-align:center;background:transparent!important;border:0!important}
+#loading .pbar{width:180px;height:4px}
+@keyframes fxPop2{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.ld2 .au-logo{animation:none}}
+.card.mc-top .mc-go b,.card.mc-top .mc-go small,.card.mc-top .mc-go span{color:var(--cta-fg)!important}
+#app .card.mc-top .mc-go,#app .card.mc-top .mc-go *{color:var(--cta-fg)!important}
+.gate:has(#loading:not([hidden])) #miniBrand{display:none!important}
+.gate:has(#loading:not([hidden])) #acceso{min-height:80svh;justify-content:center}
+.gate.auth #acceso{justify-content:flex-start;padding-top:8px}
+</style>
 </head>
 <body>
 
@@ -1508,6 +1569,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-moz-o
   <div class="formwrap" id="acceso">
 
   <form class="card" id="fLogin" autocomplete="on">
+    <div class="au-top"><button type="button" class="au-back" id="auBack" aria-label="Volver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div><span class="au-logo au-only"><svg width="58%" height="58%" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 19.5 12 4.5l6.5 15" stroke="currentColor" stroke-width="2.3" style="color:var(--fg)"/><path d="M12 11.5v5.5M9.2 14.2h5.6" stroke="var(--accent)" stroke-width="2.3"/></svg></span>
     <h2 id="lTitle">Ingresar</h2>
     <label>Correo<input id="email" type="email" required autocomplete="email"></label>
     <label id="passWrap">Contraseña<input id="pass" type="password" minlength="6" required autocomplete="current-password"></label>
@@ -1548,7 +1610,7 @@ body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-moz-o
     <div class="row" style="justify-content:flex-start"><button class="btn" type="submit">Guardar</button></div>
   </form>
 
-  <div class="card" id="loading" hidden><svg id="ldSvg" class="ldsvg" viewBox="0 0 320 190" aria-hidden="true"><defs><linearGradient id="ldSky" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0B1D33"/><stop offset=".6" stop-color="#123C55"/><stop offset="1" stop-color="#F08A5D" stop-opacity=".55"/></linearGradient><radialGradient id="ldGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC94A" stop-opacity=".75"/><stop offset="1" stop-color="#FFC94A" stop-opacity="0"/></radialGradient><clipPath id="ldClip"><rect x="0" y="0" width="320" height="190" rx="18"/></clipPath></defs><g clip-path="url(#ldClip)"><rect width="320" height="190" fill="url(#ldSky)"/><g class="ld-stars" fill="#fff"><circle cx="30" cy="22" r="1.2"/><circle cx="70" cy="40" r=".9"/><circle cx="112" cy="16" r="1.1"/><circle cx="160" cy="34" r=".8"/><circle cx="198" cy="14" r="1"/><circle cx="48" cy="70" r=".8"/><circle cx="140" cy="58" r=".9"/></g><path d="M0 150 L50 104 L92 132 L140 92 L182 120 L230 70 L268 40 L320 92 L320 190 L0 190Z" fill="#0E2438"/><path d="M0 176 L40 150 L96 160 L150 130 L210 112 L262 52 L300 96 L320 120 L320 190 L0 190Z" fill="#14324A"/><g transform="translate(262 46)"><circle r="46" fill="url(#ldGlow)"/><g class="ld-rays" stroke="#FFC94A" stroke-width="2" stroke-linecap="round" opacity=".55"><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(0)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(30)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(60)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(90)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(120)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(150)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(180)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(210)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(240)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(270)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(300)"/><line x1="0" y1="-26" x2="0" y2="-36" transform="rotate(330)"/></g><rect x="-17" y="-20" width="34" height="22" rx="3" fill="#EEF3F9"/><path d="M-20 -20 L0 -32 L20 -20Z" fill="#C9D7E8"/><rect x="-3.5" y="-15" width="7" height="12" fill="#F08A5D"/><rect x="-6" y="-12.5" width="12" height="7" fill="#F08A5D"/><g class="ld-flag"><line x1="18" y1="-20" x2="18" y2="-44" stroke="#EEF3F9" stroke-width="2"/><path class="ld-fl" d="M18 -44 L36 -39 L18 -34Z" fill="#FFC94A"/></g><rect x="-30" y="5" width="60" height="15" rx="7.5" fill="#FFC94A"/><text x="0" y="15.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0D1321" font-family="var(--display)">TU PLAZA</text></g><path id="ldRoad" d="M18 166 C 60 166 110 164 128 154 C 146 144 70 140 76 124 C 82 108 176 116 194 104 C 212 92 140 92 146 78 C 152 64 220 76 236 68" fill="none" stroke="#2B4A63" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path id="ldTrail" d="M18 166 C 60 166 110 164 128 154 C 146 144 70 140 76 124 C 82 108 176 116 194 104 C 212 92 140 92 146 78 C 152 64 220 76 236 68" fill="none" stroke="#2BD1BD" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 999"/><g id="ldCk" font-family="var(--display)" font-size="6.5" font-weight="800"></g><g id="ldW" transform="translate(18 163)"><g class="ld-bob" transform="rotate(8)"><g class="ld-l1"><line x1="0" y1="-10" x2="-2" y2="0" stroke="#22324A" stroke-width="3.2" stroke-linecap="round"/></g><g class="ld-l2"><line x1="0" y1="-10" x2="2" y2="0" stroke="#22324A" stroke-width="3.2" stroke-linecap="round"/></g><path class="ld-coat" d="M-5 -24 L5 -24 L7 -8 L-8 -6Z" fill="#F4F7FB"/><line x1="0" y1="-24" x2="0" y2="-10" stroke="#2BD1BD" stroke-width="2.6"/><path d="M-3 -23 Q-4 -15 1 -14 Q5 -14 4 -20" fill="none" stroke="#2B6F8F" stroke-width="1.2"/><circle cx="1" cy="-13.5" r="1.4" fill="#2B6F8F"/><g class="ld-arm"><line x1="0" y1="-22" x2="6" y2="-15" stroke="#F4F7FB" stroke-width="3" stroke-linecap="round"/></g><g class="ld-arm2"><line x1="0" y1="-22" x2="-6" y2="-15" stroke="#E6ECF3" stroke-width="3" stroke-linecap="round"/></g><circle cx="0.5" cy="-29.5" r="5" fill="#F2C6A0"/><path d="M-4.5 -31 Q0 -37.5 5.5 -31.5 Q2 -33 -4.5 -31Z" fill="#3A2A1F"/></g><g class="ld-dust" fill="#9FB2C9"><circle cx="-6" cy="-1" r="1.4"/><circle cx="-10" cy="-2" r="1"/></g></g></g></svg><p style="margin:0" id="loadTxt">Cargando preguntas…</p><div class="pbar"><i id="loadBar"></i></div></div>
+  <div class="card" id="loading" hidden><div class="ld2"><span class="au-logo"><svg width="58%" height="58%" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 19.5 12 4.5l6.5 15" stroke="currentColor" stroke-width="2.3" style="color:var(--fg)"/><path d="M12 11.5v5.5M9.2 14.2h5.6" stroke="var(--accent)" stroke-width="2.3"/></svg></span><b>Arandu<span>Med</span></b></div><p style="margin:0" id="loadTxt">Cargando preguntas…</p><div class="pbar"><i id="loadBar"></i></div></div>
   </div>
 <footer class="lfoot" id="lfoot">
   <div class="soc"><a class="sbtn" id="lnkIg" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="3.5"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8 5.5l1.3-2h5.4l1.3 2"/></svg><span>Instagram</span></a><a class="sbtn" id="lnkWa" aria-label="WhatsApp" title="WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg><span>WhatsApp</span></a></div>
@@ -2237,7 +2299,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.07-h';let nlog=0;
+const VER='2026.12.07-v2';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2296,7 +2358,7 @@ function waLink(t){return 'https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponen
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{const pl=b.dataset.plan;
     e.preventDefault();if(typeof setMode==='function')setMode(b.dataset.go==='signup'?'signup':'login');
     if(pl)msg('lMsg','Creá tu cuenta y después activás el plan '+pl+' con tu código de acceso.',true);
-    $('acceso').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{try{$('email').focus({preventScroll:true})}catch(_){}} ,450)}))})();
+    $('gate').classList.add('auth');window.scrollTo(0,0);setTimeout(()=>{try{$('email').focus({preventScroll:true})}catch(_){}} ,300)}));const ab=$('auBack');if(ab)ab.onclick=()=>{$('gate').classList.remove('auth');window.scrollTo(0,0)}})();
 
 // Copia confiable (también en iPhone y en el navegador de Instagram): primero por selección, después por la API
 function copyNow(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(_){}
