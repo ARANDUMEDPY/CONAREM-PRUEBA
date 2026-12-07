@@ -101,6 +101,8 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 .ai{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
 .ai .em{font-weight:600;overflow-wrap:anywhere}.ai .sub{font-size:.8rem;color:var(--muted)}
 .ai .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){.ai .acts{display:grid;grid-template-columns:1fr 1fr}.ai .acts>*{width:auto!important;text-align:center}}
+.ai-done{opacity:.55}.ai-done:hover{opacity:1}.ctd{color:var(--ok);font-weight:700}
 .empty{padding:16px;text-align:center;color:var(--muted);font-size:.88rem;border:1px dashed var(--line);border-radius:14px}
 .ahead{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
 .cnt{font:800 .78rem var(--body);color:var(--bg);background:var(--cta);border-radius:99px;padding:2px 9px}
@@ -137,6 +139,27 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 .ucf summary{cursor:pointer;font-weight:700}.ucf summary b{margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--line)}
 .ucr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
 .ucr .em{font-weight:600;word-break:break-all}.ucr small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}.ucr .ac{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Usuarios en el celular: cada persona es una tarjeta */
+.uwa{display:none}
+@media (max-width:760px){
+ #uBody,#uBody tr,#uBody td{display:block}
+ .scroll:has(#uBody) thead{display:none}
+ .scroll:has(#uBody){overflow:visible;border:0;background:none}
+ #uBody tr.r{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px 14px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+ #uBody tr.r td{padding:0;border:0;white-space:normal}
+ #uBody tr.r td:nth-child(1){grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;word-break:break-all}
+ #uBody tr.r td:nth-child(n+3)::before{display:block;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+ #uBody tr.r td:nth-child(3)::before{content:"Alta"}#uBody tr.r td:nth-child(4)::before{content:"Acceso hasta"}#uBody tr.r td:nth-child(5)::before{content:"Preguntas 7 d · total"}
+ #uBody tr.r td:nth-child(6)::before{content:"Aciertos"}#uBody tr.r td:nth-child(7)::before{content:"Última vez"}#uBody tr.r td:nth-child(8)::before{content:"Dispositivos"}
+ #uBody tr.r td:nth-child(2){grid-column:1/-1}
+ .uwa{display:inline-block;margin-left:auto;font-size:.75rem;font-weight:800;padding:5px 10px;border-radius:99px;background:#25D366;color:#06281a;text-decoration:none;word-break:normal}
+ #uBody tr.det{margin:-4px 0 12px}#uBody tr.det>td{padding:12px 4px}
+}
+
+.pchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.pchips button{font:600 .84rem var(--body);padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.pchips button[aria-pressed=true]{background:var(--accent,var(--cta));border-color:var(--accent,var(--cta));color:var(--bg)}
 </style>
 </head>
 <body>
@@ -181,6 +204,7 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 </section>
 
 <section class="view" id="v-att">
+  <div class="card"><div class="ahead"><h2>Les vence el plan o ya se les venció</h2><span class="cnt" id="cA4"></span></div><p class="hint">Planes pagos que vencen en los próximos 7 días o vencieron hace menos de 14. Es el momento de ofrecer la renovación.</p><div class="att" id="att4"></div></div>
   <div class="card"><div class="ahead"><h2>Se registraron y no activaron nada</h2><span class="cnt" id="cA1"></span></div><p class="hint">Con «Activar prueba (50 preguntas)» les das la prueba gratis. «Copiar mensaje» te deja el texto listo para Instagram.</p><div class="att" id="att1"></div></div>
   <div class="card"><div class="ahead"><h2>Van por la mitad de su prueba (20 a 49 de 50)</h2><span class="cnt" id="cA2"></span></div><p class="hint">Ya le están sacando provecho: buen momento para ofrecerles el plan.</p><div class="att" id="att2"></div></div>
   <div class="card"><div class="ahead"><h2>Terminaron sus 50 preguntas y no compraron</h2><span class="cnt" id="cA3"></span></div><p class="hint">Su progreso sigue guardado. Cuenta las respuestas totales, incluidas las de la prueba anterior de 3 días. Los que dejaron su WhatsApp tienen el botón verde.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn gh sm" id="cpMails">Copiar todos los correos</button><button class="btn gh sm" id="cpMailTxt">Copiar texto del correo</button></div><p class="hint" style="margin-top:-4px">Pegá los correos en <b>CCO</b> (copia oculta) para que no se vean entre sí. «Todos» = todos los que probaron y no compraron, sin límite de fecha.</p><div class="att" id="att3"></div></div>
@@ -194,7 +218,7 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
       <div style="display:flex;flex-direction:column;gap:14px">
         <div><div class="step"><i>1</i>¿Quién compró?</div>
         <label>Correo de la cuenta<input id="sEmail" type="email" list="emList" placeholder="correo@ejemplo.com"><datalist id="emList"></datalist></label></div>
-        <div><div class="step"><i>2</i>¿Qué compró?</div>
+        <div id="sStep2"><div class="step"><i>2</i>¿Qué compró?</div><div class="pchips" id="sChips" role="tablist" aria-label="Producto"></div>
           <div class="tgrp">📚 Banco CONAREM</div>
           <div class="tiles"><button type="button" class="tile" data-pv="month"><b>Mensual</b><small data-pr="month"></small></button><button type="button" class="tile" data-pv="full"><b>Completo</b><small data-pr="full"></small></button><button type="button" class="tile" data-pv="two"><b>2 exámenes</b><small data-pr="two"></small></button><button type="button" class="tile" data-pv="year"><b>Combo Anual</b><small data-pr="year"></small></button></div>
           <div class="tgrp">🏥 Banco FCM-UNA (examen de la UNA)</div>
@@ -249,7 +273,7 @@ td.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 <section class="view" id="v-users">
   <div class="card">
     <div class="ahead"><h2>Usuarios</h2><div class="row" style="gap:8px"><button class="btn gh sm" id="uRef" type="button">Actualizar</button><button class="btn gh sm" id="uCsv" type="button">Descargar Excel (CSV)</button></div></div>
-    <div class="row"><label style="flex:2">Buscar<input id="uQ" placeholder="Correo…"></label></div>
+    <div class="row"><label style="flex:2">Buscar<input id="uQ" placeholder="Correo o WhatsApp…" inputmode="search"></label></div>
     <div id="uConf"></div>
     <div class="pills" id="uF"></div>
     <p class="msg" id="uMsg"></p>
@@ -381,7 +405,7 @@ $('upGo').onclick=async()=>{const fs=[...$('upFiles').files];if(!fs.length){msg(
 function goTab(t){document.querySelector('.tabs button[data-t="'+t+'"]').click()}
 
 /* ---------- Datos ---------- */
-let P=[],ST={},DS={},SALES=[],REPS=[],PROMO_LEFT=null;
+let P=[],ST={},DS={},SALES=[],REPS=[],PROMO_LEFT=null,CT={};
 function isTrial(p){return !!(p&&p.trial_active)}
 function paidBy(p){const e=(p.email||'').toLowerCase();return SALES.some(s=>s.email.toLowerCase()===e&&s.plan!=='Regalo +1 semana'&&!/^Resumen/.test(s.plan||''))}
 function status(p){if(p.is_admin)return'admin';const now=new Date();if(!p.access_until&&((p.smi_until&&new Date(p.smi_until)>now)||(p.scg_until&&new Date(p.scg_until)>now)||(p.spd_until&&new Date(p.spd_until)>now)))return'pago';if(!p.access_until&&!p.trial_started)return'sin';const on=p.access_until&&new Date(p.access_until)>now;const paid=paidBy(p);
@@ -392,12 +416,12 @@ const GRP={pago:['pago'],prueba:['prueba'],regalo:['regalo'],recup:['pvencida','
 const tag=s=>'<span class="tag '+SCLS[s]+'">'+SLAB[s]+'</span>';
 
 async function loadAll(){
-  const [pr,st,ds,sl,rp,pl,tr,bs]=await Promise.all([
+  const [pr,st,ds,sl,rp,pl,tr,bs,ct]=await Promise.all([
     sb.from('profiles').select('id,email,access_until,created_at,is_admin,trial_started,trial_active,revoked_reason,whatsapp,wa_optin,fcm_until,carrera_until,smi_until,scg_until,spd_until,blocked_until').order('created_at',{ascending:false}).limit(2000),
     sb.rpc('admin_student_stats'),sb.rpc('admin_device_stats'),
     sb.from('sales').select('*').order('at',{ascending:false}).limit(2000),
     sb.from('question_reports').select('*').order('at',{ascending:false}).limit(500),
-    sb.rpc('trial_promo_left'),sb.rpc('admin_traffic',{p_days:14}),sb.rpc('admin_bank_stats')]);
+    sb.rpc('trial_promo_left'),sb.rpc('admin_traffic',{p_days:14}),sb.rpc('admin_bank_stats'),sb.from('admin_contacts').select('email,kind,at').order('at',{ascending:false}).limit(3000)]);
   if(pr.error){msg('uMsg',pr.error.message);}
   P=pr.data||[];ST={};(st.data||[]).forEach(s=>ST[(s.email||'').toLowerCase()]=s);
   // Bancos aparte (Sub MI, Sub Cirugía, FCM-UNA): se suman a los totales y se guardan por banco para el detalle
@@ -405,7 +429,7 @@ async function loadAll(){
     if(!s.banks){s.banks={};s.banks.T={answered:s.answered||0,correct:s.correct||0,answered_7d:s.answered_7d||0}}
     s.banks[b.bank]=b;s.answered=(s.answered||0)+b.answered;s.correct=(s.correct||0)+b.correct;s.answered_7d=(s.answered_7d||0)+b.answered_7d;s.correct_7d=(s.correct_7d||0)+b.correct_7d;s.sims=(s.sims||0)+(b.sims||0);
     if(b.last_ans&&(!s.last_active||b.last_ans>s.last_active))s.last_active=b.last_ans});DS={};(ds.data||[]).forEach(s=>DS[(s.email||'').toLowerCase()]=s);
-  TR=tr&&tr.data||[];SALES=sl.data||[];REPS=rp.data||[];PROMO_LEFT=typeof pl.data==='number'?pl.data:null;
+  CT={};(ct&&ct.data||[]).forEach(c=>{const k=(c.email||'').toLowerCase();if(!CT[k])CT[k]=c});TR=tr&&tr.data||[];SALES=sl.data||[];REPS=rp.data||[];PROMO_LEFT=typeof pl.data==='number'?pl.data:null;
   $('emList').innerHTML=P.filter(p=>!p.is_admin).map(p=>'<option value="'+esc(p.email)+'">').join('');
   renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();
 }
@@ -477,18 +501,35 @@ function mEnds(){const p=priceNow();return '¡Hola! 🔥 Vemos que venís aprove
 function mEnded(){const p=priceNow();return '¡Hola! 🎓 Terminaste tus 50 preguntas gratis en AranduMed. ¿Qué te pareció? Tu progreso sigue guardado: si querés seguir con las más de 1.500 restantes, el plan Completo está a '+gs(p.full)+(p.note?' ('+p.note+')':'')+'. ¿Te paso los datos para pagar?'}
 function waBtn(p,fn){if(!p.whatsapp||!p.wa_optin)return '';return '<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/'+p.whatsapp+'?text='+encodeURIComponent(fn())+'">WhatsApp</a>'}
 function mMail(){const p=priceNow();return 'Asunto: Tu progreso en AranduMed sigue guardado\n\n¡Hola! 👋\n\nHace unos días probaste AranduMed. Tu progreso sigue guardado: las preguntas que respondiste, tus errores y tu puesto estimado.\n\nSi querés seguir preparándote para la CONAREM, el plan Completo (hasta el examen) está a '+gs(p.full)+(p.note?' ('+p.note+')':'')+'. Incluye las preguntas de la CONAREM 2016–2026 comentadas, simulacros, los resúmenes de Medicina Interna y Pediatría, y las video clases.\n\nPara activarlo, respondé este correo o escribinos por WhatsApp: https://wa.me/595994314870\n\n¡Éxitos con el estudio!\nEquipo AranduMed\n'+SITE}
-function aiRow(p,sub,acts){return '<div class="ai"><div><div class="em">'+esc(p.email)+(p.whatsapp?' <span class="hint" style="display:inline">· 📲 '+(p.wa_optin?'':'(sin permiso) ')+'0'+esc(String(p.whatsapp).replace(/^595/,''))+'</span>':'')+'</div><div class="sub">'+sub+'</div></div><div class="acts">'+acts+'</div></div>'}
+function ctAgo(d){const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?'hace minutos':h<24?'hace '+h+' h':Math.round(h/24)===1?'ayer':'hace '+Math.round(h/24)+' días'}
+async function markCt(email,kind,el){const {error}=await sb.from('admin_contacts').insert({email,kind});if(error){if(el)el.textContent='Error: '+error.message;return}CT[email.toLowerCase()]={email,kind,at:new Date().toISOString()};renderAtt()}
+const recent=p=>{const c=CT[(p.email||'').toLowerCase()];return c&&(Date.now()-new Date(c.at))<5*864e5};
+const byCt=(a,b)=>(recent(a)?1:0)-(recent(b)?1:0);
+function aiRow(p,sub,acts,kind){const c=CT[(p.email||'').toLowerCase()];const rc=recent(p);
+  sub+=c?' · <span class="ctd">✓ Escrito '+ctAgo(c.at)+'</span>':'';
+  acts=acts.replace('class="btn sm wa"','class="btn sm wa" data-ctw="'+esc(p.email)+'" data-ck="'+(kind||'')+'"')+(c&&rc?'<button class="btn gh sm" data-ctu="'+esc(p.email)+'">Deshacer</button>':'<button class="btn gh sm" data-ct="'+esc(p.email)+'" data-ck="'+(kind||'')+'">Ya le escribí</button>');
+  return '<div class="ai'+(rc?' ai-done':'')+'"><div><div class="em">'+esc(p.email)+(p.whatsapp?' <span class="hint" style="display:inline">· 📲 '+(p.wa_optin?'':'(sin permiso) ')+'0'+esc(String(p.whatsapp).replace(/^595/,''))+'</span>':'')+'</div><div class="sub">'+sub+'</div></div><div class="acts">'+acts+'</div></div>'}
 function renderAtt(){const now=Date.now();const U=P.filter(p=>!p.is_admin);
   const a1=U.filter(p=>status(p)==='sin');
   const ans=p=>{const s=ST[p.email.toLowerCase()];return s?s.answered:0};
   const a2=U.filter(p=>status(p)==='prueba'&&ans(p)>=20&&ans(p)<50).sort((x,y)=>ans(y)-ans(x));
   const a3=U.filter(p=>status(p)==='prueba'&&ans(p)>=50).sort((x,y)=>ans(y)-ans(x));
   const ago=d=>{const h=Math.round((now-new Date(d))/36e5);return h<1?'hace minutos':h<24?'hace '+h+' h':'hace '+Math.round(h/24)+' días'};
-  $('att1').innerHTML=a1.map(p=>aiRow(p,'Se registró '+ago(p.created_at),waBtn(p,mNoAct)+'<button class="btn sm" data-trial="'+esc(p.email)+'">Activar prueba (50 preguntas)</button><button class="btn gh sm" data-cm="1">Copiar mensaje</button>')).join('')||'<div class="empty">Nadie pendiente 🎉</div>';
-  $('att2').innerHTML=a2.map(p=>{const s=ST[p.email.toLowerCase()];return aiRow(p,(s?s.answered:0)+' de 50 preguntas · empezó '+ago(p.trial_started),waBtn(p,mEnds)+'<button class="btn gh sm" data-cm="2">Copiar mensaje</button><button class="btn sm" data-sell="'+esc(p.email)+'">Vender</button>')}).join('')||'<div class="empty">Nadie va por la mitad de su prueba todavía.</div>';
-  $('att3').innerHTML=a3.map(p=>{const s=ST[p.email.toLowerCase()];return aiRow(p,(s?s.answered:0)+' preguntas respondidas · empezó '+ago(p.trial_started),waBtn(p,mEnded)+'<button class="btn gh sm" data-cm="3">Copiar mensaje</button><button class="btn sm" data-sell="'+esc(p.email)+'">Vender</button>')}).join('')||'<div class="empty">Nadie en esta lista.</div>';
-  [['cA1',a1],['cA2',a2],['cA3',a3]].forEach(([id,a])=>{$(id).textContent=a.length;$(id).classList.toggle('z',!a.length)});
-  const tot=a1.length+a2.length;$('bdAtt').textContent=tot||'';
+  a1.sort(byCt);a2.sort(byCt);a3.sort(byCt);
+  $('att1').innerHTML=a1.map(p=>aiRow(p,'Se registró '+ago(p.created_at),waBtn(p,mNoAct)+'<button class="btn sm" data-trial="'+esc(p.email)+'">Activar prueba (50 preguntas)</button><button class="btn gh sm" data-cm="1">Copiar mensaje</button>','sin')).join('')||'<div class="empty">Nadie pendiente 🎉</div>';
+  $('att2').innerHTML=a2.map(p=>{const s=ST[p.email.toLowerCase()];return aiRow(p,(s?s.answered:0)+' de 50 preguntas · empezó '+ago(p.trial_started),waBtn(p,mEnds)+'<button class="btn gh sm" data-cm="2">Copiar mensaje</button><button class="btn sm" data-sell="'+esc(p.email)+'">Vender</button>','mitad')}).join('')||'<div class="empty">Nadie va por la mitad de su prueba todavía.</div>';
+  $('att3').innerHTML=a3.map(p=>{const s=ST[p.email.toLowerCase()];return aiRow(p,(s?s.answered:0)+' preguntas respondidas · empezó '+ago(p.trial_started),waBtn(p,mEnded)+'<button class="btn gh sm" data-cm="3">Copiar mensaje</button><button class="btn sm" data-sell="'+esc(p.email)+'">Vender</button>','termino')}).join('')||'<div class="empty">Nadie en esta lista.</div>';
+  const pend=p=>!recent(p);
+  const a4=U.filter(p=>{if(!p.access_until||p.trial_active)return false;const s=status(p);if(s!=='pago'&&s!=='expago')return false;const d=(new Date(p.access_until)-now)/864e5;return d<=7&&d>=-14}).sort((x,y)=>byCt(x,y)||new Date(x.access_until)-new Date(y.access_until));
+  const mRen=p=>()=>{const v=new Date(p.access_until)>new Date();return '¡Hola! 😊 Te escribimos de AranduMed. '+(v?'Tu acceso vence el '+fd(p.access_until)+'.':'Tu acceso venció el '+fd(p.access_until)+', pero tu progreso sigue guardado.')+' Si querés seguir preparándote, te paso las opciones para renovar. ¿Te las mando?'};
+  $('att4').innerHTML=a4.map(p=>{const v=new Date(p.access_until)>new Date(),d=Math.round(Math.abs(new Date(p.access_until)-now)/864e5);return aiRow(p,(v?'Vence '+(d===0?'hoy':'en '+d+' día'+(d===1?'':'s')):'Venció hace '+d+' día'+(d===1?'':'s'))+' ('+fd(p.access_until)+')',waBtn(p,mRen(p))+'<button class="btn gh sm" data-cmr="'+esc(p.email)+'">Copiar mensaje</button><button class="btn sm" data-sell="'+esc(p.email)+'">Renovar</button>','vence')}).join('')||'<div class="empty">Nadie con vencimiento cerca.</div>';
+  document.querySelectorAll('#v-att [data-cmr]').forEach(b=>b.onclick=()=>{const p=P.find(x=>x.email===b.dataset.cmr);copy(mRen(p)(),b)});
+  document.querySelectorAll('#v-att [data-ct]').forEach(b=>b.onclick=()=>{b.disabled=true;markCt(b.dataset.ct,b.dataset.ck,b)});
+  document.querySelectorAll('#v-att [data-ctw]').forEach(a=>a.addEventListener('click',()=>{if(!recent({email:a.dataset.ctw}))setTimeout(()=>markCt(a.dataset.ctw,a.dataset.ck),400)}));
+  document.querySelectorAll('#v-att [data-ctu]').forEach(b=>b.onclick=async()=>{b.disabled=true;const em=b.dataset.ctu;const c=CT[em.toLowerCase()];
+    const {error}=await sb.from('admin_contacts').delete().eq('email',c.email).eq('at',c.at);if(error){b.textContent='Error: '+error.message;return}delete CT[em.toLowerCase()];renderAtt()});
+  [['cA4',a4.filter(pend)],['cA1',a1.filter(pend)],['cA2',a2.filter(pend)],['cA3',a3.filter(pend)]].forEach(([id,a])=>{$(id).textContent=a.length;$(id).classList.toggle('z',!a.length)});
+  const tot=a1.filter(pend).length+a2.filter(pend).length+a4.filter(pend).length;$('bdAtt').textContent=tot||'';
   {const all=a3;$('cpMails').textContent='Copiar todos los correos ('+all.length+')';$('cpMails').onclick=()=>copy(all.map(p=>p.email).join(', '),$('cpMails'));$('cpMailTxt').onclick=()=>copy(mMail(),$('cpMailTxt'))}
   document.querySelectorAll('#v-att [data-cm]').forEach(b=>b.onclick=()=>copy([null,mNoAct,mEnds,mEnded][+b.dataset.cm](),b));
   document.querySelectorAll('#v-att [data-sell]').forEach(b=>b.onclick=()=>{goTab('sell');$('sEmail').value=b.dataset.sell;renderSellPrev()});
@@ -501,7 +542,7 @@ function pendRes(){const out=[];const ks=Object.keys(RES_PL);
   SALES.forEach(s=>{const k=ks.find(k=>s.plan===resName(k));if(!k)return;const em=(s.email||'').toLowerCase();
     const done=SALES.some(x=>(x.email||'').toLowerCase()===em&&x.plan===doneName(k)&&new Date(x.at)>=new Date(s.at));if(!done)out.push({s,k})});
   return out.sort((a,b)=>new Date(a.s.at)-new Date(b.s.at))}
-function renderReservas(){const L=pendRes();$('cRes').textContent=L.length;
+function renderReservas(){const L=pendRes();$('cRes').textContent=L.length;$('resCard').hidden=!L.length;
   const dl=Math.ceil((new Date(RES_DUE)-Date.now())/864e5);
   $('resList').innerHTML=L.length?L.map(({s,k})=>{const r=RES_PL[k],saldo=r.t-(s.amount||0),p=P.find(x=>(x.email||'').toLowerCase()===(s.email||'').toLowerCase());
     return '<div class="arow" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><b>'+esc(s.email)+'</b><div class="hint" style="margin:2px 0 0">'+esc(r.n)+' · reservó el '+fd(s.at)+' · acceso hasta '+fd(p&&p.access_until)+'</div><div class="hint" style="margin:2px 0 0">Saldo <b style="color:var(--fg)">'+gs(saldo)+'</b> · '+(dl>=0?'quedan '+dl+' días':'<span style="color:var(--bad)">venció el plazo</span>')+'</div></div><div class="row" style="gap:6px"><button class="btn gh sm" type="button" data-rmsg="'+esc(s.email)+'" data-k="'+k+'">Recordatorio</button><button class="btn cta sm" type="button" data-rdone="'+esc(s.email)+'" data-k="'+k+'" data-amt="'+saldo+'">Completar</button></div></div>'}).join(''):'<p class="hint">No hay reservas pendientes.</p>';
@@ -535,7 +576,7 @@ const resName=k=>'Reserva BF · '+RES_PL[k].n,doneName=k=>'Completa reserva · '
 function resMsg(k,u){const r=RES_PL[k];return '¡Listo! ✅ Recibimos tu reserva de Gs. 100.000.\n\n🔓 Ya tenés acceso al banco de preguntas hasta el '+fdl(u)+'.\n🔒 Te quedó congelado el plan '+r.n+' a '+gs(r.t)+' (precio Black Friday).\n💳 Para completarlo te faltan '+gs(r.t-RES_AMT)+', y tenés tiempo hasta el 31 de diciembre.\n\nEntrá con tu correo en '+SITE+' y empezá hoy mismo.\n\n¡Gracias por confiar en nosotros! 💚\nEquipo AranduMed'}
 function doneMsg(k,u){const r=RES_PL[k];return '¡Listo! ✅ Completaste tu plan '+r.n+' de AranduMed.\n\nTenés acceso al banco de preguntas hasta el '+fdl(u)+'.'+(k==='combo'?'\n📘 Tus 10 resúmenes de Medicina Interna ya están en la app: pestaña Resúmenes → «Mis resúmenes».':'')+'\n\n¡Éxitos con el estudio! 💚\nEquipo AranduMed'}
 function sellMsg(plan,u){return '¡Listo! ✅ Ya tenés activo el plan '+PLN[plan]+' de AranduMed hasta el '+fdl(u)+'.\n\nEntrá con tu correo en '+SITE+' y seguí estudiando: no necesitás código. Tu progreso de la prueba se mantiene.\n\n¡Gracias por confiar en nosotros y éxitos con el estudio! 💚\nEquipo AranduMed'}
-function renderSellPrev(){const em=$('sEmail').value.trim().toLowerCase();const plan=$('sPlan').value;const p=P.find(x=>(x.email||'').toLowerCase()===em);
+function renderSellPrev(){if(window.__sellSync)setTimeout(window.__sellSync,0);const em=$('sEmail').value.trim().toLowerCase();const plan=$('sPlan').value;const p=P.find(x=>(x.email||'').toLowerCase()===em);
   $('sResW').hidden=plan!=='res';
   document.querySelectorAll('[data-pv]').forEach(b=>b.classList.toggle('on',b.dataset.pv===plan));document.querySelectorAll('[data-rv]').forEach(b=>b.classList.toggle('on',b.dataset.rv===$('sRes').value));
   {const pr0=priceNow();document.querySelectorAll('[data-pr]').forEach(e=>{const k=e.dataset.pr;e.textContent=gs(k==='smi'?SMI_PRICE:k==='scg'?SCG_PRICE:k==='spd'?SPD_PRICE:isC(k)?cPrice(k):isF(k)?fPrice(k):isR(k)?rPrice(k,1):pr0[k])+(k==='month'?' /mes':k==='r1'?' c/u':'')});$('bfW').hidden=Date.now()>=new Date(RPRICE.until).getTime()&&plan!=='res'}
@@ -559,6 +600,22 @@ function renderSellPrev(){const em=$('sEmail').value.trim().toLowerCase();const 
 }
 ['sEmail','sPlan','sRes','sRName'].forEach(id=>$(id).addEventListener('input',()=>{if(id!=='sEmail')delete $('sAmt').dataset.touched;renderSellPrev()}));
 document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const was=$('sPlan').value;if(/^r(1|3)$/.test(b.dataset.pv)&&!/^r(1|3)$/.test(was))document.querySelectorAll('#sRChk input').forEach(c=>c.checked=false);$('sPlan').value=b.dataset.pv;delete $('sAmt').dataset.touched;renderSellPrev()});
+
+/* Vender: primero el producto, después el plan (se ven solo los botones de ese producto) */
+(function(){const box=$('sStep2');if(!box)return;
+  const G=[...box.querySelectorAll(':scope > .tgrp')].map(h=>{const t=h.nextElementSibling;return {h,t,lab:h.textContent.trim()}}).filter(g=>g.t&&g.t.classList.contains('tiles'));
+  const short=l=>l.replace(/\s*\(.*\)/,'').replace(/^Subespecialidad de /,'Sub ').replace('Banco ','').replace('Flashcards de la Carrera','Flashcards Carrera').replace('Resúmenes de Medicina Interna','Resúmenes');
+  let cur=0;
+  function show(i){cur=i;G.forEach((g,k)=>{const on=k===i;g.h.style.display=on?'':'none';g.t.style.display=on?'':'none'});
+    $('sChips').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+  $('sChips').innerHTML=G.map((g,k)=>'<button type="button" data-g="'+k+'">'+esc(short(g.lab))+'</button>').join('');
+  $('sChips').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.g));
+  let lastPl=null;const sync=()=>{const pl=$('sPlan').value;const changed=pl!==lastPl;lastPl=pl;const k=changed?G.findIndex(g=>g.t.querySelector('[data-pv="'+pl+'"]')):-1;
+    const vis=G.map(g=>g.h.closest('[hidden]')?false:true);
+    $('sChips').querySelectorAll('button').forEach((b,i)=>b.hidden=!vis[i]);
+    show(k>=0?k:(vis[cur]?cur:0))};
+  window.__sellSync=sync;sync();
+})();
 document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{$('sRes').value=b.dataset.rv;delete $('sAmt').dataset.touched;renderSellPrev()});
 $('sAmt').addEventListener('input',()=>{$('sAmt').dataset.touched=1;renderSellPrev()});
 $('sGo').onclick=async()=>{const em=$('sEmail').value.trim();const plan=$('sPlan').value;const p=P.find(x=>(x.email||'').toLowerCase()===em.toLowerCase());
@@ -618,7 +675,8 @@ const pcs=p=>p==null?'—':'<span class="pc '+(p>=70?'g':p>=60?'m':'b')+'">'+p+'
 function daysAgo(d){if(!d)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((t-new Date(d+'T00:00:00'))/864e5)}
 function weak(a){let w=null;for(const k in a){const x=a[k];if(x.n<5)continue;const p=100*x.ok/x.n;if(!w||p<w.p)w={k,p:Math.round(p)}}return w}
 function uMatch(p){const s=status(p);const st=ST[p.email.toLowerCase()];
-  if(UQ&&!(p.email||'').toLowerCase().includes(UQ))return false;
+  if(UQ){const dq=UQ.replace(/\D/g,'').replace(/^0+/,'').replace(/^595/,'');const wa=String(p.whatsapp||'').replace(/^595/,'');
+    if(!((p.email||'').toLowerCase().includes(UQ)||(dq.length>=4&&wa.includes(dq))))return false}
   if(UF==='all')return true;if(GRP[UF])return GRP[UF].includes(s);
   if(UF==='idle'){const on=p.access_until&&new Date(p.access_until)>new Date();const d=st?daysAgo(st.last_active):null;return on&&!p.is_admin&&(d==null||d>=3)}
   return s===UF}
@@ -628,7 +686,7 @@ function renderUsers(){
   const rows=P.filter(uMatch);
   $('uBody').innerHTML=rows.map(p=>{const s=status(p),st=ST[p.email.toLowerCase()]||{},dv=DS[p.email.toLowerCase()];const da=daysAgo(st.last_active);const on=p.access_until&&new Date(p.access_until)>new Date();
     const last=ONLINE.has(p.email.toLowerCase())?'<b style="color:var(--ok)">en línea</b>':st.last_active?(da===0?'hoy':da===1?'ayer':'hace '+da+' d'):'nunca';
-    return '<tr class="r" data-em="'+esc(p.email)+'" style="cursor:pointer"><td>'+(ONLINE.has(p.email.toLowerCase())?'<span class="dot" title="En línea ahora"></span> ':'')+(p.blocked_until&&new Date(p.blocked_until)>new Date()?'🔒 ':'')+esc(p.email)+'</td><td>'+tag(s)+'</td><td class="nw">'+fd(p.created_at)+'</td><td class="nw">'+fd(p.access_until)+'</td><td class="num nw">'+(st.answered_7d||0)+' · '+(st.answered||0)+'</td><td class="nw">'+pcs(pct(st.correct,st.answered))+'</td><td class="nw'+(on&&!p.is_admin&&(da==null||da>=3)?' idle':'')+'">'+last+'</td><td class="nw">'+(dv?dv.devices+(dv.kicks?' <span class="'+(dv.kicks>=15?'idle':'hint')+'" style="display:inline">· '+dv.kicks+' cambios'+(dv.kicks>=15?' ⚠':'')+'</span>':''):'—')+'</td></tr>'}).join('')||'<tr><td colspan="8"><div class="empty">Sin usuarios en este filtro.</div></td></tr>';
+    return '<tr class="r" data-em="'+esc(p.email)+'" style="cursor:pointer"><td>'+(ONLINE.has(p.email.toLowerCase())?'<span class="dot" title="En línea ahora"></span> ':'')+(p.blocked_until&&new Date(p.blocked_until)>new Date()?'🔒 ':'')+esc(p.email)+(p.whatsapp?'<a class="uwa" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/'+p.whatsapp+'">WhatsApp</a>':'')+'</td><td>'+tag(s)+'</td><td class="nw">'+fd(p.created_at)+'</td><td class="nw">'+fd(p.access_until)+'</td><td class="num nw">'+(st.answered_7d||0)+' · '+(st.answered||0)+'</td><td class="nw">'+pcs(pct(st.correct,st.answered))+'</td><td class="nw'+(on&&!p.is_admin&&(da==null||da>=3)?' idle':'')+'">'+last+'</td><td class="nw">'+(dv?dv.devices+(dv.kicks?' <span class="'+(dv.kicks>=15?'idle':'hint')+'" style="display:inline">· '+dv.kicks+' cambios'+(dv.kicks>=15?' ⚠':'')+'</span>':''):'—')+'</td></tr>'}).join('')||'<tr><td colspan="8"><div class="empty">Sin usuarios en este filtro.</div></td></tr>';
   $('uBody').querySelectorAll('tr.r').forEach(tr=>tr.onclick=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('det')){nx.remove();return}
     $('uBody').querySelectorAll('tr.det').forEach(x=>x.remove());const p=P.find(x=>x.email===tr.dataset.em);const st=ST[p.email.toLowerCase()]||{};const a=st.areas||{};const w=weak(a);
     const det=document.createElement('tr');det.className='det';
