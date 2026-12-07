@@ -5,7 +5,7 @@
 <script>try{var _h=location.hash+location.search;window.__REC=/(^|[#&?])type=recovery/.test(_h);window.__RECERR=/error_code=otp_expired|One-time|access_denied/.test(_h)&&!window.__REC}catch(e){}</script>
 <script>try{var fz={s:"90%",l:"112%"}[localStorage.getItem("am_fs")||"s"];if(fz)document.documentElement.style.fontSize=fz}catch(e){}</script>
 <script>try{var th=localStorage.getItem("tema");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
-<meta name="theme-color" content="#0E161B">
+<meta name="theme-color" content="#121316">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -23,7 +23,7 @@
 <style>
 /* Layout: una columna tipo cuaderno de guardia; barra de cuenta regresiva arriba, tarjeta de pregunta al centro, pestañas abajo del encabezado */
 :root{
-  --bg:#F2F5F6; --surface:#FFFFFF; --fg:#13222C; --muted:#5B6C77; --line:#D8E0E4;
+  --bg:#F6F3EC; --surface:#FFFDF8; --fg:#0F1730; --muted:#5C6378; --line:#E2DBCC;
   --accent:#0D6B66; --accent-soft:#DCEFEC; --ok:#22784A; --ok-soft:#E1F2E8; --bad:#B23A2A; --bad-soft:#F8E3DF; --mid:#A86A00; --cta:#A9431D; --cta-fg:#FFFFFF;
   --mi:#2F5D9A; --cir:#8A4B2B; --ped:#2E7D6B; --go:#9A3D6E; --sp:#6A5A12;
   --display:"Sora","Atkinson Hyperlegible Next",system-ui,sans-serif;
@@ -31,12 +31,12 @@
   --mono:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E161B; --surface:#152129; --fg:#E3EAEE; --muted:#93A4AE; --line:#26353F;
-  --accent:#4CC2B7; --accent-soft:#16363A; --ok:#5CC98A; --ok-soft:#163626; --bad:#F07F6C; --bad-soft:#3D1F1A; --mid:#E5B04A; --cta:#F08A5D; --cta-fg:#0E161B;
+  --bg:#121316; --surface:#1B1C20; --fg:#F1F1F3; --muted:#A1A3AB; --line:#34363D;
+  --accent:#4CC2B7; --accent-soft:#16363A; --ok:#5CC98A; --ok-soft:#163626; --bad:#F07F6C; --bad-soft:#3D1F1A; --mid:#E5B04A; --cta:#F08A5D; --cta-fg:#121316;
   --mi:#86A9E0; --cir:#E0A07E; --ped:#7BCDB8; --go:#E59BC2; --sp:#D8C46A; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E161B; --surface:#152129; --fg:#E3EAEE; --muted:#93A4AE; --line:#26353F;
-  --accent:#4CC2B7; --accent-soft:#16363A; --ok:#5CC98A; --ok-soft:#163626; --bad:#F07F6C; --bad-soft:#3D1F1A; --mid:#E5B04A; --cta:#F08A5D; --cta-fg:#0E161B;
+  --bg:#121316; --surface:#1B1C20; --fg:#F1F1F3; --muted:#A1A3AB; --line:#34363D;
+  --accent:#4CC2B7; --accent-soft:#16363A; --ok:#5CC98A; --ok-soft:#163626; --bad:#F07F6C; --bad-soft:#3D1F1A; --mid:#E5B04A; --cta:#F08A5D; --cta-fg:#121316;
   --mi:#86A9E0; --cir:#E0A07E; --ped:#7BCDB8; --go:#E59BC2; --sp:#D8C46A; color-scheme:dark}
 /* Banco FCM-UNA: paleta propia (azul noche + dorado) */
 :root.una{--bg:#F3F5FB; --surface:#FFFFFF; --fg:#121A3A; --muted:#565E7C; --line:#D9DDEC; --accent:#2E3F9E; --accent-soft:#E2E6F8; --cta:#F2C14E; --cta-fg:#0D1433;}
@@ -207,7 +207,7 @@ nav{box-shadow:none!important}
 .btn{font:700 .95rem var(--body);border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
 .btn.ghost{background:transparent;color:var(--accent)}
 .btn.cta{background:var(--cta);border-color:var(--cta);color:var(--cta-fg)}
-.btn.buy{background:#F08A5D;border-color:#F08A5D;color:#0E161B;font-weight:800}.btn.buy:hover{filter:brightness(1.06)}.btn.try{background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:800;box-shadow:none}
+.btn.buy{background:#F08A5D;border-color:#F08A5D;color:#121316;font-weight:800}.btn.buy:hover{filter:brightness(1.06)}.btn.try{background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:800;box-shadow:none}
 .hlogin{margin:12px 0 0;font-size:.92rem;color:var(--muted)}.hlogin a{color:var(--accent);font-weight:700}
 .ptry{display:block;text-align:center;margin-top:10px;font-size:.88rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .bsheet{position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
@@ -323,7 +323,7 @@ body:has(#gate:not([hidden])){padding-top:54px!important}
 .dr-k{align-self:flex-start;background:#FFC94A;color:#0D1321;font-weight:900;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 11px}
 .door b{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.02;letter-spacing:-.02em;max-width:58%;margin-top:4px}.door b em{font-style:normal;color:#FFC94A}.d-res b em{color:#FF8A50}
 .dr-s{max-width:52%;font-size:.9rem;color:rgba(255,255,255,.85)}.dr-go{position:relative;z-index:2;margin-top:auto;align-self:flex-start;font-weight:800;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);border-radius:12px;padding:8px 14px}
-.dr-ph{position:absolute;right:-6px;bottom:-70px;width:150px;aspect-ratio:9/18;border-radius:26px;padding:6px;background:#0E161B;transform:rotate(8deg);box-shadow:0 20px 40px rgba(0,0,0,.5)}.dr-ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px;display:block}
+.dr-ph{position:absolute;right:-6px;bottom:-70px;width:150px;aspect-ratio:9/18;border-radius:26px;padding:6px;background:#121316;transform:rotate(8deg);box-shadow:0 20px 40px rgba(0,0,0,.5)}.dr-ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px;display:block}
 .dr-fan{position:absolute;right:-60px;bottom:-24px;width:330px;height:auto}
 .gate:not(.lp) .doors,.gate:not(.lp) #lcls{display:none}
 .lnav{position:fixed!important;left:50%;top:8px!important;transform:translateX(-50%);margin:0!important;opacity:0;pointer-events:none;transition:opacity .2s}.lnav.show{opacity:1;pointer-events:auto}
@@ -489,7 +489,7 @@ body:has(#gate:not([hidden])){padding-top:54px!important}
 .hcta{margin-top:22px;gap:10px}
 .hcta .btn,.plan .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 20px}
 .phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:42px;padding:10px;background:linear-gradient(160deg,#2B3C47,#101a20);box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
-.phone-in{width:100%;height:100%;border-radius:33px;overflow:hidden;background:#0E161B}
+.phone-in{width:100%;height:100%;border-radius:33px;overflow:hidden;background:#121316}
 .phone-in img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .feat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
@@ -1282,6 +1282,73 @@ html:not([data-theme=dark]) .ost{color:#fff}
 <style>
 .door.d-dosis{grid-column:1/-1;min-height:250px;padding-right:44%;background:radial-gradient(700px 380px at 90% 0%,#2c4690 0%,#17264d 45%,#0a1020 100%);border:1px solid rgba(232,184,90,.45)}.d-dosis .dr-k{background:#E8B85A;color:#0A1020}.d-dosis b em{color:#E8B85A}.d-dosis .dr-go{background:#E8B85A;color:#0A1020}.d-dosis .dr-ph{right:9%;bottom:-170px;width:190px}
 @media (max-width:640px){.door.d-dosis{padding-right:47%;min-height:200px}.d-dosis .dr-ph{right:6%;bottom:-125px;width:130px}}
+
+/* ===================== Rediseño con el estilo de Dosis (dic 2026) ===================== */
+/* Sin repetir números: la barra de respondidas/aciertos ya está en Mi centro */
+#app header .count{display:none!important}
+/* Encabezado: logo + una sola píldora de contexto (banco · días) */
+.daypill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px!important;border-radius:99px!important;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line))!important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important;color:var(--fg)!important;font:700 .82rem var(--body)!important}
+.daypill b{color:var(--accent)!important;font-weight:800}
+.dp-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+@media (max-width:899px){#app .themebtn,body:has(#app:not([hidden])) #fsBtn{display:none!important}}
+/* Texto del INS: solo en la Guía del examen */
+#app:not([data-view="guia"]) .insnote{display:none}
+/* Mi centro: recuadro principal oscuro con brillo del color del banco, como la portada de Dosis */
+.card.mc-top{background:radial-gradient(520px 300px at 100% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;box-shadow:none!important}
+.mc-hd h2{color:var(--fg)!important;font-size:1.6rem!important;letter-spacing:-.02em}
+.mc-hd p{color:var(--muted)!important}.mc-hd p:empty{display:none}
+.mc-go{background:var(--cta)!important;color:var(--cta-fg)!important;border-radius:99px!important;padding:14px 20px!important;box-shadow:0 10px 26px -14px var(--cta)!important}
+.mc-go b{color:var(--cta-fg)!important;font-size:1.12rem!important}
+.mc-top .mc-k>div{background:var(--bg)!important;border:1px solid var(--line)!important;backdrop-filter:none}
+.mc-top .mc-k b{color:var(--fg)!important}.mc-top .mc-k span{color:var(--muted)!important}
+.mc-top .mc-k:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.mc-top .mc-weak{background:var(--bg)!important;border:1px solid var(--line)!important}
+.mc-weak small{color:var(--accent)!important}
+.mc-top .mc-weak .btn{color:var(--fg)!important;border-color:var(--line)!important;border-radius:99px!important}
+.mc-wa{margin-top:4px}
+/* Practicar: especialidades como botones grandes con ícono (como Urgencias / Sala / Consultorio) */
+.chips.segi{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips.segi .fc{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px!important;border-radius:16px!important;text-align:center;line-height:1.2;font-size:.82rem!important}
+.chips.segi .fc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chips.segi .fc[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--bg)!important}
+.chips.segi .fc[aria-pressed=true]::before{display:none!important}
+/* Sellos chicos tipo Dosis (CONAREM 2017, REPASO, especialidad) */
+.meta .chip,.meta .rep,.meta .yr{border-radius:7px!important;font-size:.64rem!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase;padding:3px 8px!important}
+.meta .yr{border:1px solid var(--line);color:var(--muted);background:transparent}
+.yrx{display:inline!important}
+.meta{flex-wrap:wrap;row-gap:6px}
+.meta .tagt{flex-basis:100%;order:9;white-space:normal!important;overflow:visible!important}
+.meta .yr[style*="margin-left"]{border:0!important;padding:3px 0!important;letter-spacing:.02em!important;text-transform:none!important}
+/* Explicación en bloques con etiqueta, como INDICAR / DOSIS */
+.key{background:var(--bg)!important;border:1px solid var(--line)!important;border-left:3px solid var(--accent)!important;border-radius:6px 14px 14px 6px!important;box-shadow:none!important}
+#view .key,#view .card .key{background:var(--bg)!important;border:1px solid var(--line)!important;border-left:3px solid var(--accent)!important;border-radius:6px 14px 14px 6px!important}
+#view .ksave{border-color:var(--line)!important;color:var(--fg)!important;background:transparent!important}#view .ksave.on{border-color:var(--accent)!important;color:var(--accent)!important}
+.key .khead strong{font-size:.68rem!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)!important}
+.opts.ansd .opt.right .ox{border-left-color:var(--ok)!important}
+.src{display:block;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:6px 12px 12px 6px;font-size:.84rem;color:var(--muted)}
+.src::first-line{color:var(--fg)}
+.seqgo{background:transparent!important;border:1.5px solid color-mix(in srgb,var(--accent) 60%,var(--line))!important;color:var(--fg)!important;box-shadow:none!important;animation:oxIn .4s 1.2s ease both!important;border-radius:99px!important}
+.seqgo *{color:inherit!important}
+/* Botones tipo píldora */
+#app .btn,.gate .btn{border-radius:99px}
+/* Portada (celular): como la de Dosis, sin caja de color, título grande, dos botones y ventajas con ✓ */
+@media (max-width:640px){
+ .gate.lp .tophero{background:none!important;box-shadow:none!important;padding:18px 2px 8px!important;color:var(--fg)!important;border-radius:0!important}
+ .gate.lp .th-k{color:var(--accent)!important;letter-spacing:.14em}
+ .gate.lp .th-k .th-dot{background:var(--accent)!important}
+ .gate.lp .th-k b{color:var(--accent)!important}
+ .gate.lp .th-t{font-size:2.5rem!important;line-height:1.02!important;letter-spacing:-.03em;color:var(--fg)!important}
+ .gate.lp .th-t .mark{color:var(--accent)!important;background:none!important;text-decoration:none!important;box-shadow:none!important}
+ .gate.lp .th-s{color:var(--muted)!important;font-size:1rem!important;line-height:1.55}
+ .gate.lp .th-cta{flex-direction:row!important;align-items:stretch!important;gap:10px!important}
+ .gate.lp .th-cta .btn{justify-content:center!important;text-align:center}
+ .gate.lp .th-cta .btn{flex:1.3;border-radius:99px!important;padding:15px 12px!important;font-size:.98rem!important;box-shadow:0 10px 26px -12px var(--cta)}
+ .gate.lp .th-plans{flex:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:99px;color:var(--fg)!important;text-decoration:none!important;font-weight:800}
+ .gate.lp .th-chk{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--muted)}
+ .gate.lp .th-chk li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:6px}
+ .gate.lp .th-trust{border-top:1px solid var(--line)!important}
+ .gate.lp .th-trust b{color:var(--fg)!important}.gate.lp .th-trust span{color:var(--muted)!important}
+}
 </style>
 </head>
 <body>
@@ -1293,7 +1360,8 @@ html:not([data-theme=dark]) .ost{color:#fff}
     <p class="th-k"><span class="th-dot"></span>CONAREM 2027 · faltan <b id="thDays">95</b> días</p>
     <h2 class="th-t">Tu ruta a una de las <span class="mark">834 plazas</span></h2>
     <p class="th-s">+1.600 preguntas de la CONAREM 2016–2026, comentadas una por una. Plan diario, simulacros y tu puesto estimado.</p>
-    <div class="th-cta"><a class="btn buy big" href="#acceso" data-go="signup">Probar 50 preguntas gratis</a><a class="th-plans" href="#planes">Ver planes y precios</a></div>
+    <div class="th-cta"><a class="btn buy big" href="#acceso" data-go="signup">Probar gratis</a><a class="th-plans" href="#planes">Ver planes</a></div>
+    <ul class="th-chk"><li>Preguntas 2016–2026 comentadas</li><li>Simulacros</li><li>Tu puesto estimado</li></ul>
     <ul class="th-trust"><li><b>1.616</b><span>preguntas comentadas</span></li><li><b>11</b><span>exámenes, 2016–2026</span></li><li><b>87</b><span>inscriptos en nuestro Simulacro Nacional</span></li></ul>
   </div>
   <div class="doors" id="doors">
@@ -1431,7 +1499,7 @@ html:not([data-theme=dark]) .ost{color:#fff}
   <header>
     <div class="topbar">
       <h1>Arandu<span class="brandmed">Med</span></h1>
-      <span class="tbr"><button class="daypill" id="tab-guia" type="button" title="Guía del examen: fechas, documentos y reglas"><b id="kDays">—</b> días<span class="dp-g"> · Guía</span></button></span>
+      <span class="tbr"><button class="daypill" id="tab-guia" type="button" title="Guía del examen: fechas, documentos y reglas"><i class="dp-dot"></i><span id="kBank">CONAREM</span> · <b id="kDays">—</b> días</button></span>
     </div>
     <div class="count" aria-label="Resumen">
       <div><b id="kDone">—</b><span>respondidas</span></div>
@@ -1457,7 +1525,7 @@ html:not([data-theme=dark]) .ost{color:#fff}
     </nav>
   </header>
   <main id="view"></main>
-  <p class="note">Preguntas de los cuadernillos de Especialidades Troncales de la CONAREM (INS) y preguntas propias de práctica, con explicaciones y fuentes. AranduMed es un recurso independiente, sin vínculo oficial con el INS ni con la CONAREM. <span class="sync" id="sync"></span></p>
+  <p class="note insnote">Preguntas de los cuadernillos de Especialidades Troncales de la CONAREM (INS) y preguntas propias de práctica, con explicaciones y fuentes. AranduMed es un recurso independiente, sin vínculo oficial con el INS ni con la CONAREM. <span class="sync" id="sync"></span></p>
   <p class="note" id="acct"></p>
 </div>
 
@@ -1630,7 +1698,7 @@ function stats(filter){
 }
 function header(){
   const s=stats();
-  document.getElementById('kDays').textContent=daysLeft();
+  document.getElementById('kDays').textContent=daysLeft();{const kb=document.getElementById('kBank');if(kb)kb.textContent=window.__FCM?'UNA':window.__SMI?'Sub MI':window.__SCG?'Sub Cirugía':window.__SPD?'Sub Pediatría':'CONAREM'}
   document.getElementById('kDone').textContent=s.done+'/'+s.total;
   document.getElementById('kAcc').textContent=s.done?Math.round(100*s.ok/s.done)+'%':'—';
 }
@@ -1756,7 +1824,7 @@ function renderProg(){
   const v=document.getElementById('view');
   const st=stats(),sk=streakDays();let weak=null;AREAS.forEach(([a,n])=>{const x=stats(q=>q.area===a);if(x.done>=10){const p=x.ok/x.done;if(!weak||p<weak.p)weak={a,n,p}}});
   const PF=window.__PROF||{};const waC=(PF&&!PF.is_admin)?(PF.whatsapp?'<div class="card wa-mc" style="display:flex;align-items:center;gap:12px;justify-content:space-between"><span>📲 Tu WhatsApp: <b>0'+String(PF.whatsapp).replace(/^595/,'')+'</b></span><button type="button" class="linkbtn" style="text-decoration:underline" id="waMc">Cambiar</button></div>':(waHid()?'':'<div class="wa-slim" id="waSlim"><span class="wa-tx"><b>📲 Dejanos tu WhatsApp</b><small>Avisos y una guía de regalo</small></span><button type="button" class="btn wa-go" id="waMc">Agregar</button><button type="button" class="wa-x" id="waX" aria-label="Cerrar">×</button></div>')):'';
-  let h='<div style="display:flex;flex-direction:column;gap:12px">'+(PF.whatsapp?'':waC)+'<div class="card mc-top"><div class="mc-hd"><span class="mc-kick">Mi centro</span><h2>'+(sk>=2?'¡Vas '+sk+' días seguidos! 🔥':st.done?'Seguí así, cada día suma':'Empecemos hoy')+'</h2><p>'+(st.done?'Faltan <b>'+daysLeft()+' días</b> para '+(window.__FCM?'el examen':'la CONAREM')+'.':'Respondé tus primeras preguntas y acá vas a ver tu avance.')+'</p><button type="button" class="mc-go" id="mcGo"><span><b>Estudiar ya nomás →</b><small>'+(()=>{try{ensureToday();const ids=S.today.ids||[];const done=ids.filter(id=>S.ans[id]&&S.ans[id].d===S.today.date).length;const rv=ids.filter(id=>isRev(id)).length;return ids.length?(done>=ids.length?'Sesión de hoy completa ✓ · sumá 10 más':'Hoy: '+rv+' repasos + '+(ids.length-rv)+' nuevas · '+done+'/'+ids.length+' hechas'):'Abrí tu sesión del día'}catch(_){return 'Abrí tu sesión del día'}})()+'</small></span></button></div><div class="mc-k"><div><b>'+mcItems().length+'</b><span>para recordar</span></div><div><b>'+st.done+'</b><span>respondidas</span></div><div><b>'+(st.done?Math.round(100*st.ok/st.done)+'%':'—')+'</b><span>aciertos</span></div><div><b>'+sk+(sk?' 🔥':'')+'</b><span>'+(sk===1?'día seguido':'días seguidos')+'</span></div></div>'+(weak?'<div class="mc-weak"><span><small>Para reforzar</small><b>'+weak.n+'</b> · '+Math.round(100*weak.p)+'% de aciertos</span><button type="button" class="btn cta sm" id="mcWeak" data-a="'+weak.a+'">Practicarla</button></div>':'')+'</div>';
+  let h='<div style="display:flex;flex-direction:column;gap:12px"><div class="card mc-top"><div class="mc-hd"><h2>'+(sk>=2?'¡Vas '+sk+' días seguidos! 🔥':st.done?'Seguí así, cada día suma':'Empecemos hoy')+'</h2><p>'+(st.done?'':'Respondé tus primeras preguntas y acá vas a ver tu avance.')+'</p><button type="button" class="mc-go" id="mcGo"><span><b>Estudiar ya nomás →</b><small>'+(()=>{try{ensureToday();const ids=S.today.ids||[];const done=ids.filter(id=>S.ans[id]&&S.ans[id].d===S.today.date).length;const rv=ids.filter(id=>isRev(id)).length;return ids.length?(done>=ids.length?'Sesión de hoy completa ✓ · sumá 10 más':'Hoy: '+rv+' repasos + '+(ids.length-rv)+' nuevas · '+done+'/'+ids.length+' hechas'):'Abrí tu sesión del día'}catch(_){return 'Abrí tu sesión del día'}})()+'</small></span></button></div><div class="mc-k"><div><b>'+mcItems().length+'</b><span>para recordar</span></div><div><b>'+st.done+'</b><span>respondidas</span></div><div><b>'+(st.done?Math.round(100*st.ok/st.done)+'%':'—')+'</b><span>aciertos</span></div>'+(sk>=2?'':'<div><b>'+sk+(sk?' 🔥':'')+'</b><span>'+(sk===1?'día seguido':'días seguidos')+'</span></div>')+'</div>'+(weak?'<div class="mc-weak"><span><small>Para reforzar</small><b>'+weak.n+'</b> · '+Math.round(100*weak.p)+'% de aciertos</span><button type="button" class="btn cta sm" id="mcWeak" data-a="'+weak.a+'">Practicarla</button></div>':'')+'</div>';
   h+='<div class="card mc-rk"><div class="mc-prh"><span class="mc-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg></span><div><h2>Ranking de la semana</h2><p class="note" style="margin:2px 0 0">Aciertos y constancia de los últimos 7 días. Nadie ve tu nombre.</p></div></div><div id="mcRank"><div class="fx-sk" role="status" aria-label="Cargando el ranking"><i></i><i></i><i></i><i></i></div></div></div>';
   h+='<div class="card mc-pr"><div class="mc-prh"><span class="mc-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span><div><h2>Mis «Para recordar»</h2><p class="note" style="margin:2px 0 0">Los que guardaste y los de las preguntas que fallaste. Tu resumen personal para la semana del examen.</p></div></div><div id="mcBox">'+mcList()+'</div></div>';
   h+='<div class="card"><div class="mc-prh"><span class="mc-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="5.5" rx="1"/><rect x="10.5" y="8" width="3" height="9.5" rx="1"/><rect x="15.5" y="4.5" width="3" height="13" rx="1"/></svg></span><div><h2>Por especialidad</h2></div></div><div class="legend"><span><i style="background:var(--ok)"></i>Correctas</span><span><i style="background:var(--bad)"></i>Incorrectas</span><span><i style="background:var(--line)"></i>Pendientes</span></div><div class="areas">';
@@ -1783,7 +1851,7 @@ function renderProg(){
    h+='<strong class="sub">Repasos de los próximos 7 días</strong><div class="fc7" role="img" aria-label="Repasos programados: '+days.map(d=>d.n).join(', ')+'">'+days.map(d=>{const p=d.k.split('-');const w=wd[new Date(+p[0],+p[1]-1,+p[2]).getDay()];return '<div><span>'+d.n+'</span><i style="height:'+Math.round(60*d.n/mx)+'px"></i><span>'+w+'</span></div>'}).join('')+'</div>';
    h+='<p class="note">Cada pregunta vuelve justo antes de que la olvides: si la fallás, al día siguiente; si la acertás, en 3, 7, 14, 30 o 60 días según cuánto te costó. A medida que se acerca el examen los intervalos se acortan para que llegues con todo fresco.</p></div>'}
   if(PF.whatsapp)h+=waC;
-  h+='<div class="card"><div class="mc-prh"><span class="mc-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5"/><path d="M5.5 15a7 7 0 1 0 1.2-7.5L4 9"/></svg></span><div><h2>Empezar de nuevo</h2></div></div><p class="note">Borra todas las respuestas guardadas.</p><div class="row" style="justify-content:flex-start"><button class="btn ghost" id="reset">Borrar progreso</button></div><div id="confirm" hidden><p style="margin:0">¿Seguro? No se puede deshacer.</p><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="yes">Sí, borrar</button><button class="btn ghost" id="no">Cancelar</button></div></div></div></div>';
+  h+='<div id="rstBox" hidden><div class="row" style="justify-content:flex-start"><button class="btn ghost" id="reset">Borrar progreso</button></div><div id="confirm" hidden><p style="margin:0">¿Seguro? No se puede deshacer.</p><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="yes">Sí, borrar</button><button class="btn ghost" id="no">Cancelar</button></div></div></div>'+(!PF.whatsapp&&waC?'<div class="mc-wa">'+waC+'</div>':'')+'</div>';
   v.innerHTML=h;
   {const wm=document.getElementById('waMc');if(wm)wm.onclick=()=>{try{window.__waModal(PF)}catch(_){}};const wx=document.getElementById('waX');if(wx)wx.onclick=()=>{try{localStorage.setItem('am_wa_hide',String(Date.now()))}catch(_){}const b=document.getElementById('waSlim');if(b)b.remove()}}
   loadRank();
@@ -1846,7 +1914,8 @@ function matches(q,f){
   if(f.status==='wrong'&&!(a&&!a.ok))return false;
   return true;
 }
-function chipRow(key,vals,label){const f=F();return '<div class="chips" role="group" aria-label="'+label+'">'+vals.map(([v,t])=>'<button class="fc" data-g="'+key+'" data-v="'+v+'" aria-pressed="'+(f[key].includes(v))+'">'+t+'</button>').join('')+'</div>'}
+const AIC={MI:'<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>',CIR:'<path d="M4 20L15 9"/><path d="M14 4l6 6-5 1-2-2z"/>',PED:'<circle cx="12" cy="8" r="4"/><path d="M10.5 8h.01M13.5 8h.01M10.8 9.8c.7.5 1.7.5 2.4 0"/><path d="M6 21c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/>',GO:'<circle cx="12" cy="6" r="2.5"/><path d="M12 9c-2.5 0-4 2-4 4.5 0 1.8 1 3 2 3.5v4h4v-4c2-.6 3.5-2.4 3.5-4.5S15 9 12 9z"/>',SP:'<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'};
+function chipRow(key,vals,label){const f=F();const ic=key==='areas';return '<div class="chips'+(ic?' segi':'')+'" role="group" aria-label="'+label+'">'+vals.map(([v,t])=>'<button class="fc" data-g="'+key+'" data-v="'+v+'" aria-pressed="'+(f[key].includes(v))+'">'+(ic?'<svg viewBox="0 0 24 24" aria-hidden="true">'+(AIC[v]||AIC.MI)+'</svg>':'')+'<span>'+t+'</span></button>').join('')+'</div>'}
 function renderPrac(){
   const v=document.getElementById('view');const f=F();
   if(pIds){
@@ -1872,7 +1941,7 @@ function renderPrac(){
   h+='<div class="fgroup"><strong>Cuáles</strong><div class="chips" role="radiogroup">'+[['all','Todas'],['new','Sin responder'],['wrong','Las que fallé']].map(([k,t])=>'<button class="fc" data-st="'+k+'" aria-pressed="'+(f.status===k)+'">'+t+'</button>').join('')+'</div></div>';
   h+='<label class="planbar"><input type="checkbox" id="fshuf"'+(f.shuffle?' checked':'')+'> Mezclar el orden</label>';
   h+='<div class="row" style="justify-content:space-between;align-items:center"><button class="btn ghost" id="fclear">Limpiar filtros</button><button class="btn cta" id="fgo"'+(list.length?'':' disabled')+'>'+(list.length?'Practicar '+Math.min(list.length,20)+' de '+list.length:'Sin preguntas con estos filtros')+'</button></div>';
-  h+='<p class="note">Las tandas son de hasta 20 preguntas. Lo que respondas acá cuenta en tu progreso y vuelve como repaso en Hoy cuando le toque. Sin elegir nada en un grupo, se incluyen todas sus opciones.</p></div>';
+  h+='<p class="note">Hasta 20 por tanda. Si no elegís nada en un grupo, entra todo.</p></div>';
   v.innerHTML=h;
   v.querySelectorAll('.fc[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;let val=b.dataset.v;if(g!=='areas')val=+val;const arr=f[g];const i=arr.indexOf(val);if(i<0)arr.push(val);else arr.splice(i,1);persist();render()});
   v.querySelectorAll('.fc[data-st]').forEach(b=>b.onclick=()=>{f.status=b.dataset.st;persist();render()});
@@ -2053,7 +2122,7 @@ function shelfHTML(){
  return '<section class="shelf" aria-label="Todo Arandú Med"><div class="shelf-h">Todo Arandú Med</div><div class="shelf-r">'+out.join('')+'</div></section>';
 }
 function shelfWire(v){v.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const k=b.dataset.sh;try{trk('shelf',k)}catch(_){}if(k==='fc')location.href='flashcards.html';else{go(k);window.scrollTo(0,0)}})}
-function shelfPut(){const v=document.getElementById('view');if(!v||view!=='prog'||PEEK!==null)return;const w=document.createElement('div');w.innerHTML=shelfHTML();const el=w.firstChild;el.style.marginBottom='16px';v.insertBefore(el,v.firstChild);shelfWire(el)}
+function shelfPut(){const v=document.getElementById('view');if(!v||view!=='prog'||PEEK!==null)return;const w=document.createElement('div');w.innerHTML=shelfHTML();const el=w.firstChild;const top=v.querySelector('.mc-top');if(top)top.after(el);else{el.style.marginBottom='16px';v.insertBefore(el,v.firstChild)}shelfWire(el)}
 function renderCls(){const v=document.getElementById('view');v.innerHTML=window.__clsView?window.__clsView():'';if(window.__clsWire)window.__clsWire(v)}
 function go(v){if(v!==view){simRev=null;PEEK=null;if(v!=='res')resOpen=null}view=v;document.getElementById('tab-guia').classList.toggle('on',v==='guia');document.querySelectorAll('#mainNav [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));{const m=document.getElementById('tab-mas');if(m)m.setAttribute('aria-selected',String(['res','err','guia','sim','prog'].includes(v)))}if(v==='cls'){try{localStorage.setItem('am_cls_seen2','1')}catch(_){}const n=document.getElementById('clsNew');if(n)n.remove()}render()}
 document.querySelectorAll('#mainNav [role=tab]').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -2066,7 +2135,7 @@ function fsOpen(){let o=document.getElementById('masSheet');if(o)o.remove();o=do
   const draw=()=>{const c=fsCur();o.querySelector('.fs-seg').innerHTML=op.map(([k,t,z])=>'<button type="button" data-fs="'+k+'" aria-pressed="'+(c===k)+'"><b style="font-size:'+z+'">A</b><small>'+t+'</small></button>').join('')};
   o.innerHTML='<div class="ms-dim" data-x></div><div class="ms-sh fs-sh"><div class="ms-grab" data-x></div><h3>Tamaño de letra</h3><p>Se aplica a toda la app en este dispositivo.</p><div class="fs-seg"></div><button type="button" class="btn fs-ok" data-x>Listo</button></div>';draw();
   o.onclick=e=>{const b=e.target.closest('[data-fs]');if(b){fsSet(b.dataset.fs);draw();return}if(e.target.closest('[data-x]'))o.remove()};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('show'))}
-function masOpen(){let o=document.getElementById('masSheet');if(o){o.remove();return}o=document.createElement('div');o.id='masSheet';o.setAttribute('role','dialog');o.setAttribute('aria-label','Más secciones');const it=[['sim','Simulacro','140 preguntas con reloj, como el día del examen',document.querySelector('#tab-sim svg')],['prog','Mi centro','Tu avance, puesto estimado y ranking',document.querySelector('#tab-prog svg')],['res','Resúmenes','Lo más preguntado de cada tema y los PDF',document.querySelector('#tab-res svg')],['err','Errores','Repasá las que fallaste',document.querySelector('#tab-err svg')],['guia','Guía del examen','Fechas, documentos y reglas',document.querySelector('#sbGuia svg')],['fs','Tamaño de letra','Chica, normal o grande',document.querySelector('#sbFs svg')],['code','Tengo un código','Activá el banco de tu código: CONAREM, FCM-UNA o subespecialidad',document.querySelector('#sbCode svg')],['cta','Mi cuenta','Plan, cerrar sesión y más',document.querySelector('#sbCta svg')]];o.innerHTML='<div class="ms-dim" data-x></div><div class="ms-sh"><div class="ms-grab" data-x></div>'+it.map(([k,t,d,ic])=>'<button type="button" class="ms-it'+(view===k?' on':'')+'" data-k="'+k+'"><span class="ms-ic">'+(ic?ic.outerHTML:'')+'</span><span><b>'+t+'</b><small>'+d+'</small></span></button>').join('')+'</div>';o.onclick=e=>{if(e.target.closest('[data-x]')){o.remove();return}const b=e.target.closest('[data-k]');if(!b)return;o.remove();const k=b.dataset.k;if(k==='cta')toAcct();else if(k==='code')window.openCode();else if(k==='fs')fsOpen();else if(k==='fc')location.href='flashcards.html';else go(k);window.scrollTo(0,0)};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('show'))}
+function masOpen(){let o=document.getElementById('masSheet');if(o){o.remove();return}o=document.createElement('div');o.id='masSheet';o.setAttribute('role','dialog');o.setAttribute('aria-label','Más secciones');const it=[['sim','Simulacro','140 preguntas con reloj, como el día del examen',document.querySelector('#tab-sim svg')],['prog','Mi centro','Tu avance, puesto estimado y ranking',document.querySelector('#tab-prog svg')],['res','Resúmenes','Lo más preguntado de cada tema y los PDF',document.querySelector('#tab-res svg')],['err','Errores','Repasá las que fallaste',document.querySelector('#tab-err svg')],['guia','Guía del examen','Fechas, documentos y reglas',document.querySelector('#sbGuia svg')],['fs','Tamaño de letra','Chica, normal o grande',document.querySelector('#sbFs svg')],['theme','Modo claro u oscuro','Cambiá los colores de la app',(()=>{const d=document.createElement('span');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';return d.firstChild})()],['code','Tengo un código','Activá el banco de tu código: CONAREM, FCM-UNA o subespecialidad',document.querySelector('#sbCode svg')],['cta','Mi cuenta','Plan, cerrar sesión y más',document.querySelector('#sbCta svg')]];o.innerHTML='<div class="ms-dim" data-x></div><div class="ms-sh"><div class="ms-grab" data-x></div>'+it.map(([k,t,d,ic])=>'<button type="button" class="ms-it'+(view===k?' on':'')+'" data-k="'+k+'"><span class="ms-ic">'+(ic?ic.outerHTML:'')+'</span><span><b>'+t+'</b><small>'+d+'</small></span></button>').join('')+'</div>';o.onclick=e=>{if(e.target.closest('[data-x]')){o.remove();return}const b=e.target.closest('[data-k]');if(!b)return;o.remove();const k=b.dataset.k;if(k==='theme'){const tb=document.getElementById('themeBtn');if(tb)tb.click();return}if(k==='cta')toAcct();else if(k==='code')window.openCode();else if(k==='fs')fsOpen();else if(k==='fc')location.href='flashcards.html';else go(k);window.scrollTo(0,0)};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('show'))}
 document.querySelectorAll('#mainNav button').forEach(b=>{const t=b.querySelector('span');if(t&&!b.title)b.title=t.textContent});document.getElementById('tab-mas').onclick=masOpen;document.getElementById('sbGuia').onclick=()=>go('guia');document.getElementById('sbCta').onclick=toAcct;document.getElementById('sbCode').onclick=()=>window.openCode();document.getElementById('sbFs').onclick=()=>fsOpen();document.getElementById('fsBtn').onclick=()=>fsOpen();
 {const col=document.getElementById('sbCol');const ap=m=>{document.documentElement.classList.toggle('sb-min',m);col.setAttribute('aria-label',m?'Expandir menú':'Contraer menú');col.querySelector('span').textContent=m?'Expandir menú':'Contraer menú'};let m0=false;try{m0=localStorage.getItem('am_sbmin')==='1'}catch(_){}ap(m0);col.onclick=()=>{const m=!document.documentElement.classList.contains('sb-min');ap(m);try{localStorage.setItem('am_sbmin',m?'1':'0')}catch(_){}}}
 document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;e.preventDefault();const id=b.dataset.save;S.saved=S.saved||{};if(S.saved[id])delete S.saved[id];else S.saved[id]=todayKey();persist();const on=!!S.saved[id];document.querySelectorAll('[data-save="'+id.replace(/"/g,'')+'"]').forEach(x=>{x.classList.toggle('on',on);x.textContent=x.closest('.mc-b')?(on?'★ Quitar de guardados':'☆ Guardar'):(on?'★ Guardado':'☆ Guardar')})});
@@ -2104,7 +2173,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.07-d';let nlog=0;
+const VER='2026.12.07-e';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2413,14 +2482,14 @@ function receiptModal(p){const rows=[['N.º',recNo(p)],['Cuenta',p.email],['Plan
   modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="rec"><div class="rec-h"><span class="rec-l">Arandu<span>Med</span></span><span class="rec-ok">✓ Acceso activo</span></div><h3>Constancia de acceso</h3><dl>'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+escH(String(r[1]))+'</dd>').join('')+'</dl><p class="bs-s" style="font-size:.78rem">Esta constancia confirma tu plan en AranduMed. No es una factura.</p></div><button type="button" class="btn buy big" id="recDl">Descargar constancia</button>','rec');
   $('recDl').onclick=()=>recImage(p,rows)}
 function recImage(p,rows){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  x.fillStyle='#0E161B';x.fillRect(0,0,W,H);const g=x.createRadialGradient(200,200,10,200,200,700);g.addColorStop(0,'rgba(76,194,183,.35)');g.addColorStop(1,'rgba(76,194,183,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#121316';x.fillRect(0,0,W,H);const g=x.createRadialGradient(200,200,10,200,200,700);g.addColorStop(0,'rgba(76,194,183,.35)');g.addColorStop(1,'rgba(76,194,183,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
   const F='"Sora","Atkinson Hyperlegible Next",system-ui,sans-serif';
-  x.font='800 64px '+F;x.fillStyle='#E3EAEE';x.fillText('Arandu',90,170);const w=x.measureText('Arandu').width;x.fillStyle='#4CC2B7';x.fillText('Med',90+w,170);
+  x.font='800 64px '+F;x.fillStyle='#F1F1F3';x.fillText('Arandu',90,170);const w=x.measureText('Arandu').width;x.fillStyle='#4CC2B7';x.fillText('Med',90+w,170);
   x.fillStyle='#163626';x.beginPath();x.roundRect(700,118,290,66,33);x.fill();x.fillStyle='#5CC98A';x.font='700 30px '+F;x.fillText('✓ Acceso activo',728,162);
-  x.fillStyle='#E3EAEE';x.font='800 72px '+F;x.fillText('Constancia de acceso',90,320);
-  x.fillStyle='#152129';x.strokeStyle='#26353F';x.lineWidth=3;x.beginPath();x.roundRect(90,380,900,rows.length*104+40,32);x.fill();x.stroke();
-  rows.forEach((r,i)=>{const y=450+i*104;x.fillStyle='#93A4AE';x.font='600 30px '+F;x.fillText(r[0],130,y);x.fillStyle='#E3EAEE';x.font='700 38px '+F;let v=String(r[1]);while(x.measureText(v).width>520&&v.length>4)v=v.slice(0,-2);if(v!==String(r[1]))v+='…';x.textAlign='right';x.fillText(v,950,y);x.textAlign='left';if(i<rows.length-1){x.strokeStyle='#26353F';x.lineWidth=2;x.beginPath();x.moveTo(130,y+40);x.lineTo(950,y+40);x.stroke()}});
-  x.fillStyle='#93A4AE';x.font='500 28px '+F;x.fillText('Esta constancia confirma tu plan en AranduMed. No es una factura.',90,H-150);
+  x.fillStyle='#F1F1F3';x.font='800 72px '+F;x.fillText('Constancia de acceso',90,320);
+  x.fillStyle='#1B1C20';x.strokeStyle='#34363D';x.lineWidth=3;x.beginPath();x.roundRect(90,380,900,rows.length*104+40,32);x.fill();x.stroke();
+  rows.forEach((r,i)=>{const y=450+i*104;x.fillStyle='#A1A3AB';x.font='600 30px '+F;x.fillText(r[0],130,y);x.fillStyle='#F1F1F3';x.font='700 38px '+F;let v=String(r[1]);while(x.measureText(v).width>520&&v.length>4)v=v.slice(0,-2);if(v!==String(r[1]))v+='…';x.textAlign='right';x.fillText(v,950,y);x.textAlign='left';if(i<rows.length-1){x.strokeStyle='#34363D';x.lineWidth=2;x.beginPath();x.moveTo(130,y+40);x.lineTo(950,y+40);x.stroke()}});
+  x.fillStyle='#A1A3AB';x.font='500 28px '+F;x.fillText('Esta constancia confirma tu plan en AranduMed. No es una factura.',90,H-150);
   x.fillStyle='#F08A5D';x.font='800 32px '+F;x.fillText('¡Vamos por esa plaza! 🩺',90,H-90);
   c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='AranduMed-constancia-'+recNo(p)+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)},'image/png')}
 
@@ -2542,10 +2611,10 @@ async function route(depth){depth=depth||0;
     clearTimeout(slowT);window.startApp(bank);
     const _fd=d=>new Date(d).toLocaleDateString('es-PY',{day:'numeric',month:'long',year:'numeric'});const _ca=prof.access_until&&new Date(prof.access_until)>new Date(),_fa=prof.fcm_until&&new Date(prof.fcm_until)>new Date(),_sa=prof.smi_until&&new Date(prof.smi_until)>new Date(),_sc=prof.scg_until&&new Date(prof.scg_until)>new Date(),_sp=prof.spd_until&&new Date(prof.spd_until)>new Date();const until=prof.is_admin?'administrador':[_ca?'CONAREM hasta el '+_fd(prof.access_until):'',_fa?'FCM-UNA hasta el '+_fd(prof.fcm_until):'',_sa?'Subespecialidad MI hasta el '+_fd(prof.smi_until):'',_sc?'Subespecialidad Cirugía hasta el '+_fd(prof.scg_until):'',_sp?'Subespecialidad Pediatría hasta el '+_fd(prof.spd_until):''].filter(Boolean).join(' · ')||'acceso hasta el '+_fd(prof.access_until);
     trialBar(prof);bankSelUI();
-    $('acct').innerHTML='<span class="acctbar">'+prof.email+' · '+until+(prof.is_admin?' · <a href="admin.html">Panel de administración</a>':'')+' <button class="linkbtn" id="chPass" type="button">Cambiar contraseña</button> <button class="linkbtn" id="logout">Cerrar sesión</button> <a href="legal.html" class="linkbtn" style="text-decoration:underline">Términos y privacidad</a> <span class="sub">v'+VER+'</span>'+installUI()+'</span>';
+    $('acct').innerHTML='<span class="acctbar">'+prof.email+' · '+until+(prof.is_admin?' · <a href="admin.html">Panel de administración</a>':'')+' <button class="linkbtn" id="chPass" type="button">Cambiar contraseña</button> <button class="linkbtn" id="rstLink" type="button">Borrar mi progreso</button> <button class="linkbtn" id="logout">Cerrar sesión</button> <a href="legal.html" class="linkbtn" style="text-decoration:underline">Términos y privacidad</a> <span class="sub">v'+VER+'</span>'+installUI()+'</span>';
     window.__PROF=prof;
     const ib=document.getElementById('installBtn');if(ib)ib.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;ib.hidden=true};
-    $('logout').onclick=logout;$('chPass').onclick=passModal;
+    $('logout').onclick=logout;$('chPass').onclick=passModal;$('rstLink').onclick=()=>{go('prog');setTimeout(()=>{const b=document.getElementById('rstBox');if(b){b.hidden=false;b.classList.add('card');b.scrollIntoView({block:'center',behavior:'smooth'})}},80)};
     if(!prof.is_admin||/[?&]wel/.test(location.search))purchaseUI(prof);
     setTimeout(()=>cuadModal(false),500);setTimeout(()=>{try{if(!document.getElementById('amModal'))pedModal()}catch(_){}},1400);setTimeout(()=>repReplies(bank0),3000);setTimeout(()=>{try{annModal(prof)}catch(_){}},2200);
   }catch(e){clearTimeout(slowT);started=false;clog('load_fail',(e&&e.message)||e);show('fLogin');msg('lMsg',e&&e.message==='timeout'?'La conexión está muy lenta y no se pudieron descargar las preguntas. Revisá tu internet y volvé a entrar.':'No se pudieron cargar las preguntas: '+tr(e))}
