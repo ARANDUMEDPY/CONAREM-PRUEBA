@@ -220,3 +220,10 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- 2026-12-03 · admin_bank_stats(): progreso por alumno en progress_smi / progress_scg / progress_fcm (el panel solo leía progress).
 
 -- 2026-12-03 · page_events_ev_check ahora acepta 'pdf' y 'clase' (antes las vistas de clases y descargas de PDF se descartaban).
+
+-- ===== 2026-12-07: Banco Subespecialidad Pediatría (SPD) =====
+-- profiles.spd_until; has_spd(); policy "leer preguntas SPD" (area='SPD' and has_spd());
+-- "leer preguntas con acceso" excluye también 'SPD'; tabla progress_spd (RLS propio);
+-- admin_sell_spd (solo authenticated + is_admin); access_codes_bank_chk incluye 'SPD';
+-- redeem_code_v2 con rama SPD; admin_bank_stats suma progress_spd.
+-- Precio aprobado: Gs 350.000 (igual que SCG). Mientras nadie tenga spd_until, solo el admin lo ve.
