@@ -18,17 +18,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fuentes sin bloquear: si Google Fonts tarda, la página se muestra igual con la fuente del sistema -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"></noscript>
 <style>
 /* Layout: una columna tipo cuaderno de guardia; barra de cuenta regresiva arriba, tarjeta de pregunta al centro, pestañas abajo del encabezado */
 :root{
   --bg:#F2F5F6; --surface:#FFFFFF; --fg:#13222C; --muted:#5B6C77; --line:#D8E0E4;
   --accent:#0D6B66; --accent-soft:#DCEFEC; --ok:#22784A; --ok-soft:#E1F2E8; --bad:#B23A2A; --bad-soft:#F8E3DF; --mid:#A86A00; --cta:#A9431D; --cta-fg:#FFFFFF;
   --mi:#2F5D9A; --cir:#8A4B2B; --ped:#2E7D6B; --go:#9A3D6E; --sp:#6A5A12;
-  --display:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --body:"Inter", "Segoe UI", system-ui, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display:"Sora","Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0E161B; --surface:#152129; --fg:#E3EAEE; --muted:#93A4AE; --line:#26353F;
@@ -289,6 +289,8 @@ h2{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0}
 .cuadban a{text-decoration:none}.cuadban .ce{font-size:28px;line-height:1}.cuadban b{display:block;font-size:16px}.cuadban .sub{display:block;font-size:14px;margin-top:3px}
 .cuadgate{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--cta);background:color-mix(in srgb,var(--cta) 9%,transparent);color:inherit;text-decoration:none;text-align:left}
 .cuadgate .ce{font-size:22px}.cuadgate b{display:block;font-size:15px}.cuadgate .sub{display:block;font-size:13px}.cuadgate .cg{display:block;margin-top:5px;font-weight:700;font-size:14px;color:var(--cta)}
+
+body{font-variant-numeric:tabular-nums}
 </style>
 <style>
 [hidden]{display:none!important}
@@ -2102,7 +2104,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.07-c';let nlog=0;
+const VER='2026.12.07-d';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2412,7 +2414,7 @@ function receiptModal(p){const rows=[['N.º',recNo(p)],['Cuenta',p.email],['Plan
   $('recDl').onclick=()=>recImage(p,rows)}
 function recImage(p,rows){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#0E161B';x.fillRect(0,0,W,H);const g=x.createRadialGradient(200,200,10,200,200,700);g.addColorStop(0,'rgba(76,194,183,.35)');g.addColorStop(1,'rgba(76,194,183,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
-  const F='"Plus Jakarta Sans",Inter,system-ui,sans-serif';
+  const F='"Sora","Atkinson Hyperlegible Next",system-ui,sans-serif';
   x.font='800 64px '+F;x.fillStyle='#E3EAEE';x.fillText('Arandu',90,170);const w=x.measureText('Arandu').width;x.fillStyle='#4CC2B7';x.fillText('Med',90+w,170);
   x.fillStyle='#163626';x.beginPath();x.roundRect(700,118,290,66,33);x.fill();x.fillStyle='#5CC98A';x.font='700 30px '+F;x.fillText('✓ Acceso activo',728,162);
   x.fillStyle='#E3EAEE';x.font='800 72px '+F;x.fillText('Constancia de acceso',90,320);
