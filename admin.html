@@ -258,6 +258,13 @@ table thead th{position:sticky;top:0;background:var(--surface);z-index:1}
 .subnav b{min-width:20px;height:20px;border-radius:99px;background:var(--cta);color:#1B120C;font-size:.72rem;display:inline-grid;place-items:center;padding:0 6px}
 .subnav a{margin-left:auto;border-color:color-mix(in srgb,#D97757 50%,var(--line));color:#F0A483}
 .grp .card.in-grp{border:0;background:none;padding:0;gap:10px}.grp .card.in-grp:hover{border:0}.grp .card.in-grp>.ahead h2,.grp .card.in-grp>h2{display:none}.grp .card.in-grp>.ahead{justify-content:flex-end}
+
+.upf{display:flex;flex-direction:column;gap:6px}.upf .pills{display:flex;flex-wrap:wrap;gap:6px}
+.pdot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:2px;vertical-align:middle}
+.ugt{flex-direction:row!important;align-items:center;gap:8px!important;font-size:.85rem!important;color:var(--fg)!important;cursor:pointer;margin-top:4px}.ugt input{width:auto;margin:0}
+.ptags{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:6px}.ptag{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);white-space:nowrap}.ptag.off{opacity:.5;text-decoration:line-through}
+tr.ugh td{background:var(--surface2);font-size:.88rem;padding:10px 12px!important;border-radius:10px}#uBody tr.ugh{display:table-row}
+@media (max-width:700px){#uBody tr.ugh{display:block;margin:14px 0 8px}#uBody tr.ugh td{display:block}}
 </style>
 </head>
 <body>
@@ -789,7 +796,10 @@ $('sGo').onclick=async()=>{const em=$('sEmail').value.trim();const plan=$('sPlan
     $('sNote').value='';delete $('sAmt').dataset.touched;loadAll()})};
 
 /* ---------- Usuarios ---------- */
-let UF='all',UQ='';
+let UF='all',UQ='',UPF='all',UG=false;
+const PRODS=['CONAREM','Examen UNA','Sub MI','Sub Cirugía','Sub Pediatría','Flashcards Carrera','Resúmenes'];
+function uProds(p){const e=(p.email||'').toLowerCase();const m={};SALES.forEach(s=>{if((s.email||'').toLowerCase()!==e)return;const c=cat(s.plan);if(c==='Regalo')return;const o=m[c]||(m[c]={n:0,gs:0,last:null});o.n++;o.gs+=s.amount||0;if(!o.last||s.at>o.last)o.last=s.at});return m}
+function prodOn(p,c){const on=d=>d&&new Date(d)>new Date();return c==='CONAREM'?on(p.access_until)&&!p.trial_active:c==='Examen UNA'?on(p.fcm_until):c==='Sub MI'?on(p.smi_until):c==='Sub Cirugía'?on(p.scg_until):c==='Sub Pediatría'?on(p.spd_until):c==='Flashcards Carrera'?on(p.carrera_until):true}
 const UFS=[['all','Todos'],['pago','💳 Pagos'],['prueba','⏳ En prueba'],['regalo','🎁 Regalo o código'],['recup','🎯 Para recuperar'],['sin','📝 Sin activar'],['bloq','🚫 Bloqueados'],['idle','😴 Con acceso, inactivos 3+ días']];
 const pct=(ok,n)=>n?Math.round(100*ok/n):null;
 const pcs=p=>p==null?'—':'<span class="pc '+(p>=70?'g':p>=60?'m':'b')+'">'+p+'%</span>';
@@ -798,16 +808,23 @@ function weak(a){let w=null;for(const k in a){const x=a[k];if(x.n<5)continue;con
 function uMatch(p){const s=status(p);const st=ST[p.email.toLowerCase()];
   if(UQ){const dq=UQ.replace(/\D/g,'').replace(/^0+/,'').replace(/^595/,'');const wa=String(p.whatsapp||'').replace(/^595/,'');
     if(!((p.email||'').toLowerCase().includes(UQ)||(dq.length>=4&&wa.includes(dq))))return false}
+  if(UPF!=='all'){const pr=uProds(p);if(UPF==='none'?Object.keys(pr).length:!pr[UPF])return false}
   if(UF==='all')return true;if(GRP[UF])return GRP[UF].includes(s);
   if(UF==='idle'){const on=p.access_until&&new Date(p.access_until)>new Date();const d=st?daysAgo(st.last_active):null;return on&&!p.is_admin&&(d==null||d>=3)}
   return s===UF}
 function renderUsers(){
   $('uF').innerHTML=UFS.map(([k,l])=>'<button data-f="'+k+'" aria-pressed="'+(UF===k)+'">'+l+'<b>'+P.filter(p=>{const o=UF;UF=k;const r=uMatch(p);UF=o;return r}).length+'</b></button>').join('');
   $('uF').querySelectorAll('button').forEach(b=>b.onclick=()=>{UF=b.dataset.f;renderUsers()});
-  const rows=P.filter(uMatch);
-  $('uBody').innerHTML=rows.map(p=>{const s=status(p),st=ST[p.email.toLowerCase()]||{},dv=DS[p.email.toLowerCase()];const da=daysAgo(st.last_active);const on=p.access_until&&new Date(p.access_until)>new Date();
+  {let w=$('uPF');if(!w){w=document.createElement('div');w.id='uPF';w.className='upf';$('uF').after(w)}
+   const cntP=k=>P.filter(p=>{const o=UPF;UPF=k;const r=uMatch(p);UPF=o;return r}).length;
+   w.innerHTML='<span class="lab">Plan comprado</span><div class="pills">'+[['all','Todos'],...PRODS.map(c=>[c,c]),['none','Sin compras']].map(([k,l])=>{const n=cntP(k);return (k==='all'||k==='none'||n)?'<button data-pf="'+esc(k)+'" aria-pressed="'+(UPF===k)+'">'+(k!=='all'&&k!=='none'?'<i class="pdot" style="background:'+(CATC[k]||'var(--accent)')+'"></i>':'')+esc(l)+'<b>'+n+'</b></button>':''}).join('')+'</div><label class="ugt"><input type="checkbox" id="uGrp"'+(UG?' checked':'')+'> Agrupar por plan</label>';
+   w.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{UPF=b.dataset.pf;renderUsers()});$('uGrp').onchange=e=>{UG=e.target.checked;renderUsers()}}
+  let rows=P.filter(uMatch);let GH=null;
+  if(UG){const grp=[];PRODS.concat(['Sin compras']).forEach(c=>{const L=rows.filter(p=>{const pr=uProds(p);return c==='Sin compras'?!Object.keys(pr).length:!!pr[c]});if(L.length)grp.push([c,L])});GH=new Map();rows=[];grp.forEach(([c,L])=>{GH.set(rows.length,[c,L]);rows=rows.concat(L)})}
+  $('uBody').innerHTML=rows.map((p,__i)=>{const s=status(p),st=ST[p.email.toLowerCase()]||{},dv=DS[p.email.toLowerCase()];const da=daysAgo(st.last_active);const on=p.access_until&&new Date(p.access_until)>new Date();
     const last=ONLINE.has(p.email.toLowerCase())?'<b style="color:var(--ok)">en línea</b>':st.last_active?(da===0?'hoy':da===1?'ayer':'hace '+da+' d'):'nunca';
-    return '<tr class="r" data-em="'+esc(p.email)+'" style="cursor:pointer"><td>'+(ONLINE.has(p.email.toLowerCase())?'<span class="dot" title="En línea ahora"></span> ':'')+(p.blocked_until&&new Date(p.blocked_until)>new Date()?'🔒 ':'')+esc(p.email)+(p.whatsapp?'<a class="uwa" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/'+p.whatsapp+'">WhatsApp</a>':'')+'</td><td>'+tag(s)+'</td><td class="nw">'+fd(p.created_at)+'</td><td class="nw">'+fd(p.access_until)+'</td><td class="num nw">'+(st.answered_7d||0)+' · '+(st.answered||0)+'</td><td class="nw">'+pcs(pct(st.correct,st.answered))+'</td><td class="nw'+(on&&!p.is_admin&&(da==null||da>=3)?' idle':'')+'">'+last+'</td><td class="nw">'+(dv?dv.devices+(dv.kicks?' <span class="'+(dv.kicks>=15?'idle':'hint')+'" style="display:inline">· '+dv.kicks+' cambios'+(dv.kicks>=15?' ⚠':'')+'</span>':''):'—')+'</td></tr>'}).join('')||'<tr><td colspan="8"><div class="empty">Sin usuarios en este filtro.</div></td></tr>';
+    const pr=uProds(p);const ptag=Object.keys(pr).map(c=>'<span class="ptag'+(prodOn(p,c)?'':' off')+'" title="'+esc(c)+': '+pr[c].n+' compra'+(pr[c].n===1?'':'s')+' · '+gs(pr[c].gs)+(prodOn(p,c)?'':' · vencido')+'" style="--c:'+(CATC[c]||'var(--accent)')+'">'+esc(c)+'</span>').join('');
+    return (GH&&GH.has(__i)?(()=>{const [c,L]=GH.get(__i);const tot=L.reduce((a,x)=>a+((uProds(x)[c]||{}).gs||0),0);const act=c==='Sin compras'?0:L.filter(x=>prodOn(x,c)).length;return '<tr class="ugh"><td colspan="8"><i class="pdot" style="background:'+(CATC[c]||'var(--muted)')+'"></i><b>'+esc(c)+'</b> · '+L.length+' persona'+(L.length===1?'':'s')+(c==='Sin compras'?'':' · '+act+' con acceso activo · '+gs(tot)+' vendidos')+'</td></tr>'})():'')+'<tr class="r" data-em="'+esc(p.email)+'" style="cursor:pointer"><td>'+(ONLINE.has(p.email.toLowerCase())?'<span class="dot" title="En línea ahora"></span> ':'')+(p.blocked_until&&new Date(p.blocked_until)>new Date()?'🔒 ':'')+esc(p.email)+(p.whatsapp?'<a class="uwa" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/'+p.whatsapp+'">WhatsApp</a>':'')+(ptag?'<span class="ptags">'+ptag+'</span>':'')+'</td><td>'+tag(s)+'</td><td class="nw">'+fd(p.created_at)+'</td><td class="nw">'+fd(p.access_until)+'</td><td class="num nw">'+(st.answered_7d||0)+' · '+(st.answered||0)+'</td><td class="nw">'+pcs(pct(st.correct,st.answered))+'</td><td class="nw'+(on&&!p.is_admin&&(da==null||da>=3)?' idle':'')+'">'+last+'</td><td class="nw">'+(dv?dv.devices+(dv.kicks?' <span class="'+(dv.kicks>=15?'idle':'hint')+'" style="display:inline">· '+dv.kicks+' cambios'+(dv.kicks>=15?' ⚠':'')+'</span>':''):'—')+'</td></tr>'}).join('')||'<tr><td colspan="8"><div class="empty">Sin usuarios en este filtro.</div></td></tr>';
   $('uBody').querySelectorAll('tr.r').forEach(tr=>tr.onclick=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('det')){nx.remove();return}
     $('uBody').querySelectorAll('tr.det').forEach(x=>x.remove());const p=P.find(x=>x.email===tr.dataset.em);const st=ST[p.email.toLowerCase()]||{};const a=st.areas||{};const w=weak(a);
     const det=document.createElement('tr');det.className='det';
@@ -875,8 +892,8 @@ async function loadDevBox(el,email){if(!el)return;const {data,error}=await sb.rp
     const p=P.find(x=>x.email===email);if(p)p.blocked_until=null;setTimeout(()=>loadDevBox(el,email),1200)})}}
 $('uQ').addEventListener('input',e=>{UQ=e.target.value.trim().toLowerCase();renderUsers()});
 $('uRef').onclick=loadAll;
-$('uCsv').onclick=()=>{const H=['correo','estado','alta','acceso_hasta','preguntas_7d','preguntas_total','aciertos_%','minutos_total','simulacros','ultima_actividad'];
-  const L=P.map(p=>{const s=ST[p.email.toLowerCase()]||{};return [p.email,SLAB[status(p)],fd(p.created_at),fd(p.access_until),s.answered_7d||0,s.answered||0,pct(s.correct,s.answered)??'',s.minutes_total||0,s.sims||0,s.last_active||'']});dl('usuarios',H,L)};
+$('uCsv').onclick=()=>{const H=['correo','planes_comprados','estado','alta','acceso_hasta','preguntas_7d','preguntas_total','aciertos_%','minutos_total','simulacros','ultima_actividad'];
+  const L=P.map(p=>{const s=ST[p.email.toLowerCase()]||{};return [p.email,Object.keys(uProds(p)).join(' + '),SLAB[status(p)],fd(p.created_at),fd(p.access_until),s.answered_7d||0,s.answered||0,pct(s.correct,s.answered)??'',s.minutes_total||0,s.sims||0,s.last_active||'']});dl('usuarios',H,L)};
 $('aGo').onclick=async()=>{const d=$('aDate').value;if(!d){msg('aMsg','Elegí una fecha.');return}
   const {error}=await sb.rpc('admin_set_access',{p_email:$('aEmail').value,p_until:new Date(d+'T23:59:59').toISOString()});
   if(error)msg('aMsg',error.message);else{msg('aMsg','Acceso actualizado.',true);loadAll()}};
