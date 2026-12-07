@@ -265,6 +265,35 @@ table thead th{position:sticky;top:0;background:var(--surface);z-index:1}
 .ptags{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:6px}.ptag{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);white-space:nowrap}.ptag.off{opacity:.5;text-decoration:line-through}
 tr.ugh td{background:var(--surface2);font-size:.88rem;padding:10px 12px!important;border-radius:10px}#uBody tr.ugh{display:table-row}
 @media (max-width:700px){#uBody tr.ugh{display:block;margin:14px 0 8px}#uBody tr.ugh td{display:block}}
+
+/* Ficha lateral */
+#drw{position:fixed;inset:0;z-index:90}#drw .drw-dim{position:absolute;inset:0;background:rgba(4,8,10,.55);opacity:0;transition:opacity .2s}
+#drw .drw-p{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg2);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.4);transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+#drw.on .drw-dim{opacity:1}#drw.on .drw-p{transform:none}
+.drw-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:1.3rem;cursor:pointer;z-index:2}
+.drw-c{overflow-y:auto;padding:22px 20px 40px;display:flex;flex-direction:column;gap:16px}
+.dh{display:flex;align-items:center;gap:12px;padding-right:40px}.dh h2{word-break:break-all;font-size:1.1rem}.dav{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:800 1.3rem var(--display);flex:none}
+.dtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.dk div{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}.dk b{font-family:var(--display);font-size:.98rem}.dk span{font-size:.74rem;color:var(--muted)}
+.ds{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}.ds h3 small{color:var(--muted);font:600 .8rem var(--body);margin-left:6px}
+.qs{display:grid;grid-template-columns:1fr 140px;gap:8px}.qs select:first-child{grid-column:1/-1}.qs button{grid-column:1/-1}
+.dl{display:flex;flex-direction:column}.dl>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.dl>div:first-child{border-top:0}.dl span{display:flex;flex-direction:column}.dl small{color:var(--muted);font-size:.76rem}
+#dDet>div{grid-template-columns:1fr!important}
+/* Retención */
+.rbar{display:flex;align-items:center;gap:8px;min-width:150px}.rbar i{display:block;height:8px;border-radius:99px;background:var(--accent);min-width:2px}.rbar em{font-style:normal;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+/* Alertas */
+.alr{border-color:color-mix(in srgb,var(--mid) 45%,var(--line))}.alr h2 .cnt{margin-left:6px}.alr-l{display:flex;flex-direction:column;gap:6px}
+.alr-l button{display:grid;grid-template-columns:28px 1fr 20px;gap:8px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font:inherit;font-size:.9rem;cursor:pointer}.alr-l button:hover{border-color:var(--mid)}
+/* Respuestas rápidas */
+#qrBtn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--fg);font:600 .88rem var(--body);cursor:pointer}
+#qrBtn svg{width:18px;height:18px;fill:none;stroke:var(--ok);stroke-width:2;stroke-linejoin:round}
+.qr-t{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}.qr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.qr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.qr-h span{display:flex;gap:6px}
+.qr pre{margin:0;white-space:pre-wrap;font:.84rem/1.45 var(--body);color:var(--muted);max-height:120px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent)}
+@media (max-width:1099px){#qrBtn{width:auto;margin-bottom:8px}}
+@media (min-width:1100px){body.sbmin #qrBtn span{display:none}body.sbmin #qrBtn{justify-content:center}}
+/* Celular */
+@media (max-width:700px){main{padding:16px 12px 80px}.card{padding:16px;border-radius:16px}.top-in{padding:10px 12px 0;gap:8px}.who{display:none}.drw-c{padding:18px 14px 40px}.qs{grid-template-columns:1fr}.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}.subnav button,.subnav a{flex:none}}
 </style>
 </head>
 <body>
@@ -302,6 +331,7 @@ tr.ugh td{background:var(--surface2);font-size:.88rem;padding:10px 12px!importan
     <div class="card"><div class="ahead"><h2>Registros de los últimos 14 días</h2><span class="hint" id="regTot"></span></div><div class="bars" id="bars"></div></div>
     <div class="card"><h2>De registrado a pago</h2><div class="funnel" id="funnel"></div><p class="hint">Cuántos de los registrados llegan a cada paso.</p></div>
   </div>
+  <div class="card"><div class="ahead"><h2>🔁 Retención</h2><span class="hint">¿Los que compraron siguen estudiando?</span></div><div class="scroll"><table><thead><tr><th>Compraron en</th><th class="num">Personas</th><th>Estudiaron en los últimos 7 días</th><th>En los últimos 30 días</th><th class="num">Preguntas promedio</th><th class="num">Nunca entraron</th></tr></thead><tbody id="retT"></tbody></table></div><p class="hint">Cada fila agrupa a quienes hicieron su primera compra ese mes. Si «7 días» baja mucho, conviene escribirles o mandar un aviso.</p></div>
   <div class="card"><div class="ahead"><h2>🎬 Clases</h2><span class="hint" id="clsSince"></span></div><div class="scroll"><table><thead><tr><th>Clase</th><th class="num">Personas</th><th class="num">Reproducciones</th><th class="num">Últimos 7 días</th><th class="num">Llegaron a la mitad</th><th class="num">La terminaron</th></tr></thead><tbody id="clsT"><tr><td colspan="6"><div class="fx-sk" role="status" aria-label="Cargando"><i></i><i></i><i></i></div></td></tr></tbody></table></div><p class="hint" id="clsLand"></p><p class="hint">Personas = navegadores distintos que le dieron play. «Mitad» y «terminaron» = cuántos de esos llegaron al 50 % y al final del video.</p></div>
   <div class="card"><div class="ahead"><h2>Uso de la app</h2><span class="hint">últimos 7 días</span></div><div class="kpis" id="kpiU"></div></div>
   <div class="card"><div class="ahead"><h2>Visitas a la página</h2><span class="hint" id="trTot"></span></div><div class="kpis" id="kpiT"></div>
@@ -559,7 +589,7 @@ async function loadAll(){
     if(b.last_ans&&(!s.last_active||b.last_ans>s.last_active))s.last_active=b.last_ans});DS={};(ds.data||[]).forEach(s=>DS[(s.email||'').toLowerCase()]=s);
   CT={};(ct&&ct.data||[]).forEach(c=>{const k=(c.email||'').toLowerCase();if(!CT[k])CT[k]=c});TR=tr&&tr.data||[];SALES=sl.data||[];REPS=rp.data||[];PROMO_LEFT=typeof pl.data==='number'?pl.data:null;
   $('emList').innerHTML=P.filter(p=>!p.is_admin).map(p=>'<option value="'+esc(p.email)+'">').join('');
-  renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();try{renderHub()}catch(e){console.error(e)}try{window.__attChips&&window.__attChips()}catch(e){}
+  renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();try{renderHub()}catch(e){console.error(e)}try{window.__attChips&&window.__attChips()}catch(e){}try{renderRet();renderAlerts()}catch(e){console.error(e)}
 }
 
 /* ---------- Cuentas sin confirmar el correo ---------- */
@@ -1066,7 +1096,7 @@ function palette(){if($('pal'))return;const o=document.createElement('div');o.id
   let sel=0,items=[];const q=$('palQ');
   const paint=()=>{const v=q.value.trim().toLowerCase();const vd=v.replace(/\D/g,'');items=[];
     if(v){P.filter(p=>(p.email||'').toLowerCase().includes(v)||(vd.length>=4&&String(p.whatsapp||'').includes(vd))).slice(0,7).forEach(p=>{items.push({t:'u',p,run:()=>openUser(p.email)});items.push({t:'v',p,run:()=>{goTab('sell');$('sEmail').value=p.email;$('sEmail').dispatchEvent(new Event('input'));setTimeout(()=>$('sEmail').focus(),60)}})})}
-    TABN.filter(([k,n])=>!v||n.toLowerCase().includes(v)).forEach(([k,n])=>items.push({t:'tab',k,n,run:()=>goTab(k)}));
+    TABN.filter(([k,n])=>!v||n.toLowerCase().includes(v)).forEach(([k,n])=>items.push({t:'tab',k,n,run:()=>k==='qr'?qrOpen(null):goTab(k)}));
     sel=Math.min(sel,Math.max(0,items.length-1));
     $('palL').innerHTML=items.map((it,i)=>'<button type="button" data-i="'+i+'" class="'+(i===sel?'on':'')+'">'+(it.t==='u'?'<span class="pi">👤</span><span><b>'+esc(it.p.email)+'</b><small>'+(it.p.whatsapp?'WhatsApp '+esc(it.p.whatsapp)+' · ':'')+'acceso hasta '+fd(it.p.access_until)+'</small></span>'+tag(status(it.p)):it.t==='v'?'<span class="pi">💳</span><span><b>Vender a '+esc(it.p.email)+'</b><small>Abre «Vender» con el correo cargado</small></span>':'<span class="pi">↗</span><span><b>'+esc(it.n)+'</b><small>Ir a la sección</small></span>')+'</button>').join('')||'<p class="hint" style="padding:14px">Nada encontrado.</p>';
     $('palL').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(+b.dataset.i))};
@@ -1134,7 +1164,7 @@ TABN.splice(0,TABN.length,['res','Resumen'],['att','Atención'],['sell','Vender'
    bar.querySelectorAll('[data-af]').forEach(x=>x.onclick=()=>{F=x.dataset.af;window.__attChips()});cards.forEach((c,i)=>{c.hidden=F!=='all'&&ids[i][0]!==F||F==='all'&&!+($(ids[i][2]).textContent||0)})};window.__attChips()}
 // Resumen: crecimiento y uso en un solo bloque con pestañas
 {const res=$('v-res');const pick=re=>[...res.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h2');return h&&re.test(h.textContent)&&!c.closest('#hub')});
- const parts=[['📊 Números',/Números generales/],['🆕 Registros',/Registros de los últimos/],['🪜 Embudo',/De registrado a pago/],['📱 Uso',/Uso de la app/],['🌐 Visitas',/Visitas a la página/],['🎬 Clases',/Clases/]].map(([l,re])=>[l,pick(re)]).filter(x=>x[1]);
+ const parts=[['📊 Números',/Números generales/],['🆕 Registros',/Registros de los últimos/],['🪜 Embudo',/De registrado a pago/],['📱 Uso',/Uso de la app/],['🌐 Visitas',/Visitas a la página/],['🔁 Retención',/Retención/],['🎬 Clases',/Clases/]].map(([l,re])=>[l,pick(re)]).filter(x=>x[1]);
  if(parts.length){const g=document.createElement('div');g.className='card grp';g.innerHTML='<div class="ahead"><h2>📈 Crecimiento y uso</h2></div><div class="subnav in"></div><div class="grp-b"></div>';const on=$('onCard');(on||res.lastChild).after(g);
   const body=g.querySelector('.grp-b'),nav=g.querySelector('.subnav');const old=document.querySelector('#v-res .grid2');parts.forEach(([l,c])=>{c.dataset.fold=1;c.classList.add('in-grp');body.appendChild(c)});if(old&&!old.children.length)old.remove();
   let cur=0;try{cur=+localStorage.getItem('am_grp')||0}catch(_){}const show=i=>{cur=i;parts.forEach(([l,c],k)=>c.hidden=k!==i);nav.innerHTML=parts.map(([l],k)=>'<button type="button" data-gi="'+k+'" aria-pressed="'+(k===i)+'">'+l+'</button>').join('');nav.querySelectorAll('[data-gi]').forEach(x=>x.onclick=()=>{try{localStorage.setItem('am_grp',x.dataset.gi)}catch(_){}show(+x.dataset.gi)})};show(Math.min(cur,parts.length-1))}}
@@ -1143,6 +1173,95 @@ foldInit();
   document.querySelectorAll('.tabs button[data-t]').forEach(x=>{if(!x.title)x.title=x.textContent.trim()});
   const set=v=>{document.body.classList.toggle('sbmin',v);try{localStorage.setItem('am_sbmin',v?'1':'0')}catch(_){}};
   let v=false;try{v=localStorage.getItem('am_sbmin')==='1'}catch(_){}set(v);b.onclick=()=>set(!document.body.classList.contains('sbmin'))}
+
+
+/* ================= Ficha lateral, venta rápida, retención, alertas y respuestas rápidas ================= */
+const WEB='https://arandumed.com.py/';
+function drw(){let d=$('drw');if(!d){d=document.createElement('div');d.id='drw';d.hidden=true;d.innerHTML='<div class="drw-dim" data-dx></div><aside class="drw-p" role="dialog" aria-modal="true"><button type="button" class="drw-x" data-dx aria-label="Cerrar">×</button><div class="drw-c" id="drwC"></div></aside>';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-dx]'))drwClose()})}return d}
+function drwClose(){const d=$('drw');if(d){d.classList.remove('on');setTimeout(()=>{d.hidden=true},200)}}
+function drwOpen(html){const d=drw();$('drwC').innerHTML=html;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));$('drwC').scrollTop=0;return $('drwC')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drw')&&!$('drw').hidden&&!$('pal'))drwClose()});
+const waNum=p=>{const d=String(p&&p.whatsapp||'').replace(/\D/g,'');return d?(d.startsWith('595')?d:'595'+d.replace(/^0/,'')):''};
+// Al tocar una fila de Usuarios, la ficha se abre al costado (el detalle de siempre va adentro)
+$('uBody').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.r');if(!tr)return;const nx=tr.nextElementSibling;
+  if(nx&&nx.classList.contains('det')){const inner=nx.querySelector('td>div');nx.remove();userDrawer(tr.dataset.em,inner)}
+  else{const p=P.find(x=>x.email===tr.dataset.em);if(p)userDrawer(p.email,null)}});
+function sellPlans(){return [...document.querySelectorAll('#v-sell [data-pv]')].filter(b=>!b.hidden&&!b.closest('[hidden]')&&!/^(r1|r3|rpack|rcombo|res)$/.test(b.dataset.pv)).map(b=>{const g=b.closest('.tiles');let h=g&&g.previousElementSibling;while(h&&!h.classList.contains('tgrp'))h=h.previousElementSibling;return [b.dataset.pv,(h?h.textContent.replace(/\s*\(.*\)/,'').trim()+' · ':'')+b.querySelector('b').textContent]})}
+function sellPrice(pv,em){$('sPlan').value=pv;$('sEmail').value=em;delete $('sAmt').dataset.touched;renderSellPrev();return +$('sAmt').value||0}
+function userDrawer(em,inner){const p=P.find(x=>(x.email||'').toLowerCase()===String(em).toLowerCase());if(!p)return;const st=ST[p.email.toLowerCase()]||{};const k=p.email.toLowerCase();
+  const pr=uProds(p);const buys=SALES.filter(s=>(s.email||'').toLowerCase()===k);const wn=waNum(p);const da=daysAgo(st.last_active);
+  const ptag=Object.keys(pr).map(c=>'<span class="ptag'+(prodOn(p,c)?'':' off')+'" style="--c:'+(CATC[c]||'var(--accent)')+'">'+esc(c)+'</span>').join('');
+  const PL=sellPlans();
+  const c=drwOpen('<div class="dh"><span class="dav">'+esc((p.email[0]||'?').toUpperCase())+'</span><div><h2>'+esc(p.email)+'</h2><div class="dtags">'+tag(status(p))+ptag+'</div></div></div>'
+   +'<div class="dact">'+(wn?'<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wn+'">💬 WhatsApp 0'+esc(wn.replace(/^595/,''))+'</a>':'<span class="hint">No dejó WhatsApp</span>')+'<button class="btn gh sm" type="button" id="dQR">⚡ Respuestas rápidas</button><button class="btn gh sm" type="button" id="dCopy">Copiar correo</button></div>'
+   +'<div class="dk"><div><b>'+fd(p.created_at)+'</b><span>alta</span></div><div><b>'+fd(p.access_until)+'</b><span>acceso CONAREM</span></div><div><b>'+(st.answered||0)+'</b><span>preguntas · '+(st.answered_7d||0)+' en 7 d</span></div><div><b>'+(st.answered?pct(st.correct,st.answered)+'%':'—')+'</b><span>aciertos</span></div><div><b>'+(ONLINE.has(k)?'en línea':st.last_active?(da===0?'hoy':da===1?'ayer':'hace '+da+' d'):'nunca')+'</b><span>última vez</span></div></div>'
+   +'<section class="ds"><h3>💳 Venta rápida</h3><div class="qs"><select id="dPl">'+PL.map(([v,l])=>'<option value="'+v+'">'+esc(l)+'</option>').join('')+'</select><input id="dAmt" type="number" step="1000" min="0"><select id="dMet"><option>Transferencia</option><option>Giro</option><option>Efectivo</option><option>Billetera (Tigo/Personal)</option><option>Otro</option></select><input id="dNote" placeholder="Nota (opcional)"><button class="btn cta" type="button" id="dSell">Registrar venta y activar</button></div><p class="msg" id="dMsg"></p></section>'
+   +'<section class="ds"><h3>🧾 Compras <small>'+buys.length+' · '+gs(buys.reduce((a,s)=>a+(s.amount||0),0))+'</small></h3>'+(buys.length?'<div class="dl">'+buys.map(s=>'<div><span><b>'+esc(s.plan)+'</b><small>'+fd(s.at)+' · '+esc(s.method||'')+(s.until?' · hasta '+fd(s.until):'')+'</small></span><b>'+gs(s.amount)+'</b></div>').join('')+'</div>':'<p class="hint">Todavía no compró nada.</p>')+'</section>'
+   +'<section class="ds"><h3>📨 Contactos</h3><div id="dCt" class="dl"><p class="hint">Cargando…</p></div><div class="row" style="gap:6px;margin-top:8px"><input id="dCtN" placeholder="Anotá qué le dijiste (opcional)" style="flex:1"><button class="btn gh sm" type="button" id="dCtGo">Anotar que le escribí</button></div></section>'
+   +'<section class="ds" id="dDet"><h3>🔧 Progreso, equipos y acciones</h3></section>');
+  if(inner){inner.style.position='static';inner.style.maxWidth='none';$('dDet').appendChild(inner)}else $('dDet').insertAdjacentHTML('beforeend','<button class="btn gh sm" type="button" id="dMore">Ver progreso, equipos y acciones</button>');
+  const dm=$('dMore');if(dm)dm.onclick=()=>{drwClose();openUser(p.email)};
+  $('dCopy').onclick=e=>copy(p.email,e.currentTarget);$('dQR').onclick=()=>qrOpen(p);
+  const upd=()=>{$('dAmt').value=sellPrice($('dPl').value,p.email)};$('dPl').onchange=upd;if(PL.length){const pre=PL.find(x=>x[0]==='full')?'full':PL[0][0];$('dPl').value=pre;upd()}
+  $('dSell').onclick=()=>twice($('dSell'),'¿Confirmás? Tocá de nuevo',async()=>{const b=$('dSell');b.disabled=true;$('sPlan').value=$('dPl').value;$('sEmail').value=p.email;renderSellPrev();$('sAmt').value=$('dAmt').value;$('sAmt').dataset.touched=1;$('sMet').value=$('dMet').value;$('sNote').value=$('dNote').value;msg('sMsg','');
+    $('sGo').click();setTimeout(()=>$('sGo').click(),60);let t=0;const iv=setInterval(()=>{const m=$('sMsg');t++;if((m.textContent&&!/Tocá de nuevo/.test(m.textContent))||t>60){clearInterval(iv);b.disabled=false;const ok=m.classList.contains('ok');msg('dMsg',m.textContent||'Listo.',ok);if(ok){toast('Venta registrada');const tx=m.textContent;setTimeout(async()=>{await loadAll();userDrawer(p.email,null);msg('dMsg','✅ '+tx,true)},800)}}},200)});
+  (async()=>{const {data,error}=await sb.from('admin_contacts').select('kind,at').ilike('email',p.email).order('at',{ascending:false}).limit(30);const el=$('dCt');if(!el)return;if(error){el.innerHTML='<p class="hint">No se pudo cargar.</p>';return}
+    el.innerHTML=(data||[]).length?(data||[]).map(c=>'<div><span><b>'+esc(/^nota:/.test(c.kind||'')?c.kind.slice(5):({sin:'Mensaje: sin activar',mitad:'Mensaje: a mitad de prueba',fin:'Mensaje: terminó la prueba',vence:'Mensaje: renovación',wa:'Le escribiste por WhatsApp'}[c.kind]||'Le escribiste'))+'</b><small>'+fd(c.at)+' · '+new Date(c.at).toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'})+'</small></span></div>').join(''):'<p class="hint">Sin contactos anotados.</p>'})();
+  $('dCtGo').onclick=async e=>{const b=e.currentTarget;b.disabled=true;const n=$('dCtN').value.trim().slice(0,120);await markCt(p.email,n?'nota:'+n:'wa',null);b.disabled=false;toast('Anotado');userDrawer(p.email,$('dDet')&&$('dDet').querySelector('div[style]'))}}
+window.__userDrawer=userDrawer;
+
+/* ---------- Retención: ¿los que compraron siguen estudiando? ---------- */
+function renderRet(){const el=$('retT');if(!el)return;const first={};SALES.filter(s=>!/Regalo/i.test(s.plan||'')).forEach(s=>{const k=(s.email||'').toLowerCase();if(!first[k]||s.at<first[k])first[k]=s.at});
+  const coh={};Object.entries(first).forEach(([k,at])=>{const m=at.slice(0,7);(coh[m]=coh[m]||[]).push(k)});const now=new Date();
+  const rows=Object.keys(coh).sort().reverse().map(m=>{const L=coh[m];const act=d=>L.filter(k=>{const st=ST[k];const x=st&&daysAgo(st.last_active);return x!=null&&x<=d}).length;const never=L.filter(k=>!(ST[k]&&ST[k].answered)).length;const avg=Math.round(L.reduce((a,k)=>a+((ST[k]||{}).answered||0),0)/L.length);
+    const a7=act(7),a30=act(30);const bar=v=>'<span class="rbar"><i style="width:'+Math.round(100*v/L.length)+'%"></i><em>'+Math.round(100*v/L.length)+'%</em></span>';
+    return '<tr><td class="nw">'+new Date(m+'-15').toLocaleDateString('es-PY',{month:'long',year:'numeric'})+'</td><td class="num">'+L.length+'</td><td>'+bar(a7)+'</td><td>'+bar(a30)+'</td><td class="num">'+avg+'</td><td class="num'+(never?' idle':'')+'">'+never+'</td></tr>'});
+  el.innerHTML=rows.join('')||'<tr><td colspan="6"><div class="empty">Todavía no hay compras.</div></td></tr>'}
+
+/* ---------- Alertas automáticas ---------- */
+function alerts(){const A=[];const now=Date.now(),day=864e5;
+  const seen=new Set();SALES.filter(s=>!/Regalo|^Resumen/i.test(s.plan||'')&&now-new Date(s.at)<30*day&&now-new Date(s.at)>day).forEach(s=>{const k=(s.email||'').toLowerCase();if(seen.has(k))return;seen.add(k);const st=ST[k];if(!st||!st.answered)A.push(['💸','<b>'+esc(s.email)+'</b> pagó '+esc(s.plan)+' el '+fd(s.at)+' y todavía no respondió ninguna pregunta.','u',s.email])});
+  Object.values(DS).filter(d=>(d.kicks||0)>=15).forEach(d=>A.push(['👥','<b>'+esc(d.email)+'</b>: '+d.kicks+' cambios de equipo. Puede ser una cuenta compartida.','u',d.email]));
+  const q={};REPS.filter(r=>r.status==='abierto').forEach(r=>q[r.qid]=(q[r.qid]||0)+1);Object.entries(q).filter(([,n])=>n>=2).forEach(([id,n])=>A.push(['⚑','La pregunta <b>'+esc(id)+'</b> tiene '+n+' reportes abiertos.','t','reps']));
+  P.filter(p=>!p.is_admin&&p.blocked_until&&new Date(p.blocked_until)>new Date()).forEach(p=>A.push(['🔒','<b>'+esc(p.email)+'</b> está bloqueada por cambios de equipo.','u',p.email]));
+  return A}
+function renderAlerts(){const hub=$('hub');if(!hub)return;let c=$('alr');const A=alerts();if(!A.length){if(c)c.remove();return}
+  if(!c){c=document.createElement('div');c.id='alr';c.className='card alr';const td=hub.querySelector('.todo');(td||hub.firstChild).after(c)}
+  c.innerHTML='<div class="ahead"><h2>⚠️ Alertas <b class="cnt">'+A.length+'</b></h2></div><div class="alr-l">'+A.slice(0,8).map((a,i)=>'<button type="button" data-al="'+i+'"><span>'+a[0]+'</span><span>'+a[1]+'</span><span>→</span></button>').join('')+'</div>'+(A.length>8?'<p class="hint">Y '+(A.length-8)+' más.</p>':'');
+  c.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.al];if(a[2]==='u')userDrawer(a[3],null);else goTab(a[3])})}
+
+/* ---------- Respuestas rápidas de WhatsApp ---------- */
+let KV={cobro:null,plantillas:null};
+const DEF_TPL=[
+ {t:'Datos para transferir',x:'💳 *Datos para la transferencia*\n{cobro}\n\n📲 Mandanos por acá la captura del comprobante y el correo de tu cuenta, y te activamos el acceso al toque ✅'},
+ {t:'Cómo comprar · CONAREM',x:'¡Hola! 😊 Gracias por escribirnos.\n\nTodo funciona dentro de la app de AranduMed: no te mandamos archivos. Entrás con tu cuenta desde el celu o la compu, cuando quieras.\n\n📚 *Planes del banco CONAREM:*\n• *Completo:* Gs 280.000, hasta el día del examen ⭐\n• *Mensual:* Gs 110.000 por mes\n• *2 exámenes (2027 y 2028):* Gs 420.000\n\n📝 *Paso 1:* Creá tu cuenta en 👉 {web}\n💳 *Paso 2:* Transferí a:\n{cobro}\n📲 *Paso 3:* Mandanos por acá el comprobante y el correo de tu cuenta.\n✅ *Paso 4:* Te avisamos apenas esté activo. ¡A estudiar!'},
+ {t:'Cómo comprar · Sub Pediatría',x:'¡Hola! 😊 El banco de la *Sub Pediatría* está dentro de la app de AranduMed: no te mandamos archivos. Entrás con tu cuenta desde el celu o la compu, cuando quieras.\n\n💰 *Gs 450.000*, pago único · acceso hasta el *13 de marzo de 2027*\n\n📝 *Paso 1:* Creá tu cuenta en 👉 {web}\n💳 *Paso 2:* Transferí a:\n{cobro}\n📲 *Paso 3:* Mandanos por acá el comprobante y el correo de tu cuenta.\n✅ *Paso 4:* Te avisamos apenas esté activo. Entrás y elegís el banco de *Subespecialidad*.\n\n¡Éxitos con la sub! 💚'},
+ {t:'Cómo comprar · Sub MI o Cirugía',x:'¡Hola! 😊 Tenemos los bancos de *Subespecialidad* de la CONAREM, con preguntas 2019–2026 comentadas una por una:\n🩺 *Sub Medicina Interna:* Gs 350.000\n🔪 *Sub Cirugía:* Gs 350.000\nAcceso hasta el *13 de marzo de 2027*.\n\n📝 *Paso 1:* Creá tu cuenta en 👉 {web}\n💳 *Paso 2:* Transferí a:\n{cobro}\n📲 *Paso 3:* Mandanos por acá el comprobante y el correo de tu cuenta.\n✅ *Paso 4:* Te avisamos apenas esté activo.'},
+ {t:'Examen UNA',x:'¡Hola! 😊 El banco del *Examen Único de Residencias de la FCM-UNA* tiene los exámenes 2021 a 2026, todos comentados, con simulacro de 80 preguntas.\n\n💰 *Gs 130.000* hasta el examen\n🔥 *Combo CONAREM + UNA:* Gs 320.000\n\n📝 Creá tu cuenta en 👉 {web}\n💳 Transferí a:\n{cobro}\n📲 Mandanos el comprobante y tu correo, y te lo activamos.'},
+ {t:'¡Ya está activo!',x:'¡Listo! ✅ Ya tenés tu acceso activo en AranduMed.\n\nEntrá a 👉 {web} con tu correo y tu contraseña. Si estudiás para más de un examen, cambiás de banco con un toque sin perder tu progreso.\n\n¡Gracias por confiar en nosotros y éxitos con el estudio! 💚\nEquipo AranduMed'},
+ {t:'Instalar la app',x:'📲 *Para tener AranduMed como app en tu celular:*\n\n*iPhone (Safari):* entrá a {web} → tocá *Compartir* (el cuadradito con la flecha) → *Agregar a inicio*.\n\n*Android (Chrome):* entrá a {web} → tocá los *tres puntitos* → *Instalar aplicación*.\n\nTe queda el ícono en la pantalla y entrás directo. 💚'},
+ {t:'Preguntas respondidas',x:'¡Hola! Tus preguntas respondidas quedan guardadas en tu cuenta 😊\n\nPara volver a leerlas: tocá *Más* → *Respondidas*, o en *Mi centro* tocá el número de «respondidas». Ves el enunciado, la respuesta correcta, tu respuesta y la explicación, con filtros por área y un buscador.\n\nNo se pueden descargar: el contenido se ve solo dentro de la app, así protegemos el banco. 📚'},
+ {t:'Dosis · plan mensual',x:'¡Hola! 👋 Gracias por elegir *Dosis* de AranduMed.\n\n💊 *Plan Mensual: Gs 60.000* (IVA incluido) · hasta 2 dispositivos\n\n📲 *Pasos:*\n1. Creá tu cuenta en {web}dosis\n2. Transferí a:\n{cobro}\n3. Mandanos el comprobante y el correo con el que te registraste\n4. Te enviamos tu código: en Dosis entrás a *Cuenta*, lo pegás y tocás *Activar* ✅'}];
+async function kvLoad(){if(KV.cobro&&KV.plantillas)return;const {data}=await sb.from('admin_kv').select('k,v');(data||[]).forEach(r=>KV[r.k]=r.v);if(!KV.cobro)KV.cobro={};if(!Array.isArray(KV.plantillas)||!KV.plantillas.length)KV.plantillas=DEF_TPL.map(x=>Object.assign({},x))}
+async function kvSave(k){const {error}=await sb.from('admin_kv').upsert({k,v:KV[k],updated_at:new Date().toISOString()});if(error)toast('No se pudo guardar: '+error.message,false);else toast('Guardado')}
+function cobroTxt(){const c=KV.cobro||{};return [['Titular',c.titular],['CI',c.ci],['Banco',c.banco],['Nº de cuenta',c.cuenta],['Nº de cuenta SIP',c.sip],['Moneda',c.moneda],['Alias',c.alias]].filter(x=>x[1]).map(([a,b])=>a+': '+b).join('\n')}
+function fill(x){return String(x||'').replace(/\{cobro\}/g,cobroTxt()).replace(/\{web\}/g,WEB)}
+async function qrOpen(p){const c=drwOpen('<div class="dh"><span class="dav">⚡</span><div><h2>Respuestas rápidas</h2><p class="hint">'+(p?'Para <b>'+esc(p.email)+'</b>'+(waNum(p)?' · se abren en su WhatsApp':' · no dejó WhatsApp: copialas'):'Copialas y pegalas en WhatsApp. Se guardan en tu cuenta.')+'</p></div></div><div id="qrL"><p class="hint">Cargando…</p></div>');
+  await kvLoad();const wn=p?waNum(p):'';
+  const paint=()=>{$('qrL').innerHTML='<div class="qr-t"><button class="btn gh sm" type="button" id="qrCob">🏦 Mis datos de cobro</button><button class="btn gh sm" type="button" id="qrNew">＋ Nueva respuesta</button></div>'+KV.plantillas.map((t,i)=>'<div class="qr"><div class="qr-h"><b>'+esc(t.t)+'</b><span><button class="btn cta sm" data-qc="'+i+'">Copiar</button>'+(wn?'<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+wn+'?text='+encodeURIComponent(fill(t.x))+'">WhatsApp</a>':'')+'<button class="btn gh sm" data-qe="'+i+'">Editar</button></span></div><pre>'+esc(fill(t.x))+'</pre></div>').join('');
+    $('qrL').querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>copy(fill(KV.plantillas[+b.dataset.qc].x),b));
+    $('qrL').querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>edit(+b.dataset.qe));
+    $('qrNew').onclick=()=>{KV.plantillas.unshift({t:'Nueva respuesta',x:''});edit(0)};
+    $('qrCob').onclick=()=>{const c=KV.cobro||{};const F=[['titular','Titular'],['ci','CI'],['banco','Banco'],['cuenta','Nº de cuenta'],['sip','Nº de cuenta SIP'],['moneda','Moneda'],['alias','Alias']];
+      $('qrL').innerHTML='<div class="qr"><b>🏦 Mis datos de cobro</b><p class="hint">Se usan donde las respuestas dicen <code>{cobro}</code>. Quedan guardados solo para administradores.</p>'+F.map(([k,l])=>'<label>'+l+'<input data-cf="'+k+'" value="'+esc(c[k]||'')+'"></label>').join('')+'<div class="row" style="gap:8px;margin-top:6px"><button class="btn cta" id="cobOk">Guardar</button><button class="btn gh" id="cobNo">Volver</button></div></div>';
+      $('cobOk').onclick=async()=>{const o={};$('qrL').querySelectorAll('[data-cf]').forEach(i=>o[i.dataset.cf]=i.value.trim());KV.cobro=o;await kvSave('cobro');paint()};$('cobNo').onclick=paint}};
+  const edit=i=>{const t=KV.plantillas[i];$('qrL').innerHTML='<div class="qr"><label>Nombre<input id="qeT" value="'+esc(t.t)+'"></label><label>Texto <small class="hint">Usá {cobro} para tus datos de cobro y {web} para la dirección de la página.</small><textarea id="qeX" rows="14">'+esc(t.x)+'</textarea></label><div class="row" style="gap:8px"><button class="btn cta" id="qeOk">Guardar</button><button class="btn gh" id="qeNo">Cancelar</button><button class="btn dg" id="qeDel" style="margin-left:auto">Borrar</button></div></div>';
+    $('qeOk').onclick=async()=>{t.t=$('qeT').value.trim()||'Sin nombre';t.x=$('qeX').value;await kvSave('plantillas');paint()};
+    $('qeNo').onclick=()=>{if(!t.x&&t.t==='Nueva respuesta')KV.plantillas.splice(i,1);paint()};
+    $('qeDel').onclick=()=>twice($('qeDel'),'¿Borrar? Tocá de nuevo',async()=>{KV.plantillas.splice(i,1);await kvSave('plantillas');paint()})};
+  paint()}
+{const b=document.createElement('button');b.type='button';b.id='qrBtn';b.innerHTML='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Respuestas rápidas</span>';b.title='Respuestas rápidas de WhatsApp';b.onclick=()=>qrOpen(null);document.querySelector('.tabs').after(b)}
+TABN.push(['qr','Respuestas rápidas de WhatsApp']);
 
 $('puRef').onclick=loadPush;
 sb.auth.onAuthStateChange(()=>{});
