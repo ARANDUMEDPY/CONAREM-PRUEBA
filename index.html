@@ -1349,6 +1349,15 @@ html:not([data-theme=dark]) .ost{color:#fff}
  .gate.lp .th-trust{border-top:1px solid var(--line)!important}
  .gate.lp .th-trust b{color:var(--fg)!important}.gate.lp .th-trust span{color:var(--muted)!important}
 }
+
+/* Portada: tarjetas de producto con fondo neutro; cada una conserva su color distintivo (etiqueta, título, botón y un brillo suave) */
+.door.d-banco{--dc:#2BB3A3}.door.d-una{--dc:#F2C14E}.door.d-sub{--dc:#E6C990}.door.d-fc{--dc:#F7B731}.door.d-dosis{--dc:#E8B85A}.door.d-res{--dc:#F08A5D}
+.door.d-banco,.door.d-una,.door.d-sub,.door.d-fc,.door.d-dosis,.door.d-res{background:radial-gradient(420px 260px at 100% 0%,color-mix(in srgb,var(--dc) 20%,transparent),transparent 70%),#1B1C20!important;border:1px solid color-mix(in srgb,var(--dc) 40%,#34363D)!important;box-shadow:none!important}
+.door.d-una{background:radial-gradient(420px 260px at 100% 0%,rgba(59,79,196,.38),transparent 70%),#1B1C20!important}
+.door.d-res{background:radial-gradient(420px 260px at 100% 0%,rgba(47,110,180,.4),transparent 70%),#1B1C20!important}
+.door.d-banco b em{color:var(--dc)}
+.door .dr-go{border-radius:99px!important}
+:root[data-theme="light"] .door.d-banco,:root[data-theme="light"] .door.d-una,:root[data-theme="light"] .door.d-sub,:root[data-theme="light"] .door.d-fc,:root[data-theme="light"] .door.d-dosis,:root[data-theme="light"] .door.d-res{background-color:#1B1C20!important}
 </style>
 </head>
 <body>
@@ -2173,7 +2182,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.07-e';let nlog=0;
+const VER='2026.12.07-f';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
