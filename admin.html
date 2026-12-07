@@ -224,6 +224,33 @@ kbd{font:700 .68rem var(--body);color:var(--muted);border:1px solid var(--line);
 /* Detalles generales */
 table thead th{position:sticky;top:0;background:var(--surface);z-index:1}
 .card{transition:border-color .2s}.card:hover{border-color:color-mix(in srgb,var(--line) 60%,var(--accent))}
+
+/* Bloques plegables */
+.card.fold>.fh{cursor:pointer;user-select:none}
+.card.fold>h2.fh,.card.fold>.fh h2{display:flex;align-items:center;gap:8px}
+.card.fold>.fh{position:relative;padding-right:40px}
+.fold-b{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.fold-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.card.shut .fold-b svg{transform:rotate(-90deg)}.fold-b:hover{color:var(--fg);border-color:var(--accent)}
+.card.shut{gap:0;padding-top:14px;padding-bottom:14px}.card.shut>:not(.fh){display:none!important}
+.card.shut>.fh .hint,.card.shut>.fh .row{display:none}
+/* Menú lateral compacto */
+#sbMin{display:none}#sbMin svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:1100px){
+  #sbMin{display:flex;align-items:center;gap:10px;width:100%;margin-top:auto;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--muted);font:600 .85rem var(--body);cursor:pointer}
+  #sbMin:hover{color:var(--fg)}
+  .top-in{min-height:100%}
+  body.sbmin .top{width:76px}body.sbmin main{margin-left:76px}
+  body.sbmin .top-in{padding:18px 10px;align-items:center}
+  body.sbmin .brand .who,body.sbmin .logo small,body.sbmin #palBtn span,body.sbmin #palBtn kbd,body.sbmin #sbMin span{display:none}
+  body.sbmin .logo{font-size:0}body.sbmin .logo::before{content:"A";font-size:1.4rem}body.sbmin .logo span{font-size:1.4rem}body.sbmin .logo span{font-size:0}body.sbmin .logo span::before{content:"M";font-size:1.4rem}
+  body.sbmin #palBtn,body.sbmin #sbMin{justify-content:center;padding:10px}
+  body.sbmin .tabs button,body.sbmin .tabs>a{font-size:0!important;justify-content:center;position:relative;padding:11px!important}
+  body.sbmin .tabs .ti{width:20px;height:20px}
+  body.sbmin .tabs .bd{position:absolute;top:2px;right:2px;font-size:.64rem;min-width:17px;height:17px;padding:0 4px}
+  body.sbmin .tabs>a::before{content:"📇";font-size:1.1rem}
+  body.sbmin #sbMin svg{transform:rotate(180deg)}
+}
 </style>
 </head>
 <body>
@@ -1045,6 +1072,23 @@ $('puTpl').innerHTML=TPL.map((x,i)=>'<button type="button" data-tp="'+i+'">'+x[0
 $('puTpl').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const x=TPL[+b.dataset.tp];$('puT').value=x[1];$('puB').value=x[2];$('puUrl').value=x[3];pushPrev();$('puB').focus()});
 ['puT','puB','puSeg','puUrl'].forEach(id=>$(id).addEventListener('input',pushPrev));
 $('puGo').onclick=()=>twice($('puGo'),'¿Seguro? Tocá de nuevo para enviar',async()=>{const b=$('puGo');b.disabled=true;msg('puMsg','Enviando…',true);try{const r=await pushCall({mode:'broadcast',seg:$('puSeg').value,title:$('puT').value,body:$('puB').value,url:$('puUrl').value});msg('puMsg','✅ Enviado a '+r.sent+' de '+r.devices+' dispositivos. Los que fallaron se limpian solos.',true);toast('Aviso enviado');loadPush()}catch(e){msg('puMsg',e.message||String(e))}b.disabled=false});
+
+/* ---------- Bloques que se abren y cierran + menú lateral compacto ---------- */
+{const k=$('kpiA');if(k&&!k.closest('.card')){const c=document.createElement('div');c.className='card';c.innerHTML='<div class="ahead"><h2>📊 Números generales</h2></div>';k.before(c);c.appendChild(k)}}
+const FOLD_SHUT=/Números generales|Registros de los últimos|De registrado a pago|Clases|Uso de la app|Visitas a la página|Subir los PDF|Dar o cambiar acceso|Cargar o actualizar preguntas|Duelos con amigos/;
+function foldKey(c){const sec=c.closest('section.view');const h=c.querySelector('h2');return 'am_fold:'+(sec?sec.id:'')+':'+(h?h.textContent.replace(/\s+\d+$/,'').trim():'')}
+function foldInit(){document.querySelectorAll('section.view .card').forEach(c=>{if(c.closest('#hub')||c.dataset.fold)return;const hd=c.firstElementChild;if(!hd||!/^(H2|DIV)$/.test(hd.tagName)||!(hd.tagName==='H2'||hd.querySelector('h2')))return;
+  c.dataset.fold=1;c.classList.add('fold');hd.classList.add('fh');const key=foldKey(c);let st=null;try{st=localStorage.getItem(key)}catch(_){}
+  const shut=st===null?FOLD_SHUT.test(hd.textContent):st==='0';c.classList.toggle('shut',shut);
+  const b=document.createElement('button');b.type='button';b.className='fold-b';b.setAttribute('aria-label','Abrir o cerrar');b.setAttribute('aria-expanded',String(!shut));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  (hd.tagName==='H2'?hd:hd).appendChild(b);
+  const tog=()=>{const now=!c.classList.contains('shut');c.classList.toggle('shut',now);b.setAttribute('aria-expanded',String(!now));try{localStorage.setItem(key,now?'0':'1')}catch(_){}};
+  hd.addEventListener('click',e=>{if(e.target.closest('button:not(.fold-b),a,input,select,label,textarea'))return;tog()})})}
+foldInit();
+{const nav=document.querySelector('.tabs');const b=document.createElement('button');b.type='button';b.id='sbMin';b.title='Achicar o agrandar el menú';b.innerHTML='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Achicar menú</span>';nav.after(b);
+  document.querySelectorAll('.tabs button[data-t]').forEach(x=>{if(!x.title)x.title=x.textContent.trim()});
+  const set=v=>{document.body.classList.toggle('sbmin',v);try{localStorage.setItem('am_sbmin',v?'1':'0')}catch(_){}};
+  let v=false;try{v=localStorage.getItem('am_sbmin')==='1'}catch(_){}set(v);b.onclick=()=>set(!document.body.classList.contains('sbmin'))}
 
 $('puRef').onclick=loadPush;
 sb.auth.onAuthStateChange(()=>{});
