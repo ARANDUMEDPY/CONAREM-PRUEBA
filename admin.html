@@ -641,7 +641,8 @@ function renderUsers(){
         '<div class="astat '+(on?'on':'off')+'">'+(on?'Acceso activo hasta el <b>'+fd(p.access_until)+'</b> · quedan '+dl+' días':'Sin acceso'+(p.revoked_reason==='dispositivos'?' · retirado por superar 2 dispositivos':''))+'</div>'+
         '<div class="agrp"><div class="agh">💳 Vendió algo</div><button class="btn cta sm" data-sellu="1" style="width:100%">Registrar venta →</button></div>'+
         '<div class="agrp"><div class="agh">🎁 Dar o extender acceso sin venta <span>(regalos o arreglos)</span></div><div class="xgrid">'+ext+'</div></div>'+
-        '<div class="agrp"><div class="agh">🔑 Contraseña <span>(nadie puede verla: está cifrada)</span></div><p class="hint" data-authinfo>Cargando…</p><div class="xgrid"><button class="btn gh sm" data-rst="1">Enviar enlace para crear una nueva</button><button class="btn gh sm" data-rstmsg="1">Copiar aviso para WhatsApp</button></div></div>'+
+        '<div class="agrp"><div class="agh">🔑 Contraseña <span>(nadie puede verla: está cifrada)</span></div><p class="hint" data-authinfo>Cargando…</p><div class="xgrid"><button class="btn gh sm" data-rst="1">Enviar enlace para crear una nueva</button><button class="btn gh sm" data-rstmsg="1">Copiar aviso para WhatsApp</button></div>'+
+        '<div class="agh" style="margin-top:10px">¿No le llega el correo? Poné una contraseña temporal</div><div class="xgrid"><input data-tmp type="text" autocomplete="off" spellcheck="false" placeholder="Mínimo 6 caracteres" style="min-width:0"><button class="btn gh sm" data-tmpgo="1">Poner contraseña temporal</button></div><p class="hint" data-tmpm style="margin-top:6px">Le cierra las sesiones abiertas. Después la cambia en Cuenta → Cambiar contraseña.</p></div>'+
         (on?'<div class="agrp dz"><div class="agh">⛔ Quitar acceso <span>(su progreso queda guardado)</span></div><div class="xgrid"><button class="btn dg sm" data-rev="1">Quitar acceso</button><button class="btn dg sm" data-rev="dispositivos">Por más de 2 dispositivos</button></div></div>':'')+
         '</div>'})())+'</div></td>';
     tr.after(det);
@@ -650,6 +651,14 @@ function renderUsers(){
       const a=(data||[])[0]||{};const dt=d=>d?fd(d)+' a las '+new Date(d).toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'}):'nunca';
       el.innerHTML='Último inicio de sesión: <b>'+dt(a.last_sign_in_at)+'</b><br>Último pedido de recuperar contraseña: <b>'+dt(a.recovery_sent_at)+'</b>'+(a.email_confirmed_at?'':'<br><b style="color:var(--warn,#f0a35e)">Correo sin confirmar</b> (confirmalo arriba, en «Sin confirmar el correo»)')})();
     const rstMsg=()=>'¡Hola! Te escribimos de AranduMed 😊\n\nTe mandamos un correo a '+p.email+' con un enlace para crear una contraseña nueva (si no lo ves, revisá Spam o Promociones).\n\nTocá el enlace, elegí tu nueva contraseña y vas a entrar directo. Tu progreso sigue guardado.\n\nSi no te llega en unos minutos, avisanos por acá.';
+    const tmpMsg=pw=>'¡Hola! Te escribimos de AranduMed 😊\n\nTe pusimos una contraseña temporal para que puedas entrar:\n\nCorreo: '+p.email+'\nContraseña: '+pw+'\n\nApenas entres, cambiala por una tuya en Cuenta → Cambiar contraseña. Tu progreso sigue guardado.';
+    const tmpIn=det.querySelector('[data-tmp]');if(tmpIn){tmpIn.onclick=e=>e.stopPropagation();tmpIn.value='Arandu'+(1000+Math.floor(Math.random()*9000))}
+    det.querySelectorAll('[data-tmpgo]').forEach(b=>b.onclick=e=>{e.stopPropagation();const pw=(tmpIn.value||'').trim();const m=det.querySelector('[data-tmpm]');
+      if(pw.length<6){m.textContent='La contraseña tiene que tener al menos 6 caracteres.';return}
+      twice(b,'¿Cambiar la contraseña de '+p.email+'? Tocá de nuevo',async()=>{b.disabled=true;const {error}=await sb.rpc('admin_temp_password',{p_id:p.id,p_pass:pw});b.disabled=false;
+        if(error){m.textContent='No se pudo: '+error.message;return}
+        await copy(tmpMsg(pw));
+        m.innerHTML='<b style="color:var(--ok)">Listo.</b> Ya puede entrar con <b>'+esc(pw)+'</b>. Te copié el mensaje.'+(p.whatsapp?' <a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/'+p.whatsapp+'?text='+encodeURIComponent(tmpMsg(pw))+'">Mandar por WhatsApp</a>':'')})});
     det.querySelectorAll('[data-rstmsg]').forEach(b=>b.onclick=e=>{e.stopPropagation();copy(rstMsg(),b,'Copiado ✓')});
     det.querySelectorAll('[data-rst]').forEach(b=>b.onclick=e=>{e.stopPropagation();twice(b,'¿Enviar a '+p.email+'? Tocá de nuevo',async()=>{b.disabled=true;
       const {error}=await sb.auth.resetPasswordForEmail(p.email,{redirectTo:SITE});b.disabled=false;
