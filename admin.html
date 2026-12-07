@@ -251,6 +251,13 @@ table thead th{position:sticky;top:0;background:var(--surface);z-index:1}
   body.sbmin .tabs>a::before{content:"📇";font-size:1.1rem}
   body.sbmin #sbMin svg{transform:rotate(180deg)}
 }
+
+/* Sub-pestañas de cada sección */
+.subnav{display:flex;gap:6px;flex-wrap:wrap}.subnav button,.subnav a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .86rem var(--body);cursor:pointer;text-decoration:none}
+.subnav button:hover,.subnav a:hover{color:var(--fg)}.subnav button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.subnav b{min-width:20px;height:20px;border-radius:99px;background:var(--cta);color:#1B120C;font-size:.72rem;display:inline-grid;place-items:center;padding:0 6px}
+.subnav a{margin-left:auto;border-color:color-mix(in srgb,#D97757 50%,var(--line));color:#F0A483}
+.grp .card.in-grp{border:0;background:none;padding:0;gap:10px}.grp .card.in-grp:hover{border:0}.grp .card.in-grp>.ahead h2,.grp .card.in-grp>h2{display:none}.grp .card.in-grp>.ahead{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -328,13 +335,13 @@ table thead th{position:sticky;top:0;background:var(--surface);z-index:1}
           <div id="sRW" hidden><div class="tgrp">¿Qué resúmenes? <span id="sRCnt"></span></div>
             <div class="rgrid" id="sRChk"><label class="rck"><input type="checkbox" value="cardio"> Cardiología</label><label class="rck"><input type="checkbox" value="endo"> Endocrinología</label><label class="rck"><input type="checkbox" value="infecto"> Infectología</label><label class="rck"><input type="checkbox" value="neuro"> Neurología</label><label class="rck"><input type="checkbox" value="neumo"> Neumología</label><label class="rck"><input type="checkbox" value="gastro"> Gastroenterología</label><label class="rck"><input type="checkbox" value="nefro"> Nefrología</label><label class="rck"><input type="checkbox" value="hemato"> Hematología</label><label class="rck"><input type="checkbox" value="reuma"> Reumatología</label><label class="rck"><input type="checkbox" value="onco"> Oncología</label></div>
             <label style="margin-top:8px">Nombre y apellido (sale como marca de agua en cada página)<input id="sRName" placeholder="Ej.: María González"></label></div>
-          <div id="bfW"><div class="tgrp">🔒 Black Friday</div>
+          <div id="bfW" hidden><div class="tgrp">🔒 Black Friday</div>
           <div class="tiles"><button type="button" class="tile bf" data-pv="res"><b>Reserva</b><small>Gs. 100.000 · 1 mes</small></button></div></div>
           <div class="tgrp">🎁 Sin cobro</div>
           <div class="tiles"><button type="button" class="tile" data-pv="week"><b>Regalo</b><small>+1 semana de banco</small></button></div>
           <div id="sResW" hidden><div class="tgrp">Plan que reserva (se congela el precio)</div>
           <div class="tiles"><button type="button" class="tile" data-rv="full"><b>Completo</b><small>Gs. 240.000</small></button><button type="button" class="tile" data-rv="two"><b>2 exámenes</b><small>Gs. 380.000</small></button><button type="button" class="tile" data-rv="combo"><b>Combo</b><small>Gs. 550.000</small></button></div></div>
-          <select id="sPlan" hidden><option value="full">Completo</option><option value="month">Mensual</option><option value="two">2 exámenes</option><option value="year">Combo Anual</option><option value="week">Regalo</option><option value="res">Reserva</option><option value="fcm">FCM-UNA</option><option value="fcombo">Combo + UNA</option><option value="fmonth">Mensual los dos</option><option value="fadd">Sumar UNA</option><option value="c1">Carrera mensual</option><option value="c6">Carrera semestral</option><option value="cv">Carrera vitalicio</option><option value="smi">Banco SMI</option><option value="scg">Banco Sub Cirugía</option><option value="spd">Banco Sub Pediatría</option><option value="r1">Resumen individual</option><option value="r3">Elegí 3 resúmenes</option><option value="rpack">Colección MI</option><option value="rcombo">Completo + Colección</option></select>
+          <select id="sPlan" hidden><option value="full">Completo</option><option value="month">Mensual</option><option value="two">2 exámenes</option><option value="year">Combo Anual</option><option value="week">Regalo</option><option value="res">Reserva</option><option value="fcm">FCM-UNA</option><option value="fcombo">Combo + UNA</option><option value="fadd">Sumar UNA</option><option value="c1">Carrera mensual</option><option value="c6">Carrera semestral</option><option value="cv">Carrera vitalicio</option><option value="smi">Banco SMI</option><option value="scg">Banco Sub Cirugía</option><option value="spd">Banco Sub Pediatría</option><option value="r1">Resumen individual</option><option value="r3">Elegí 3 resúmenes</option><option value="rpack">Colección MI</option><option value="rcombo">Completo + Colección</option></select>
           <select id="sRes" hidden><option value="full">Completo</option><option value="two">2 exámenes</option><option value="combo">Combo</option></select>
         </div>
         <div><div class="step"><i>3</i>¿Cómo pagó?</div>
@@ -468,6 +475,8 @@ function msg(id,t,ok){const m=$(id);m.textContent=t||'';m.className='msg'+(t?(ok
 function esc(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
 // Fin del plan Completo: día del examen (estimado). Actualizar cuando el INS publique la fecha oficial.
 const EXAM_END='2027-03-06T23:59:59-03:00';
+// El Combo Anual se ofrece recién después del examen CONAREM 2027
+const ANUAL_FROM=new Date('2027-03-07T00:00:00-03:00').getTime();
 // Fin del plan 2 exámenes: examen CONAREM 2028 (estimado).
 const EXAM_END2='2028-03-04T23:59:59-03:00';
 // Precios vigentes (mismos que la app)
@@ -543,7 +552,7 @@ async function loadAll(){
     if(b.last_ans&&(!s.last_active||b.last_ans>s.last_active))s.last_active=b.last_ans});DS={};(ds.data||[]).forEach(s=>DS[(s.email||'').toLowerCase()]=s);
   CT={};(ct&&ct.data||[]).forEach(c=>{const k=(c.email||'').toLowerCase();if(!CT[k])CT[k]=c});TR=tr&&tr.data||[];SALES=sl.data||[];REPS=rp.data||[];PROMO_LEFT=typeof pl.data==='number'?pl.data:null;
   $('emList').innerHTML=P.filter(p=>!p.is_admin).map(p=>'<option value="'+esc(p.email)+'">').join('');
-  renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();try{renderHub()}catch(e){console.error(e)}
+  renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();try{renderHub()}catch(e){console.error(e)}try{window.__attChips&&window.__attChips()}catch(e){}
 }
 
 /* ---------- Cuentas sin confirmar el correo ---------- */
@@ -591,9 +600,9 @@ function renderRes(){try{renderTraffic()}catch(e){}try{loadCls()}catch(e){}const
   const mStart=new Date();mStart.setDate(1);mStart.setHours(0,0,0,0);const mSales=SALES.filter(s=>new Date(s.at)>=mStart);
   const trials=U.filter(p=>p.trial_started).length;const buyers=new Set(SALES.map(s=>s.email.toLowerCase()));
   const conv=trials?Math.round(100*U.filter(p=>p.trial_started&&buyers.has(p.email.toLowerCase())).length/trials):0;
-  const K=[['ac',U.length,'registrados','+'+new7+' en 7 días'],['vi',newToday,'nuevos hoy',''],['ac',cnt('prueba'),'en prueba gratis',''],['ok',cnt('pago'),'pagos activos',''],
+  const K=[['vi',newToday,'nuevos hoy','+'+new7+' en 7 días · '+U.length+' en total'],['ac',cnt('prueba'),'en prueba gratis',''],
     ['vi',cnt('regalo'),'con regalo o código',''],['co',cnt('pvencida')+cnt('rvencido')+cnt('expago'),'para recuperar','prueba o regalo vencido'],['bd',cnt('sin'),'sin activar','nunca entraron'],
-    ['ok',gs(mSales.reduce((a,s)=>a+(s.amount||0),0)),'ingresos del mes',mSales.length+' venta'+(mSales.length===1?'':'s')],['vi',conv+'%','de prueba a pago','']];
+    ['vi',conv+'%','de prueba a pago','']];
   $('kpiA').innerHTML=K.map(([c,v,l,i])=>'<div class="kpi '+c+'"><b'+(String(v).length>9?' style="font-size:1.3rem"':'')+'>'+v+'</b><span>'+l+'</span>'+(i?'<i>'+i+'</i>':'')+'</div>').join('');
   const days=[];for(let i=13;i>=0;i--){const d=new Date(today.getTime()-i*day);days.push(d)}
   const per=days.map(d=>U.filter(p=>{const c=new Date(p.created_at);return c>=d&&c<new Date(d.getTime()+day)}).length);const mx=Math.max(1,...per);
@@ -654,7 +663,7 @@ function pendRes(){const out=[];const ks=Object.keys(RES_PL);
   SALES.forEach(s=>{const k=ks.find(k=>s.plan===resName(k));if(!k)return;const em=(s.email||'').toLowerCase();
     const done=SALES.some(x=>(x.email||'').toLowerCase()===em&&x.plan===doneName(k)&&new Date(x.at)>=new Date(s.at));if(!done)out.push({s,k})});
   return out.sort((a,b)=>new Date(a.s.at)-new Date(b.s.at))}
-function renderReservas(){const L=pendRes();$('cRes').textContent=L.length;$('resCard').hidden=!L.length;
+function renderReservas(){const L=pendRes();$('cRes').textContent=L.length;$('resCard').hidden=!L.length||Date.now()>new Date('2027-01-01T00:00:00-03:00').getTime();
   const dl=Math.ceil((new Date(RES_DUE)-Date.now())/864e5);
   $('resList').innerHTML=L.length?L.map(({s,k})=>{const r=RES_PL[k],saldo=r.t-(s.amount||0),p=P.find(x=>(x.email||'').toLowerCase()===(s.email||'').toLowerCase());
     return '<div class="arow" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><b>'+esc(s.email)+'</b><div class="hint" style="margin:2px 0 0">'+esc(r.n)+' · reservó el '+fd(s.at)+' · acceso hasta '+fd(p&&p.access_until)+'</div><div class="hint" style="margin:2px 0 0">Saldo <b style="color:var(--fg)">'+gs(saldo)+'</b> · '+(dl>=0?'quedan '+dl+' días':'<span style="color:var(--bad)">venció el plazo</span>')+'</div></div><div class="row" style="gap:6px"><button class="btn gh sm" type="button" data-rmsg="'+esc(s.email)+'" data-k="'+k+'">Recordatorio</button><button class="btn cta sm" type="button" data-rdone="'+esc(s.email)+'" data-k="'+k+'" data-amt="'+saldo+'">Completar</button></div></div>'}).join(''):'<p class="hint">No hay reservas pendientes.</p>';
@@ -806,11 +815,11 @@ function renderUsers(){
       '<div><span class="lab">Actividad</span><p class="hint">'+(st.banks?'<b>Por banco:</b> '+[['T','Troncal'],['SMI','Sub MI'],['SCG','Sub Cirugía'],['SPD','Sub Pediatría'],['FCM','FCM-UNA']].filter(([k])=>st.banks[k]&&(k!=='T'||st.banks[k].answered)).map(([k,l])=>{const b=st.banks[k];return l+' '+b.answered+(b.answered?' ('+pct(b.correct,b.answered)+'%)':'')}).join(' · ')+'<br>':'')+'Ingresos: '+(st.sessions_7d||0)+' en 7 días · '+(st.sessions_total||0)+' en total<br>Tiempo: '+hm(st.minutes_7d)+' en 7 días · '+hm(st.minutes_total)+' en total<br>Simulacros: '+(st.sims||0)+(st.sims?' · último '+(st.sim_last_pct??'—')+'% · mejor '+(st.sim_best_pct??'—')+'%':'')+'<br>Repasos pendientes: '+(st.srs_due||0)+(w?'<br>Área más floja: '+ANM[w.k]+' ('+w.p+'%)':'')+'<br>WhatsApp: '+(p.whatsapp?'<a target="_blank" rel="noopener" href="https://wa.me/'+p.whatsapp+'">0'+esc(String(p.whatsapp).replace(/^595/,''))+'</a>'+(p.wa_optin?'':' (no dio permiso)'):'no dejó')+'</p></div>'+
       '<div><span class="lab">Equipos</span><div class="devbox hint" data-devbox="1">Cargando…</div></div>'+
       (p.is_admin?'':(()=>{const on=p.access_until&&new Date(p.access_until)>new Date();const dl=on?Math.ceil((new Date(p.access_until)-Date.now())/864e5):0;
-        const ext=[['month','+30 días'],['full','Completo'],['two','2 exámenes'],['year','Combo Anual'],['week','Regalo +1 sem.']].map(([k,l])=>'<button class="btn gh sm xb" data-pl="'+k+'">'+l+'<small>hasta '+fd(untilFor(k,accBase(p)))+'</small></button>').join('');
+        const ext=[['month','+30 días'],['full','Completo'],['two','2 exámenes'],['year','Combo Anual'],['week','Regalo +1 sem.']].filter(([k])=>k!=='year'||Date.now()>=ANUAL_FROM).map(([k,l])=>'<button class="btn gh sm xb" data-pl="'+k+'">'+l+'<small>hasta '+fd(untilFor(k,accBase(p)))+'</small></button>').join('');
         return '<div class="acts"><span class="lab">Acciones</span>'+
         '<div class="astat '+(on?'on':'off')+'">'+(on?'Acceso activo hasta el <b>'+fd(p.access_until)+'</b> · quedan '+dl+' días':'Sin acceso'+(p.revoked_reason==='dispositivos'?' · retirado por superar 2 dispositivos':''))+'</div>'+
         '<div class="agrp"><div class="agh">💳 Vendió algo</div><button class="btn cta sm" data-sellu="1" style="width:100%">Registrar venta →</button></div>'+
-        '<div class="agrp"><div class="agh">🎁 Dar o extender acceso sin venta <span>(regalos o arreglos)</span></div><div class="xgrid">'+ext+'</div></div>'+
+        '<div class="agrp"><div class="agh">🎁 Dar o extender acceso sin venta <span>(regalos o arreglos)</span></div><div class="xgrid">'+ext+'</div><div class="xgrid" style="margin-top:8px"><input type="date" data-adate style="min-width:0"><button class="btn gh sm" type="button" data-adgo="'+esc(p.email)+'">Acceso hasta esta fecha</button></div></div>'+
         '<div class="agrp"><div class="agh">🔑 Contraseña <span>(nadie puede verla: está cifrada)</span></div><p class="hint" data-authinfo>Cargando…</p><div class="xgrid"><button class="btn gh sm" data-rst="1">Enviar enlace para crear una nueva</button><button class="btn gh sm" data-rstmsg="1">Copiar aviso para WhatsApp</button></div>'+
         '<div class="agh" style="margin-top:10px">¿No le llega el correo? Poné una contraseña temporal</div><div class="xgrid"><input data-tmp type="text" autocomplete="off" spellcheck="false" placeholder="Mínimo 6 caracteres" style="min-width:0"><button class="btn gh sm" data-tmpgo="1">Poner contraseña temporal</button></div><p class="hint" data-tmpm style="margin-top:6px">Le cierra las sesiones abiertas. Después la cambia en Cuenta → Cambiar contraseña.</p></div>'+
         (on?'<div class="agrp dz"><div class="agh">⛔ Quitar acceso <span>(su progreso queda guardado)</span></div><div class="xgrid"><button class="btn dg sm" data-rev="1">Quitar acceso</button><button class="btn dg sm" data-rev="dispositivos">Por más de 2 dispositivos</button></div></div>':'')+
@@ -1084,6 +1093,34 @@ function foldInit(){document.querySelectorAll('section.view .card').forEach(c=>{
   (hd.tagName==='H2'?hd:hd).appendChild(b);
   const tog=()=>{const now=!c.classList.contains('shut');c.classList.toggle('shut',now);b.setAttribute('aria-expanded',String(!now));try{localStorage.setItem(key,now?'0':'1')}catch(_){}};
   hd.addEventListener('click',e=>{if(e.target.closest('button:not(.fold-b),a,input,select,label,textarea'))return;tog()})})}
+
+/* ---------- Orden del panel: 6 secciones ---------- */
+const ANUAL_FROM_=ANUAL_FROM;
+document.querySelectorAll('[data-pv="year"]').forEach(b=>{if(Date.now()<ANUAL_FROM_)b.hidden=true});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-adgo]');if(!b)return;const d=b.parentNode.querySelector('[data-adate]').value;if(!d){toast('Elegí una fecha',false);return}
+  b.disabled=true;const {error}=await sb.rpc('admin_set_access',{p_email:b.dataset.adgo,p_until:new Date(d+'T23:59:59').toISOString()});b.disabled=false;if(error)toast(error.message,false);else{toast('Acceso actualizado hasta el '+fd(d+'T12:00:00'));loadAll()}});
+{const c=$('aGo')&&$('aGo').closest('.card');if(c)c.hidden=true}
+// Grupos: cada botón del menú abre su sección y las hermanas aparecen como pestañas internas
+const TGRP={sell:[['sell','💳 Vender'],['codes','🎟️ Códigos']],users:[['users','👥 Usuarios'],['sales','📈 Ventas']],reps:[['reps','⚑ Reportes'],['qs','✏️ Preguntas']]};
+const PARENT={};Object.entries(TGRP).forEach(([k,L])=>L.forEach(([t])=>PARENT[t]=k));
+['codes','sales','qs'].forEach(t=>{const b=document.querySelector('.tabs button[data-t="'+t+'"]');if(b)b.hidden=true});
+{const rb=document.querySelector('.tabs button[data-t="reps"]');if(rb){const bd=rb.querySelector('.bd');[...rb.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()});rb.insertBefore(document.createTextNode('Contenido '),bd);rb.title='Contenido'}
+ const mz=document.querySelector('.tabs>a[href="admin-mazos.html"]');if(mz)mz.remove()}
+Object.values(TGRP).forEach(L=>L.forEach(([t])=>{const sec=$('v-'+t);if(!sec)return;const bar=document.createElement('div');bar.className='subnav';bar.innerHTML=L.map(([k,l])=>'<button type="button" data-sub="'+k+'" aria-pressed="'+(k===t)+'">'+l+'</button>').join('')+(t==='reps'||t==='qs'?'<a href="admin-mazos.html">📇 Cargar mazos</a>':'');sec.prepend(bar);bar.querySelectorAll('[data-sub]').forEach(x=>x.onclick=()=>goTab(x.dataset.sub))}));
+{const up=$('upGo')&&$('upGo').closest('.card');if(up)$('v-qs').appendChild(up)}
+document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.addEventListener('click',()=>{const par=PARENT[b.dataset.t];if(par){const pb=document.querySelector('.tabs button[data-t="'+par+'"]');if(pb)pb.setAttribute('aria-selected','true')}}));
+TABN.splice(0,TABN.length,['res','Resumen'],['att','Atención'],['sell','Vender'],['users','Usuarios'],['reps','Contenido · reportes'],['push','Avisos y duelos'],['codes','Códigos'],['sales','Ventas'],['qs','Preguntas']);
+// Atención: una sola tarjeta con filtros, ordenada por urgencia
+{const sec=$('v-att');const ids=[['att4','⏰ Vence o venció','cA4'],['att2','🔥 A mitad de prueba','cA2'],['att3','🏁 Terminó la prueba','cA3'],['att1','💤 Sin activar','cA1']];
+ const cards=ids.map(([a])=>$(a).closest('.card'));const bar=document.createElement('div');bar.className='subnav att-f';sec.prepend(bar);cards.forEach(c=>{c.dataset.fold=1;sec.appendChild(c)});
+ let F='all';window.__attChips=()=>{bar.innerHTML='<button type="button" data-af="all" aria-pressed="'+(F==='all')+'">Todo, por urgencia</button>'+ids.map(([a,l,c])=>'<button type="button" data-af="'+a+'" aria-pressed="'+(F===a)+'">'+l+' <b>'+($(c).textContent||0)+'</b></button>').join('');
+   bar.querySelectorAll('[data-af]').forEach(x=>x.onclick=()=>{F=x.dataset.af;window.__attChips()});cards.forEach((c,i)=>{c.hidden=F!=='all'&&ids[i][0]!==F||F==='all'&&!+($(ids[i][2]).textContent||0)})};window.__attChips()}
+// Resumen: crecimiento y uso en un solo bloque con pestañas
+{const res=$('v-res');const pick=re=>[...res.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h2');return h&&re.test(h.textContent)&&!c.closest('#hub')});
+ const parts=[['📊 Números',/Números generales/],['🆕 Registros',/Registros de los últimos/],['🪜 Embudo',/De registrado a pago/],['📱 Uso',/Uso de la app/],['🌐 Visitas',/Visitas a la página/],['🎬 Clases',/Clases/]].map(([l,re])=>[l,pick(re)]).filter(x=>x[1]);
+ if(parts.length){const g=document.createElement('div');g.className='card grp';g.innerHTML='<div class="ahead"><h2>📈 Crecimiento y uso</h2></div><div class="subnav in"></div><div class="grp-b"></div>';const on=$('onCard');(on||res.lastChild).after(g);
+  const body=g.querySelector('.grp-b'),nav=g.querySelector('.subnav');const old=document.querySelector('#v-res .grid2');parts.forEach(([l,c])=>{c.dataset.fold=1;c.classList.add('in-grp');body.appendChild(c)});if(old&&!old.children.length)old.remove();
+  let cur=0;try{cur=+localStorage.getItem('am_grp')||0}catch(_){}const show=i=>{cur=i;parts.forEach(([l,c],k)=>c.hidden=k!==i);nav.innerHTML=parts.map(([l],k)=>'<button type="button" data-gi="'+k+'" aria-pressed="'+(k===i)+'">'+l+'</button>').join('');nav.querySelectorAll('[data-gi]').forEach(x=>x.onclick=()=>{try{localStorage.setItem('am_grp',x.dataset.gi)}catch(_){}show(+x.dataset.gi)})};show(Math.min(cur,parts.length-1))}}
 foldInit();
 {const nav=document.querySelector('.tabs');const b=document.createElement('button');b.type='button';b.id='sbMin';b.title='Achicar o agrandar el menú';b.innerHTML='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Achicar menú</span>';nav.after(b);
   document.querySelectorAll('.tabs button[data-t]').forEach(x=>{if(!x.title)x.title=x.textContent.trim()});
