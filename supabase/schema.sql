@@ -226,4 +226,4 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- "leer preguntas con acceso" excluye también 'SPD'; tabla progress_spd (RLS propio);
 -- admin_sell_spd (solo authenticated + is_admin); access_codes_bank_chk incluye 'SPD';
 -- redeem_code_v2 con rama SPD; admin_bank_stats suma progress_spd.
--- Precio aprobado: Gs 350.000 (igual que SCG). Mientras nadie tenga spd_until, solo el admin lo ve.
+-- Precio aprobado: Gs 450.000. Mientras nadie tenga spd_until, solo el admin lo ve.
