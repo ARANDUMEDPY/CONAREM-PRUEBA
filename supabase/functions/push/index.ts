@@ -3,6 +3,7 @@
 // mode "pub":  devuelve la clave pública VAPID (la crea la primera vez).
 // mode "test": manda una notificación de prueba a quien la pide.
 // mode "duel": avisa a los demás jugadores de un duelo que alguien terminó.
+// mode "broadcast": aviso manual del administrador a un grupo.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -135,6 +136,34 @@ Deno.serve(async (req) => {
       if (await send(s as Sub, { title: `⚔️ ${me.alias} terminó el duelo`, body: body2, url: `./?duelo=${code}`, tag: "duelo-" + code })) n++;
     }
     return json({ sent: n });
+  }
+  if (body.mode === "broadcast") {
+    // Solo administradores: aviso manual a un grupo de personas
+    const { data: me } = await sb.from("profiles").select("is_admin").eq("id", uid).maybeSingle();
+    if (!me?.is_admin) return json({ error: "Solo administradores" }, 403);
+    const title = String(body.title || "").slice(0, 60).trim(), text = String(body.body || "").slice(0, 180).trim();
+    if (!title || !text) return json({ error: "Falta el título o el mensaje" }, 400);
+    const url = /^\.\/(\?[a-z=&0-9]*)?$/i.test(String(body.url || "")) ? String(body.url) : "./";
+    const seg = ["activo", "prueba", "sin"].includes(String(body.seg)) ? String(body.seg) : "todos";
+    const { data: subs } = await sb.from("push_subs").select("endpoint,p256dh,auth,user_id,fails").limit(5000);
+    let list = subs || [];
+    if (seg !== "todos" && list.length) {
+      const ids = [...new Set(list.map((s) => s.user_id))];
+      const segOf: Record<string, string> = {};
+      for (let i = 0; i < ids.length; i += 200) {
+        const { data: ps } = await sb.from("profiles").select("id,trial_active,access_until,fcm_until,smi_until,scg_until,spd_until,carrera_until").in("id", ids.slice(i, i + 200));
+        const now = Date.now();
+        for (const p of ps || []) {
+          const act = [p.access_until, p.fcm_until, p.smi_until, p.scg_until, p.spd_until, p.carrera_until].some((d) => d && Date.parse(d) > now);
+          segOf[p.id] = p.trial_active ? "prueba" : act ? "activo" : "sin";
+        }
+      }
+      list = list.filter((s) => (segOf[s.user_id] || "sin") === seg);
+    }
+    if (body.dry) return json({ n: new Set(list.map((s) => s.user_id)).size, devices: list.length });
+    let n = 0;
+    for (const s of list) if (await send(s as Sub, { title, body: text, url, tag: "aviso-" + Date.now() })) n++;
+    return json({ sent: n, devices: list.length });
   }
   return json({ error: "modo desconocido" }, 400);
 });
