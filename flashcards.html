@@ -329,6 +329,7 @@ function prevIdx(id){const o=P.srs[id];if(!o)return -1;return o.last===todayKey(
 
 let enf=st('am_flash_enf')||'all',sb=null,uid=null,ACC={},CARDS={},P={srs:{}},bank=st('am_flash_bank')||'CONAREM',mode='due',area='Todas',tema='',q='',onlyRep=false,onlyNew=false,mixed=false,list=[],i=0,flipped=false,saveT=null;
 if(!SEC[bank])bank='CONAREM';
+const DL=(()=>{try{const u=new URLSearchParams(location.search);const b=u.get('bank');return b?{bank:b,ar:u.get('ar')||'',t:u.get('t')||''}:null}catch(_){return null}})();if(DL&&SEC[DL.bank])bank=DL.bank;
 
 function paintBank(){$('bank').innerHTML=Object.keys(SEC).map(b=>{const S=SEC[b];const lk=uid&&S.need&&!ACC[S.need]&&!ACC.admin;const lab=b==='UNA'?'Examen UNA':b;return `<button type="button" data-b="${b}" aria-pressed="${b===bank}">${lab}${lk?'<span class="lk" aria-label="bloqueado">🔒</span>':''}${S.soon?'<span class="pr">Pronto</span>':''}</button>`}).join('');
  $('bank').querySelectorAll('button').forEach(x=>x.onclick=()=>setBank(x.dataset.b))}
@@ -344,7 +345,7 @@ async function setBank(b){bank=b;ss('am_flash_bank',b);area='Todas';tema='';docu
  if(src==='MAZO'){$('gateBox').hidden=false;$('gateBox').innerHTML='<p class="adm">Vista de administrador: esta sección todavía no está publicada para los alumnos.</p>'}
  if(!CARDS[src]){$('front').innerHTML='<div class="empty">Cargando tarjetas…</div>';$('back').innerHTML='';
   try{CARDS[src]=await loadCards(src)}catch(e){$('front').innerHTML='<div class="empty">No se pudieron cargar las tarjetas. Recargá la página.</div>';return}}
- mode=dueList().length?'due':'all';paintEnf();paintFilters();rebuild()}
+ mode=dueList().length?'due':'all';if(DL&&DL.bank===bank&&!DL.used){DL.used=1;mode='all';if(DL.ar&&areas().includes(DL.ar))area=DL.ar;if(DL.t&&pool().some(c=>c.t===DL.t&&(area==='Todas'||c.ar===area)))tema=DL.t;try{history.replaceState(null,'',location.pathname)}catch(_){}}paintEnf();paintFilters();rebuild()}
 async function loadCards(b){let out=[],from=0;for(;;){const {data,error}=await sb.from('flashcards').select('data').eq('bank',b).order('ord').range(from,from+999);if(error)throw error;out=out.concat(data.map(r=>r.data));if(data.length<1000)break;from+=1000}
  if(b==='MAZO')out=out.filter(c=>(c.s||[]).includes(bank));return out}
 function isEx(c,b){if(c.ex)return c.ex.includes(b);if(c.y&&c.y.length)return b==='UNA'?c.b==='UNA':c.b!=='UNA';return false}
