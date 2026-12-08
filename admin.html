@@ -1076,7 +1076,7 @@ function renderHub(){let hub=$('hub');if(!hub){hub=document.createElement('div')
   const h=now.getHours();const hi=h<12?'Buen día':h<19?'Buenas tardes':'Buenas noches';
   const todo=[['att',+($('bdAtt').textContent||0),'para atender','Atención'],['reps',+($('bdRep').textContent||0),'reportes abiertos','Reportes'],['sell',+($('cRes').textContent||0),'reservas por completar','Vender'],['users',$('uConf')?$('uConf').querySelectorAll('[data-cf]').length:0,'correos sin confirmar','Usuarios']].filter(x=>x[1]>0);
   const U=P.filter(p=>!p.is_admin);const reg7=U.filter(p=>now-new Date(p.created_at)<7*day).length;
-  hub.innerHTML='<div class="hub-hd"><div><h1>'+hi+' 👋</h1><p class="hint">'+now.toLocaleDateString('es-PY',{weekday:'long',day:'numeric',month:'long'})+' · actualizado '+now.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'})+'</p></div><div class="row hub-act"><button class="btn gh sm" id="hubRef" type="button">↻ Actualizar</button><button class="btn cta sm" id="hubSell" type="button">+ Registrar venta</button></div></div>'
+  hub.innerHTML='<div class="hub-hd"><div><h1>'+hi+' 👋</h1><p class="hint">'+now.toLocaleDateString('es-PY',{weekday:'long',day:'numeric',month:'long'})+' · actualizado '+now.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'})+'</p></div><div class="row hub-act"><button class="btn gh sm" id="hubBk" type="button" title="Descargar copia de seguridad">💾 Copia</button><button class="btn gh sm" id="hubRef" type="button">↻ Actualizar</button><button class="btn cta sm" id="hubSell" type="button">+ Registrar venta</button></div></div>'
    +(todo.length?'<div class="todo">'+todo.map(([t,n,l])=>'<button type="button" data-go="'+t+'"><b>'+n+'</b>'+l+' →</button>').join('')+'</div>':'<div class="todo ok"><span>✅ Todo al día: nada pendiente.</span></div>')
    +'<div class="hub-g"><div class="card rev"><div class="ahead"><span class="lab">Ingresos de '+now.toLocaleDateString('es-PY',{month:'long'})+'</span>'+(delta===null?'':'<span class="delta '+(delta>=0?'up':'dn')+'">'+(delta>=0?'▲ ':'▼ ')+Math.abs(delta)+'% vs. mismo día del mes pasado</span>')+'</div><p class="rev-n">'+gs(mT)+'</p>'
    +'<div class="rev-k"><div><b>'+gs(today)+'</b><span>hoy</span></div><div><b>'+gs(w7)+'</b><span>últimos 7 días</span></div><div><b>'+mon.length+'</b><span>ventas del mes</span></div><div><b>'+(mon.length?gs(Math.round(mT/mon.length)):'—')+'</b><span>ticket promedio</span></div></div>'
@@ -1085,6 +1085,7 @@ function renderHub(){let hub=$('hub');if(!hub){hub=document.createElement('div')
    +'<div class="card"><span class="lab">De dónde vienen (este mes)</span>'+(cats.length?'<div class="cats">'+cats.map(([c,v])=>'<div class="ct"><span><i style="background:'+(CATC[c]||'var(--accent)')+'"></i>'+esc(c)+'</span><b>'+gs(v)+'</b><em><s style="width:'+Math.round(100*v/Math.max(1,mT))+'%;background:'+(CATC[c]||'var(--accent)')+'"></s></em></div>').join('')+'</div>':'<p class="hint">Todavía no hay ventas este mes.</p>')
    +'<div class="mini-k"><div><b>'+reg7+'</b><span>registros en 7 días</span></div><div><b>'+U.filter(p=>status(p)==='pago').length+'</b><span>pagos activos</span></div><div><b id="hubOn">'+ONLINE.size+'</b><span>en línea</span></div></div></div></div>';
   hub.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+  $('hubBk').onclick=()=>bkDownload();
   $('hubRef').onclick=async e=>{e.currentTarget.disabled=true;await loadAll();toast('Datos actualizados')};
   $('hubSell').onclick=()=>{goTab('sell');setTimeout(()=>$('sEmail').focus(),100)};
   $('goalEd').onclick=()=>{const v=prompt('¿Cuál es tu meta de ingresos para este mes? (en guaraníes)',String(G));const n=+String(v||'').replace(/\D/g,'');if(n>0){try{localStorage.setItem('am_goal',String(n))}catch(_){}renderHub()}}}
@@ -1224,11 +1225,16 @@ function alerts(){const A=[];const now=Date.now(),day=864e5;
   Object.values(DS).filter(d=>(d.kicks||0)>=15).forEach(d=>A.push(['👥','<b>'+esc(d.email)+'</b>: '+d.kicks+' cambios de equipo. Puede ser una cuenta compartida.','u',d.email]));
   const q={};REPS.filter(r=>r.status==='abierto').forEach(r=>q[r.qid]=(q[r.qid]||0)+1);Object.entries(q).filter(([,n])=>n>=2).forEach(([id,n])=>A.push(['⚑','La pregunta <b>'+esc(id)+'</b> tiene '+n+' reportes abiertos.','t','reps']));
   P.filter(p=>!p.is_admin&&p.blocked_until&&new Date(p.blocked_until)>new Date()).forEach(p=>A.push(['🔒','<b>'+esc(p.email)+'</b> está bloqueada por cambios de equipo.','u',p.email]));
+  {let l=0;try{l=+localStorage.getItem('am_bk_last')||0}catch(_){}const d=l?Math.floor((now-l)/day):null;if(d===null||d>=7)A.unshift(['💾',d===null?'Todavía no descargaste ninguna <b>copia de seguridad</b>. Tocá acá para bajarla a tu equipo.':'Hace <b>'+d+' días</b> que no descargás la copia de seguridad. Tocá acá para bajarla.','bk',''])}
   return A}
+async function bkDownload(){toast('Preparando la copia…');try{const {data,error}=await sb.rpc('admin_backup_latest');if(error)throw error;
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const a=document.createElement('a');const d=new Date();
+  a.href=URL.createObjectURL(blob);a.download='arandumed-copia-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  try{localStorage.setItem('am_bk_last',String(Date.now()))}catch(_){}toast('Copia descargada. Guardala en tu Drive o en tu compu.');try{renderAlerts()}catch(_){}}catch(e){toast('No se pudo bajar la copia: '+(e.message||e))}}
 function renderAlerts(){const hub=$('hub');if(!hub)return;let c=$('alr');const A=alerts();if(!A.length){if(c)c.remove();return}
   if(!c){c=document.createElement('div');c.id='alr';c.className='card alr';const td=hub.querySelector('.todo');(td||hub.firstChild).after(c)}
   c.innerHTML='<div class="ahead"><h2>⚠️ Alertas <b class="cnt">'+A.length+'</b></h2></div><div class="alr-l">'+A.slice(0,8).map((a,i)=>'<button type="button" data-al="'+i+'"><span>'+a[0]+'</span><span>'+a[1]+'</span><span>→</span></button>').join('')+'</div>'+(A.length>8?'<p class="hint">Y '+(A.length-8)+' más.</p>':'');
-  c.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.al];if(a[2]==='u')userDrawer(a[3],null);else goTab(a[3])})}
+  c.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.al];if(a[2]==='u')userDrawer(a[3],null);else if(a[2]==='bk')bkDownload();else goTab(a[3])})}
 
 /* ---------- Respuestas rápidas de WhatsApp ---------- */
 let KV={cobro:null,plantillas:null};
