@@ -1511,6 +1511,8 @@ select,input[type=email],input[type=password],input[type=text],textarea{border-r
 .gate.auth #acceso{justify-content:flex-start;padding-top:8px}
 
 
+.pay-opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.pay-opt:hover,.pay-opt:focus-visible{border-color:var(--accent,#4CC2B7)}.pay-opt b{display:block;font-size:1.05rem;margin-bottom:2px}.pay-opt small{color:var(--muted);line-height:1.4}.pay-oi{font-size:1.7rem;flex:none}
 .pay-in h3{margin:0;font-family:var(--display);font-size:1.35rem}.pay-amt{margin:0;font:700 2rem var(--display)}
 .pay-box{padding:12px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .pay-k{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
@@ -2712,7 +2714,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.08-v4';let nlog=0;
+const VER='2026.12.08-v6';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2816,10 +2818,16 @@ function paySheet(html){let m=document.getElementById('paySheet');if(m)m.remove(
   m.innerHTML='<div class="bs-in pay-in"><button type="button" class="bs-x" aria-label="Cerrar">×</button>'+html+'</div>';document.body.appendChild(m);
   const close=()=>m.remove();m.querySelector('.bs-x').onclick=close;m.onclick=e=>{if(e.target===m)close()};return m}
 async function paySess(){try{const sb=window.__sb;if(!sb)return null;const {data:{session}}=await sb.auth.getSession();return session}catch(_){return null}}
-window.__payFlow=function(pl){const P0=PAYP[pl];if(!P0)return false;payStart(pl).catch(e=>{try{clog('pay_err',String(e&&e.message||e))}catch(_){}buySheet(pl,null,true)});return true};
+window.__payFlow=function(pl,direct){const P0=PAYP[pl];if(!P0)return false;(direct?payStart(pl):payChoose(pl)).catch(e=>{try{clog('pay_err',String(e&&e.message||e))}catch(_){}buySheet(pl,null,true)});return true};
+async function payChoose(pl){const [,amtF]=PAYP[pl];const lbl=PAYLBL[pl]||pl;
+  const m=paySheet('<span class="bs-k">'+payEsc(lbl)+' · '+gs(amtF())+'</span><h3>¿Cómo querés comprar?</h3>'+
+    '<button type="button" class="pay-opt" id="payApp"><span class="pay-oi">📲</span><span><b>En la app</b><small>Transferís al alias y subís el comprobante. Tu plan se activa solo apenas lo revisamos.</small></span></button>'+
+    '<button type="button" class="pay-opt" id="payWa2"><span class="pay-oi">💬</span><span><b>Por WhatsApp</b><small>Te atendemos por chat y te pasamos los datos.</small></span></button>');
+  $('payWa2').onclick=()=>{m.remove();buySheet(pl,null,true)};
+  $('payApp').onclick=()=>{m.remove();payStart(pl).catch(()=>buySheet(pl,null,true))}}
 async function payStart(pl){const [key,amtF]=PAYP[pl];const amt=amtF();const lbl=PAYLBL[pl]||pl;const ses=await paySess();
-  if(!ses){const m=paySheet('<span class="bs-k">'+payEsc(lbl)+' · '+gs(amt)+'</span><h3>Primero, tu cuenta</h3><p class="bs-s">Para pagar dentro de la app necesitás tu cuenta de AranduMed (es gratis). Así el plan se activa solo en tu cuenta.</p><button type="button" class="btn buy big" id="payNew">Crear cuenta gratis</button><button type="button" class="btn try big" id="payIn">Ya tengo cuenta: ingresar</button><button type="button" class="pay-lnk" id="payWa">Prefiero comprar por WhatsApp</button>');
-    const goAuth=k=>{m.remove();const b=document.querySelector('[data-go="'+k+'"]');if(b)b.click()};
+  if(!ses){const m=paySheet('<span class="bs-k">'+payEsc(lbl)+' · '+gs(amt)+'</span><h3>Primero, tu cuenta</h3><p class="bs-s">Para pagar dentro de la app necesitás tu cuenta de AranduMed (es gratis). Así el plan se activa solo en tu cuenta.</p><button type="button" class="btn buy big" id="payNew">Crear cuenta gratis</button><button type="button" class="btn try big" id="payIn">Ya tengo cuenta: ingresar</button><button type="button" class="pay-lnk" id="payWa">Mejor por WhatsApp</button>');
+    const goAuth=k=>{m.remove();try{localStorage.setItem('am_pay_intent',JSON.stringify({pl,t:Date.now()}))}catch(_){}payIntentWatch();const b=document.querySelector('[data-go="'+k+'"]');if(b)b.click()};
     $('payNew').onclick=()=>goAuth('signup');$('payIn').onclick=()=>goAuth('login');$('payWa').onclick=()=>{m.remove();buySheet(pl,null,true)};return}
   const sb=window.__sb;
   try{const {data:pend}=await sb.from('payment_requests').select('id,plan_label,amount,created_at').eq('status','pendiente').order('created_at',{ascending:false}).limit(1);if(pend&&pend.length)return payWait(pend[0],pl)}catch(_){}
@@ -2854,6 +2862,13 @@ function payWait(r,pl,fresh){const m=paySheet('<div class="pay-ok"><span class="
     '<div class="pay-box"><div class="pay-li"><span>Plan</span><b>'+payEsc(r.plan_label)+'</b></div><div class="pay-li"><span>Monto</span><b>'+gs(r.amount||0)+'</b></div><div class="pay-li"><span>Enviado</span><b>'+new Date(r.created_at).toLocaleString('es-PY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</b></div></div>'+
     '<p class="bs-s">Mientras tanto seguí practicando: todo lo que hagas se guarda y sigue en tu plan.</p><button type="button" class="btn buy big" id="payOk">Entendido</button><button type="button" class="pay-lnk" id="payWa">¿Dudas? Escribinos por WhatsApp</button>');
   $('payOk').onclick=()=>m.remove();$('payWa').onclick=()=>{m.remove();buySheet(pl||r.plan_label,'¡Hola! Envié el comprobante de '+r.plan_label+' ('+gs(r.amount||0)+') desde la app. Mi correo es: '+(window.__uEmail||''),true)}}
+/* Si eligió un plan antes de crear su cuenta o ingresar, al entrar le abrimos el pago de ese plan */
+let payIW=null;function payIntentWatch(){if(payIW)return;let n=0;payIW=setInterval(async()=>{n++;let it=null;try{it=JSON.parse(localStorage.getItem('am_pay_intent')||'null')}catch(_){}
+  if(!it||Date.now()-it.t>6*36e5||n>1200){clearInterval(payIW);payIW=null;if(it&&Date.now()-it.t>6*36e5)try{localStorage.removeItem('am_pay_intent')}catch(_){}return}
+  const ses=await paySess();if(!ses||!window.__sb)return;const g=document.getElementById('gate');if(g&&!g.hidden&&g.classList.contains('auth'))return;
+  {const ld=document.getElementById('loading');if(ld&&!ld.hidden&&ld.offsetParent!==null)return}
+  clearInterval(payIW);payIW=null;try{localStorage.removeItem('am_pay_intent')}catch(_){}setTimeout(()=>{try{document.querySelectorAll('#amModal').forEach(e=>e.remove())}catch(_){}window.__payFlow(it.pl,true)},900)},1500)}
+try{if(localStorage.getItem('am_pay_intent'))payIntentWatch()}catch(_){}
 /* Al abrir la app: aviso de pagos aprobados o rechazados que la persona todavía no vio */
 setTimeout(async()=>{try{const ses=await paySess();if(!ses)return;const sb=window.__sb;const since=new Date(Date.now()-14*864e5).toISOString();
   const {data}=await sb.from('payment_requests').select('id,plan_label,amount,status,reason,decided_at').neq('status','pendiente').gte('decided_at',since).order('decided_at',{ascending:false}).limit(1);
