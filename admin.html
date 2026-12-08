@@ -294,6 +294,18 @@ tr.ugh td{background:var(--surface2);font-size:.88rem;padding:10px 12px!importan
 @media (min-width:1100px){body.sbmin #qrBtn span{display:none}body.sbmin #qrBtn{justify-content:center}}
 /* Celular */
 @media (max-width:700px){main{padding:16px 12px 80px}.card{padding:16px;border-radius:16px}.top-in{padding:10px 12px 0;gap:8px}.who{display:none}.drw-c{padding:18px 14px 40px}.qs{grid-template-columns:1fr}.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}.subnav button,.subnav a{flex:none}}
+
+#payBox .pay-l{display:flex;flex-direction:column;gap:10px}
+.pay-r{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+.pay-th{width:56px;height:70px;border-radius:10px;border:1px solid var(--line);background:#F4F5F7;display:grid;place-items:center;overflow:hidden;padding:0;cursor:pointer;flex:none;font-size:1.4rem}
+.pay-th img{width:100%;height:100%;object-fit:cover}
+.pay-m{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.pay-m small{color:var(--muted)}
+.pay-a{display:flex;gap:8px;flex-wrap:wrap}
+.pay-h{margin-top:10px}.pay-h summary{cursor:pointer;color:var(--muted)}.pay-hr{display:flex;gap:8px;padding:6px 0;font-size:.9rem}
+.pay-ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
+.pay-ovi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;max-width:min(720px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.pay-ovi img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:10px;background:#fff}
+.pay-ovi input{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 </style>
 </head>
 <body>
@@ -588,8 +600,10 @@ async function loadAll(){
     s.banks[b.bank]=b;s.answered=(s.answered||0)+b.answered;s.correct=(s.correct||0)+b.correct;s.answered_7d=(s.answered_7d||0)+b.answered_7d;s.correct_7d=(s.correct_7d||0)+b.correct_7d;s.sims=(s.sims||0)+(b.sims||0);
     if(b.last_ans&&(!s.last_active||b.last_ans>s.last_active))s.last_active=b.last_ans});DS={};(ds.data||[]).forEach(s=>DS[(s.email||'').toLowerCase()]=s);
   CT={};(ct&&ct.data||[]).forEach(c=>{const k=(c.email||'').toLowerCase();if(!CT[k])CT[k]=c});TR=tr&&tr.data||[];SALES=sl.data||[];REPS=rp.data||[];PROMO_LEFT=typeof pl.data==='number'?pl.data:null;
+  try{await payFetch()}catch(e){console.error(e)}
   $('emList').innerHTML=P.filter(p=>!p.is_admin).map(p=>'<option value="'+esc(p.email)+'">').join('');
   renderRes();renderAtt();renderUsers();renderSales();renderReps();renderSellPrev();renderReservas();loadConf();try{renderHub()}catch(e){console.error(e)}try{window.__attChips&&window.__attChips()}catch(e){}try{renderRet();renderAlerts()}catch(e){console.error(e)}
+  try{renderPays()}catch(e){console.error(e)}
 }
 
 /* ---------- Cuentas sin confirmar el correo ---------- */
@@ -1074,7 +1088,7 @@ function renderHub(){let hub=$('hub');if(!hub){hub=document.createElement('div')
   const per={};S2.forEach(s=>{const k=dayK(s.at);per[k]=(per[k]||0)+(s.amount||0)});const mx=Math.max(1,...days.map(k=>per[k]||0));
   const byC={};mon.forEach(s=>{const c=cat(s.plan);byC[c]=(byC[c]||0)+(s.amount||0)});const cats=Object.entries(byC).sort((a,b)=>b[1]-a[1]);
   const h=now.getHours();const hi=h<12?'Buen día':h<19?'Buenas tardes':'Buenas noches';
-  const todo=[['att',+($('bdAtt').textContent||0),'para atender','Atención'],['reps',+($('bdRep').textContent||0),'reportes abiertos','Reportes'],['sell',+($('cRes').textContent||0),'reservas por completar','Vender'],['users',$('uConf')?$('uConf').querySelectorAll('[data-cf]').length:0,'correos sin confirmar','Usuarios']].filter(x=>x[1]>0);
+  const todo=[['pay',PAYS.length,'pagos por aprobar','Pagos'],['att',+($('bdAtt').textContent||0),'para atender','Atención'],['reps',+($('bdRep').textContent||0),'reportes abiertos','Reportes'],['sell',+($('cRes').textContent||0),'reservas por completar','Vender'],['users',$('uConf')?$('uConf').querySelectorAll('[data-cf]').length:0,'correos sin confirmar','Usuarios']].filter(x=>x[1]>0);
   const U=P.filter(p=>!p.is_admin);const reg7=U.filter(p=>now-new Date(p.created_at)<7*day).length;
   hub.innerHTML='<div class="hub-hd"><div><h1>'+hi+' 👋</h1><p class="hint">'+now.toLocaleDateString('es-PY',{weekday:'long',day:'numeric',month:'long'})+' · actualizado '+now.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'})+'</p></div><div class="row hub-act"><button class="btn gh sm" id="hubBk" type="button" title="Descargar copia de seguridad">💾 Copia</button><button class="btn gh sm" id="hubRef" type="button">↻ Actualizar</button><button class="btn cta sm" id="hubSell" type="button">+ Registrar venta</button></div></div>'
    +(todo.length?'<div class="todo">'+todo.map(([t,n,l])=>'<button type="button" data-go="'+t+'"><b>'+n+'</b>'+l+' →</button>').join('')+'</div>':'<div class="todo ok"><span>✅ Todo al día: nada pendiente.</span></div>')
@@ -1084,7 +1098,7 @@ function renderHub(){let hub=$('hub');if(!hub){hub=document.createElement('div')
    +'<div class="spark" aria-label="Ingresos por día, últimos 30 días">'+days.map(k=>{const v=per[k]||0;return '<i title="'+k.slice(8)+'/'+k.slice(5,7)+': '+gs(v)+'" style="height:'+Math.max(3,Math.round(100*v/mx))+'%"'+(k===dayK(now)?' class="t"':'')+'></i>'}).join('')+'</div><div class="spark-l"><span>hace 30 días</span><span>mes pasado completo: '+gs(sum(prevAll))+'</span><span>hoy</span></div></div>'
    +'<div class="card"><span class="lab">De dónde vienen (este mes)</span>'+(cats.length?'<div class="cats">'+cats.map(([c,v])=>'<div class="ct"><span><i style="background:'+(CATC[c]||'var(--accent)')+'"></i>'+esc(c)+'</span><b>'+gs(v)+'</b><em><s style="width:'+Math.round(100*v/Math.max(1,mT))+'%;background:'+(CATC[c]||'var(--accent)')+'"></s></em></div>').join('')+'</div>':'<p class="hint">Todavía no hay ventas este mes.</p>')
    +'<div class="mini-k"><div><b>'+reg7+'</b><span>registros en 7 días</span></div><div><b>'+U.filter(p=>status(p)==='pago').length+'</b><span>pagos activos</span></div><div><b id="hubOn">'+ONLINE.size+'</b><span>en línea</span></div></div></div></div>';
-  hub.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+  hub.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='pay'){const x=$('payBox');if(x)x.scrollIntoView({behavior:'smooth'});return}goTab(b.dataset.go)});
   $('hubBk').onclick=()=>bkDownload();
   $('hubRef').onclick=async e=>{e.currentTarget.disabled=true;await loadAll();toast('Datos actualizados')};
   $('hubSell').onclick=()=>{goTab('sell');setTimeout(()=>$('sEmail').focus(),100)};
@@ -1219,6 +1233,52 @@ function renderRet(){const el=$('retT');if(!el)return;const first={};SALES.filte
     return '<tr><td class="nw">'+new Date(m+'-15').toLocaleDateString('es-PY',{month:'long',year:'numeric'})+'</td><td class="num">'+L.length+'</td><td>'+bar(a7)+'</td><td>'+bar(a30)+'</td><td class="num">'+avg+'</td><td class="num'+(never?' idle':'')+'">'+never+'</td></tr>'});
   el.innerHTML=rows.join('')||'<tr><td colspan="6"><div class="empty">Todavía no hay compras.</div></td></tr>'}
 
+
+/* ---------- Pagos por aprobar (comprobantes subidos desde la app) ---------- */
+let PAYS=[],PAYD=[];
+async function loadPays(){await payFetch();renderPays();try{renderAlerts()}catch(_){}}
+async function payFetch(){const r=await sb.from('payment_requests').select('*').order('created_at',{ascending:false}).limit(60);if(r.error){console.error(r.error);return}
+  const all=r.data||[];PAYS=all.filter(x=>x.status==='pendiente').reverse();PAYD=all.filter(x=>x.status!=='pendiente').slice(0,8)}
+function payPlanOk(k){return /^(month|full|two|year|fcm|fcombo|fadd|smi|scg|spd|c1|c6|cv)$/.test(k)}
+async function renderPays(){const hub=$('hub');if(!hub)return;let c=$('payBox');
+  if(!PAYS.length&&!PAYD.length){if(c)c.remove();return}
+  if(!c){c=document.createElement('div');c.id='payBox';c.className='card';(hub.querySelector('.hub-hd')||hub.firstChild).after(c)}
+  const row=(r,i)=>'<div class="pay-r" data-i="'+i+'"><button type="button" class="pay-th" data-view="'+i+'" aria-label="Ver comprobante"><span>📎</span></button><div class="pay-m"><b>'+esc(r.email||'')+'</b><span>'+esc(r.plan_label)+' · <b>'+gs(r.amount||0)+'</b></span><small>'+new Date(r.created_at).toLocaleString('es-PY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+(r.note?' · “'+esc(r.note)+'”':'')+'</small></div><div class="pay-a"><button type="button" class="btn cta sm" data-pok="'+i+'">Aprobar y activar</button><button type="button" class="btn gh sm" data-pno="'+i+'">Rechazar…</button></div></div>';
+  c.innerHTML='<div class="ahead"><h2>💳 Pagos por aprobar <b class="cnt">'+PAYS.length+'</b></h2></div>'+
+    (PAYS.length?'<p class="hint">Antes de aprobar, confirmá en la app de tu banco que entró el monto. Al aprobar se activa el plan, se registra la venta y le llega el aviso.</p><div class="pay-l">'+PAYS.map(row).join('')+'</div>':'<p class="hint">No hay pagos pendientes.</p>')+
+    (PAYD.length?'<details class="pay-h"><summary>Últimos revisados</summary>'+PAYD.map(r=>'<div class="pay-hr"><span>'+(r.status==='aprobado'?'✅':'⛔')+'</span><span>'+esc(r.email||'')+' · '+esc(r.plan_label)+' · '+gs(r.amount||0)+(r.reason?' · '+esc(r.reason):'')+'</span></div>').join('')+'</details>':'');
+  // miniaturas
+  PAYS.forEach(async(r,i)=>{try{const {data}=await sb.storage.from('comprobantes').createSignedUrl(r.file_path,900);r._url=data&&data.signedUrl;const th=c.querySelector('[data-view="'+i+'"]');if(th&&r._url&&!/\.pdf$/i.test(r.file_path))th.innerHTML='<img src="'+r._url+'" alt="">'}catch(_){}});
+  c.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>payView(PAYS[+b.dataset.view]));
+  c.querySelectorAll('[data-pok]').forEach(b=>b.onclick=()=>{const r=PAYS[+b.dataset.pok];twice(b,'¿Confirmaste el pago en tu banco? Tocá de nuevo',()=>payApprove(r,b))});
+  c.querySelectorAll('[data-pno]').forEach(b=>b.onclick=()=>payReject(PAYS[+b.dataset.pno]))}
+async function payView(r){let u=r._url;if(!u){const {data}=await sb.storage.from('comprobantes').createSignedUrl(r.file_path,900);u=data&&data.signedUrl}if(!u){toast('No se pudo abrir el comprobante',false);return}
+  if(/\.pdf$/i.test(r.file_path)){window.open(u,'_blank','noopener');return}
+  let m=document.createElement('div');m.className='pay-ov';m.innerHTML='<div class="pay-ovi"><button type="button" class="btn gh sm" data-x>Cerrar ✕</button><img src="'+u+'" alt="Comprobante"><p><b>'+esc(r.email||'')+'</b> · '+esc(r.plan_label)+' · <b>'+gs(r.amount||0)+'</b></p></div>';document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()}}
+async function payNotify(id){try{const {data:{session}}=await sb.auth.getSession();await fetch(window.CONFIG.SUPABASE_URL+'/functions/v1/push',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.CONFIG.SUPABASE_ANON_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({mode:'paydone',id})})}catch(_){}}
+async function payApprove(r,btn){const k=r.plan_key;const em=r.email;const p=P.find(x=>(x.email||'').toLowerCase()===(em||'').toLowerCase());
+  if(!p){toast('No encontré la cuenta '+em+'. Actualizá y probá de nuevo.',false);return}
+  if(!payPlanOk(k)){toast('Este plan se activa a mano desde Vender.',false);return}
+  btn.disabled=true;const base={p_email:em,p_amount:r.amount||0,p_method:'Transferencia (app)',p_note:'Pago en la app #'+r.id+(r.note?' · '+r.note:'')};let res,until;
+  try{
+    if(k==='smi'){until=smiUntil(p);res=await sb.rpc('admin_sell_smi',Object.assign({p_plan:PLN.smi,p_until:until.toISOString()},base))}
+    else if(k==='scg'){until=scgUntil(p);res=await sb.rpc('admin_sell_scg',Object.assign({p_plan:PLN.scg,p_until:until.toISOString()},base))}
+    else if(k==='spd'){until=spdUntil(p);res=await sb.rpc('admin_sell_spd',Object.assign({p_plan:PLN.spd,p_until:until.toISOString()},base))}
+    else if(isC(k)){until=cUntil(k,p);res=await sb.rpc('admin_sell_carrera',Object.assign({p_plan:PLN[k],p_until:until.toISOString()},base))}
+    else if(isF(k)){const u=fUntil(k,p);until=u.f;res=await sb.rpc('admin_sell_fcm',Object.assign({p_plan:PLN[k],p_until_fcm:u.f.toISOString(),p_until_conarem:u.c?u.c.toISOString():null},base))}
+    else{until=untilFor(k,accBase(p));res=await sb.rpc('admin_sell',Object.assign({p_plan:PLN[k],p_until:until.toISOString()},base))}
+    if(res.error)throw res.error;
+    const {data:{session}}=await sb.auth.getSession();
+    const up=await sb.from('payment_requests').update({status:'aprobado',decided_at:new Date().toISOString(),decided_by:session&&session.user.id}).eq('id',r.id);if(up.error)throw up.error;
+    payNotify(r.id);toast('Aprobado: '+r.plan_label+' para '+em+(until?' hasta el '+fd(until):'')+'. Ya le llegó el aviso.');loadAll()}
+  catch(e){btn.disabled=false;toast('No se pudo aprobar: '+(e.message||e),false)}}
+function payReject(r){let m=document.createElement('div');m.className='pay-ov';
+  m.innerHTML='<div class="pay-ovi" style="max-width:460px"><h3 style="margin:0">Rechazar pago</h3><p class="hint">'+esc(r.email||'')+' · '+esc(r.plan_label)+' · '+gs(r.amount||0)+'</p><div class="row" style="flex-wrap:wrap;gap:6px">'+['El monto no coincide','No vemos la transferencia en la cuenta','El comprobante no se lee bien','Comprobante repetido'].map(t=>'<button type="button" class="btn gh sm" data-rs="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><input id="payRs" maxlength="140" placeholder="Motivo (lo ve la persona)" style="width:100%"><div class="row" style="gap:8px"><button type="button" class="btn cta sm" id="payRsGo">Rechazar y avisar</button><button type="button" class="btn gh sm" data-x>Cancelar</button></div></div>';
+  document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()};m.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{$('payRs').value=b.dataset.rs});
+  $('payRsGo').onclick=async()=>{const why=$('payRs').value.trim();if(!why){$('payRs').focus();return}const {data:{session}}=await sb.auth.getSession();
+    const up=await sb.from('payment_requests').update({status:'rechazado',reason:why,decided_at:new Date().toISOString(),decided_by:session&&session.user.id}).eq('id',r.id);
+    if(up.error){toast('No se pudo: '+up.error.message,false);return}m.remove();payNotify(r.id);toast('Pago rechazado. Le avisamos con el motivo.');loadAll()}}
+try{if(/[?&]t=pagos/.test(location.search)){const t0=setInterval(()=>{const b=$('payBox');if(b){clearInterval(t0);b.scrollIntoView({behavior:'smooth',block:'start'})}},500);setTimeout(()=>clearInterval(t0),20000)}}catch(_){}
 /* ---------- Alertas automáticas ---------- */
 function alerts(){const A=[];const now=Date.now(),day=864e5;
   const seen=new Set();SALES.filter(s=>!/Regalo|^Resumen/i.test(s.plan||'')&&now-new Date(s.at)<30*day&&now-new Date(s.at)>day).forEach(s=>{const k=(s.email||'').toLowerCase();if(seen.has(k))return;seen.add(k);const st=ST[k];if(!st||!st.answered)A.push(['💸','<b>'+esc(s.email)+'</b> pagó '+esc(s.plan)+' el '+fd(s.at)+' y todavía no respondió ninguna pregunta.','u',s.email])});
@@ -1226,6 +1286,7 @@ function alerts(){const A=[];const now=Date.now(),day=864e5;
   const q={};REPS.filter(r=>r.status==='abierto').forEach(r=>q[r.qid]=(q[r.qid]||0)+1);Object.entries(q).filter(([,n])=>n>=2).forEach(([id,n])=>A.push(['⚑','La pregunta <b>'+esc(id)+'</b> tiene '+n+' reportes abiertos.','t','reps']));
   P.filter(p=>!p.is_admin&&p.blocked_until&&new Date(p.blocked_until)>new Date()).forEach(p=>A.push(['🔒','<b>'+esc(p.email)+'</b> está bloqueada por cambios de equipo.','u',p.email]));
   {let l=0;try{l=+localStorage.getItem('am_bk_last')||0}catch(_){}const d=l?Math.floor((now-l)/day):null;if(d===null||d>=7)A.unshift(['💾',d===null?'Todavía no descargaste ninguna <b>copia de seguridad</b>. Tocá acá para bajarla a tu equipo.':'Hace <b>'+d+' días</b> que no descargás la copia de seguridad. Tocá acá para bajarla.','bk',''])}
+  if(PAYS.length)A.unshift(['💳','Tenés <b>'+PAYS.length+'</b> pago'+(PAYS.length>1?'s':'')+' por aprobar.','pay',''])
   return A}
 async function bkDownload(){toast('Preparando la copia…');try{const {data,error}=await sb.rpc('admin_backup_latest');if(error)throw error;
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const a=document.createElement('a');const d=new Date();
@@ -1234,7 +1295,7 @@ async function bkDownload(){toast('Preparando la copia…');try{const {data,erro
 function renderAlerts(){const hub=$('hub');if(!hub)return;let c=$('alr');const A=alerts();if(!A.length){if(c)c.remove();return}
   if(!c){c=document.createElement('div');c.id='alr';c.className='card alr';const td=hub.querySelector('.todo');(td||hub.firstChild).after(c)}
   c.innerHTML='<div class="ahead"><h2>⚠️ Alertas <b class="cnt">'+A.length+'</b></h2></div><div class="alr-l">'+A.slice(0,8).map((a,i)=>'<button type="button" data-al="'+i+'"><span>'+a[0]+'</span><span>'+a[1]+'</span><span>→</span></button>').join('')+'</div>'+(A.length>8?'<p class="hint">Y '+(A.length-8)+' más.</p>':'');
-  c.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.al];if(a[2]==='u')userDrawer(a[3],null);else if(a[2]==='bk')bkDownload();else goTab(a[3])})}
+  c.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.al];if(a[2]==='u')userDrawer(a[3],null);else if(a[2]==='bk')bkDownload();else if(a[2]==='pay'){const b=$('payBox');if(b)b.scrollIntoView({behavior:'smooth'})}else goTab(a[3])})}
 
 /* ---------- Respuestas rápidas de WhatsApp ---------- */
 let KV={cobro:null,plantillas:null};

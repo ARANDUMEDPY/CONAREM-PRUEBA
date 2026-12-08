@@ -4,6 +4,8 @@
 // mode "test": manda una notificación de prueba a quien la pide.
 // mode "duel": avisa a los demás jugadores de un duelo que alguien terminó.
 // mode "broadcast": aviso manual del administrador a un grupo.
+// mode "paynew": el comprador subió un comprobante; avisa a los administradores.
+// mode "paydone": el administrador decidió un pago; avisa al comprador.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -164,6 +166,35 @@ Deno.serve(async (req) => {
     let n = 0;
     for (const s of list) if (await send(s as Sub, { title, body: text, url, tag: "aviso-" + Date.now() })) n++;
     return json({ sent: n, devices: list.length });
+  }
+  if (body.mode === "paynew") {
+    // El comprador avisa que subió un comprobante: avisamos a los administradores (una sola vez por pedido)
+    const since = new Date(Date.now() - 15 * 60000).toISOString();
+    const { data: rq } = await sb.from("payment_requests").select("id,email,plan_label,amount").eq("user_id", uid).eq("status", "pendiente").eq("notified", false).gte("created_at", since).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (!rq) return json({ sent: 0 });
+    await sb.from("payment_requests").update({ notified: true }).eq("id", rq.id);
+    const { data: adm } = await sb.from("profiles").select("id").eq("is_admin", true);
+    const ids = (adm || []).map((a) => a.id);
+    if (!ids.length) return json({ sent: 0 });
+    const { data: subs } = await sb.from("push_subs").select("endpoint,p256dh,auth,user_id,fails").in("user_id", ids);
+    const gs = "Gs. " + Number(rq.amount || 0).toLocaleString("es-PY");
+    let n = 0;
+    for (const s of subs || []) if (await send(s as Sub, { title: "💳 Nuevo pago para revisar", body: `${rq.email} · ${rq.plan_label} · ${gs}`, url: "./admin.html?t=pagos", tag: "pago-" + rq.id })) n++;
+    return json({ sent: n });
+  }
+  if (body.mode === "paydone") {
+    // Solo administradores: avisa al comprador que su pago se aprobó o se rechazó
+    const { data: me } = await sb.from("profiles").select("is_admin").eq("id", uid).maybeSingle();
+    if (!me?.is_admin) return json({ error: "Solo administradores" }, 403);
+    const { data: rq } = await sb.from("payment_requests").select("id,user_id,plan_label,status,reason").eq("id", Number(body.id) || 0).maybeSingle();
+    if (!rq || rq.status === "pendiente") return json({ sent: 0 });
+    const { data: subs } = await sb.from("push_subs").select("endpoint,p256dh,auth,user_id,fails").eq("user_id", rq.user_id);
+    const ok = rq.status === "aprobado";
+    const title = ok ? "✅ ¡Tu plan está activo!" : "⚠️ Revisamos tu pago";
+    const text = ok ? `${rq.plan_label}: ya podés usarlo. Entrá y seguí donde quedaste.` : `No pudimos aprobarlo${rq.reason ? ": " + String(rq.reason).slice(0, 120) : ""}. Tocá para ver qué hacer.`;
+    let n = 0;
+    for (const s of subs || []) if (await send(s as Sub, { title, body: text, url: "./?v=hoy", tag: "pago-" + rq.id })) n++;
+    return json({ sent: n });
   }
   return json({ error: "modo desconocido" }, 400);
 });
