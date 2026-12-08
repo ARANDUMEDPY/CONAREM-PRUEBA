@@ -1509,89 +1509,321 @@ select,input[type=email],input[type=password],input[type=text],textarea{border-r
 .gate:has(#loading:not([hidden])) #miniBrand{display:none!important}
 .gate:has(#loading:not([hidden])) #acceso{min-height:80svh;justify-content:center}
 .gate.auth #acceso{justify-content:flex-start;padding-top:8px}
+
+/* ---- portada nueva (lp2) ---- */
+.gate.lp{max-width:none!important;margin:0!important;gap:0!important;padding-bottom:0!important}
+.gate.lp:not(.auth) #acceso{display:none!important}
+html body:has(#gate.lp:not(.auth):not([hidden])){padding:0!important;margin:0!important;background:#121316!important}
+body:has(.gate.lp:not(.auth)) #lp2{margin:0;width:100%}
+
+.gate:not(.lp) #lp2{display:none}
+body:has(.gate.lp:not(.auth)) #themeBtn,body:has(.gate.lp:not(.auth)) #fsBtn{display:none!important}
+.gate.lp .lfoot{max-width:1200px;margin:0 auto;padding:24px 20px 110px}
+#lp2{--l2bg:#121316;--l2s:#1B1C20;--l2l:#2A2C32;--l2a:#4CC2B7;--l2c:#F08A5D;background:#121316;color:#F1F1F3;font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;margin:0 calc(50% - 50vw);width:100vw;min-height:100vh}
+.gate.lp{background:#121316}
+#lp2 *{box-sizing:border-box}
+#lp2 button{font-family:inherit;cursor:pointer}
+#lp2 a{color:#4CC2B7}
+#lp2 [hidden]{display:none!important}
+.l2-hd{position:sticky;top:0;z-index:20;background:rgba(18,19,22,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #2A2C32}
+.l2-hdi{max-width:1200px;margin:0 auto;padding:12px 24px 0;display:flex;flex-direction:column;gap:10px}
+.l2-top{display:flex;align-items:center;gap:12px}
+.l2-sp{flex:1}
+.l2-logo{font:800 22px Sora,system-ui,sans-serif;letter-spacing:-.02em;color:#F1F1F3!important;text-decoration:none}.l2-logo span{color:#4CC2B7}
+.l2-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;border:0;line-height:1.2;text-align:center}
+.l2-cta{background:#F08A5D;color:#121316!important}
+.l2-ghost{background:none;border:1px solid #3A3D45;color:#F1F1F3!important;font-weight:700}
+.l2-wa{background:#25D366;color:#0B2E17!important}
+.l2-big{padding:15px 22px;font-size:17px;border-radius:14px}
+.l2-prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#1B1C20;border:1px solid #2A2C32;max-width:640px}
+.l2-prods button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:9px 4px;border-radius:12px;border:0;font-size:14px;line-height:1.1;background:none;color:#A1A3AB;font-weight:700}
+.l2-prods button[aria-pressed=true]{background:#2A2C32;color:#F1F1F3;font-weight:800;box-shadow:inset 0 -3px 0 #4CC2B7}
+.l2-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.l2-tabs::-webkit-scrollbar{display:none}
+.l2-tabs button{display:flex;align-items:center;gap:7px;padding:10px 12px;border:0;border-bottom:2px solid transparent;background:none;color:#A1A3AB;font-weight:700;font-size:15px;white-space:nowrap}
+.l2-tabs button[aria-pressed=true]{border-bottom-color:#4CC2B7;color:#F1F1F3;font-weight:800}
+.l2-sec{max-width:1200px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-direction:column;gap:18px}
+.l2-narrow{max-width:900px}
+.l2-hero{flex-direction:row;flex-wrap:wrap;gap:44px;align-items:center;padding-top:52px}
+.l2-hl{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.l2-hr{flex:1 1 480px;min-width:0;position:relative;padding-bottom:36px}
+.l2-pill{align-self:flex-start;padding:7px 14px;border-radius:99px;border:1px solid #2F5F5B;background:#16363A;color:#9FE3DA;font-weight:700;font-size:14px}
+.l2-h1{margin:0;font:800 clamp(34px,4.6vw,54px)/1.06 Sora,system-ui,sans-serif;letter-spacing:-.03em;color:#F1F1F3}.l2-h1 span{color:#4CC2B7}
+.l2-h1s{font-size:clamp(32px,4vw,46px)}
+.l2-h2{margin:0;font:700 clamp(25px,3vw,34px)/1.15 Sora,system-ui,sans-serif;letter-spacing:-.02em;color:#F1F1F3}
+.l2-h3{margin:14px 0 0;font:700 20px Sora,system-ui,sans-serif}
+.l2-sub{margin:-8px 0 0;color:#A1A3AB;font-size:17px}
+.l2-lead{margin:0;font-size:18px;line-height:1.55;color:#C9CBD2;max-width:560px}
+.l2-mut{margin:0;color:#A1A3AB;font-size:14px}.l2-y{color:#FFC94A}
+.l2-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.l2-q{display:flex;flex-direction:column;gap:10px}.l2-q>span{font-weight:700;font-size:15px;color:#A1A3AB}
+.l2-ex{padding:12px 16px;border-radius:14px;color:#F1F1F3;font-weight:700;font-size:15px;border:1px solid}
+.l2-x-c{background:#16363A;border-color:#2F5F5B}.l2-x-u{background:#151A33;border-color:#2B3566}.l2-x-s{background:#13251E;border-color:#244A3B}
+.l2-lap{background:#2A2C32;border-radius:18px 18px 6px 6px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.l2-lap img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px}
+.l2-lapb{height:14px;margin:0 -4%;background:#3A3D45;border-radius:0 0 18px 18px}
+.l2-ph{position:absolute;right:-8px;bottom:0;width:28%;min-width:110px;border-radius:28px;border:7px solid #2A2C32;background:#121316;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.l2-ph img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.l2-g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;padding-top:0}
+.l2-g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.l2-fc{padding:20px;border-radius:16px;background:#1B1C20;border:1px solid #2A2C32;display:flex;flex-direction:column;gap:6px}
+.l2-fc b{font:700 17px Sora,system-ui,sans-serif}.l2-fc>span:last-child{color:#C9CBD2;line-height:1.5}
+.l2-fi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;flex:none}
+.l2-door{position:relative;overflow:hidden;min-height:230px;padding:22px;border-radius:20px;color:#F1F1F3;text-align:left;display:flex;flex-direction:column;gap:8px;border:1px solid;font-size:15px}
+.l2-door b{font:700 22px/1.15 Sora,system-ui,sans-serif;max-width:62%}
+.l2-dk{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.l2-dd{color:#C9CBD2;line-height:1.45;max-width:62%}.l2-dg{margin-top:auto;font-weight:800}
+.l2-d-dos{background:linear-gradient(135deg,#0F2E2C,#16363A);border-color:#2F5F5B}
+.l2-d-dos img{position:absolute;right:-10px;bottom:-60px;width:34%;border-radius:16px;border:4px solid #2A2C32;transform:rotate(-6deg)}
+.l2-d-fc{background:linear-gradient(135deg,#2E1C16,#3A2219);border-color:#5A3426}
+.l2-d-res{background:linear-gradient(135deg,#122833,#16303D);border-color:#24485A}
+.l2-d-res img{position:absolute;right:-40px;bottom:-24px;width:52%;opacity:.9}
+.l2-c3{flex:none;position:relative;width:96px;height:120px}
+.l2-door .l2-c3{position:absolute;right:18px;bottom:26px}
+.l2-c3 i{position:absolute;inset:0;border-radius:14px;background:#5A3426;transform:rotate(-10deg)}
+.l2-c3 i:nth-child(2){background:#7A4632;transform:rotate(-3deg)}
+.l2-c3 i:nth-child(3){background:#F0A483;color:#3A2219;display:grid;place-items:center;font:800 44px Sora,system-ui,sans-serif;font-style:normal;transform:rotate(5deg)}
+.l2-pills{display:flex;gap:8px;flex-wrap:wrap}
+.l2-pills button{padding:11px 18px;border-radius:99px;border:1px solid #3A3D45;background:#1B1C20;color:#C9CBD2;font-weight:700;font-size:15px}
+.l2-pills button[aria-pressed=true]{border-color:#4CC2B7;background:#16363A;color:#F1F1F3;font-weight:800}
+.l2-bp{--ac:#4CC2B7;--acbg:#0F2A2D;--bd:#2F5F5B;padding:28px;border-radius:26px;background:#16363A;border:1px solid var(--bd);display:flex;flex-direction:column;gap:26px}
+.l2-k-u{--ac:#F2C14E;--acbg:#22264A;--bd:#2B3566}.l2-bp.l2-k-u{background:#151A33}
+.l2-k-s{--ac:#7BCDB8;--acbg:#0E1D17;--bd:#244A3B}.l2-bp.l2-k-s{background:#13251E}
+.l2-bpt{display:flex;flex-direction:column;gap:16px}
+.l2-bpt h3{margin:0;font:700 28px/1.15 Sora,system-ui,sans-serif}
+.l2-top1{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:8px;background:#FFC94A;color:#121316}
+.l2-fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 24px}
+.l2-fl li{display:flex;gap:12px;align-items:flex-start}.l2-fl li>span:last-child{color:#E6EAEC;font-size:16px;line-height:1.45;padding-top:6px}
+.l2-ib{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--acbg);color:var(--ac);border:1px solid var(--bd)}
+.l2-prc{font:700 22px Sora,system-ui,sans-serif;color:var(--ac)}.l2-k-c .l2-prc{color:#F1F1F3}
+.l2-acc{background:var(--ac);color:#121316!important}.l2-k-c .l2-acc{background:#F08A5D}
+.l2-car{display:flex;flex-direction:column;gap:12px;align-items:center}
+.l2-sl{margin:0;width:100%;max-width:820px}
+.l2-sl img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px rgba(0,0,0,.45);background:#121316}
+.l2-sl figcaption{display:none}
+.l2-cc{display:flex;align-items:center;gap:12px;width:100%;max-width:820px}
+.l2-ar{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#121316;color:#fff;display:grid;place-items:center}
+.l2-cm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.l2-cap{font-weight:700;font-size:16px;color:#E6EAEC;line-height:1.3}
+.l2-dots{display:flex;gap:6px;align-items:center}
+.l2-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#4A4D55}
+.l2-dots button[aria-current=true]{width:22px;background:var(--ac)}
+.l2-pos{font-size:13px;color:#A1A3AB;margin-left:6px}
+.l2-pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.l2-pg>.l2-note{grid-column:1/-1}
+.l2-note{margin:0;color:#A1A3AB;font-size:15px}.l2-note:empty{display:none}
+.l2-pc{padding:24px;border-radius:18px;background:#1B1C20;border:1px solid #2A2C32;display:flex;flex-direction:column;gap:8px}
+.l2-pc.l2-hi{background:#16363A;border:2px solid #4CC2B7}
+.l2-pu{background:#151A33;border-color:#2B3566}.l2-pu.l2-hi{border-color:#F2C14E}.l2-pu .l2-pp{color:#F2C14E}
+.l2-ps2{background:#13251E;border-color:#244A3B}.l2-ps2 .l2-pp{color:#7BCDB8}
+.l2-pn{font-size:18px}.l2-pp{font:700 32px Sora,system-ui,sans-serif}.l2-pp small{font-size:14px;color:#A1A3AB;font-weight:600}
+.l2-ps{color:#A1A3AB;line-height:1.45}
+.l2-badge{font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:8px;background:#4CC2B7;color:#121316}
+.l2-li{display:flex;justify-content:space-between;gap:10px}
+.l2-buy{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;background:#25D366;color:#0B2E17!important;text-decoration:none;font-weight:800;font-size:15px}
+.l2-box{margin:0;padding:14px 16px;border-radius:14px;background:#1B1C20;border:1px solid #2A2C32;color:#C9CBD2;font-size:15px}
+.l2-st{padding:20px;border-radius:18px;background:#1B1C20;border:1px solid #2A2C32;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.l2-sn{flex:none;width:44px;height:44px;border-radius:12px;background:#16363A;color:#4CC2B7;display:grid;place-items:center;font:700 18px Sora,system-ui,sans-serif}
+.l2-stt{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}.l2-stt b{font-size:18px}.l2-stt span{color:#A1A3AB;line-height:1.5}
+.l2-ready{margin-top:10px;padding:28px;border-radius:22px;background:#16363A;border:1px solid #2F5F5B;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.l2-ready>span{display:flex;flex-direction:column;gap:4px}.l2-ready b{font:700 22px Sora,system-ui,sans-serif}.l2-ready>span>span{color:#C9CBD2}
+.l2-acc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:900px}
+.l2-ac{padding:28px;border-radius:22px;background:#1B1C20;border:1px solid #2A2C32;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.l2-ac h2{margin:0;font:700 24px Sora,system-ui,sans-serif}.l2-ac p{margin:0 0 6px;color:#C9CBD2;line-height:1.5}
+.l2-fq{padding:16px 20px;border-radius:16px;background:#1B1C20;border:1px solid #2A2C32}
+.l2-fq summary{font-weight:700;font-size:17px;cursor:pointer;line-height:1.4}.l2-fq p{margin:10px 0 0;color:#C9CBD2;line-height:1.6}
+.l2-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.l2-stat{padding:14px 18px;border-radius:14px;background:#1B1C20;border:1px solid #2A2C32}.l2-stat b{display:block;font:700 28px Sora,system-ui,sans-serif;color:#4CC2B7}.l2-stat span{color:#C9CBD2;font-size:14px}
+.l2-dimg{flex:1 1 360px;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:500px;margin:0 auto}
+.l2-dimg img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.l2-dimg img+img{margin-top:40px}
+.l2-how{padding:16px;border-radius:20px;background:#1B1C20;border:1px solid #2A2C32;display:flex;flex-direction:column;gap:10px}
+.l2-how img{display:block;width:100%;aspect-ratio:520/700;object-fit:cover;object-position:top;border-radius:12px}
+.l2-how b{font:700 18px Sora,system-ui,sans-serif}.l2-how span{color:#C9CBD2;line-height:1.5}
+.l2-fcard{padding:26px;border-radius:24px;background:linear-gradient(135deg,#2E1C16,#3A2219);border:1px solid #5A3426;display:flex;flex-direction:column;gap:14px}
+.l2-ft{display:block;font:700 26px/1.15 Sora,system-ui,sans-serif;margin-top:6px}.l2-ftx{color:#E3CFC6;line-height:1.55}
+.l2-fin{padding:12px 14px;border-radius:12px;background:rgba(240,164,131,.12);color:#F7D9CC;font-size:15px}
+.l2-frow{padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.l2-frow>span{flex:1;min-width:120px;display:flex;flex-direction:column}.l2-fp{font:700 22px Sora,system-ui,sans-serif}.l2-frow .l2-buy{flex:1 1 200px;margin:0}
+.l2-fgo{align-self:flex-start;background:#F0A483;color:#2E1C16!important}
+.l2-resh{padding-bottom:8px}
+.l2-resw{max-width:900px;margin:0 auto;padding:0 24px 40px}
+.l2-resw .resl{display:block!important}
+.l2-resw .resgen{display:none!important}
+.l2-resw{--bg:#121316;--surface:#1B1C20;--fg:#F1F1F3;--muted:#A1A3AB;--line:#2A2C32;--accent:#4CC2B7;--accent-soft:#16363A;--cta:#F08A5D;--cta-fg:#121316;color:var(--fg);color-scheme:dark}
+@media (max-width:640px){
+ .l2-hdi{padding:8px 12px 0;gap:6px}
+ .l2-top{gap:8px}.l2-top .l2-b{padding:9px 12px;font-size:14px}
+ .l2-prods button{font-size:13px;padding:8px 2px}
+ .l2-tabs{margin:0 -12px;padding:0 6px}.l2-tabs button{padding:10px 10px;font-size:14px;gap:6px}
+ .l2-sec{padding:22px 14px 30px;gap:16px}
+ .l2-hero{padding-top:24px;gap:26px}
+ .l2-h1{font-size:31px}.l2-h2{font-size:25px}
+ .l2-bp{padding:16px;gap:20px;border-radius:20px}
+ .l2-fl{grid-template-columns:1fr}
+ .l2-door b,.l2-dd{max-width:64%}
+ .l2-resw{padding:0 10px 30px}
+}
+@media (max-width:380px){.l2-top .l2-b{padding:8px 10px;font-size:13px}.l2-logo{font-size:19px}}
 </style>
 </head>
 <body>
 
 <button class="themebtn" id="themeBtn" type="button"></button><button class="fsbtn" id="fsBtn" type="button" aria-label="Tamaño de letra" title="Tamaño de letra"><span class="a1">A</span><span class="a2">a</span></button>
 <div class="gate" id="gate">
-<a class="loginbtn" href="#acceso" data-go="login">Iniciar sesión</a>
-  <div class="tophero" id="topHero">
-    <p class="th-k"><span class="th-dot"></span>CONAREM 2027 · faltan <b id="thDays">95</b> días</p>
-    <h2 class="th-t">Tu ruta a una de las <span class="mark">834 plazas</span></h2>
-    <p class="th-s">+1.600 preguntas de la CONAREM 2016–2026, comentadas una por una. Plan diario, simulacros y tu puesto estimado.</p>
-    <div class="th-cta"><a class="btn buy big" href="#acceso" data-go="signup">Probar gratis</a><a class="th-plans" href="#planes">Ver planes</a></div>
-    <ul class="th-chk"><li>Preguntas 2016–2026 comentadas</li><li>Simulacros</li><li>Tu puesto estimado</li></ul>
-    <ul class="th-trust"><li><b>1.616</b><span>preguntas comentadas</span></li><li><b>11</b><span>exámenes, 2016–2026</span></li><li><b>87</b><span>inscriptos en nuestro Simulacro Nacional</span></li></ul>
-  </div>
-  <div class="doors" id="doors">
-  <a class="door d-banco" href="#landing" data-nv="landing"><span class="dr-k">Banco CONAREM</span><b>+1.600 preguntas<br><em>de la CONAREM</em></b><span class="dr-s">Comentadas, simulacro real y tu puesto estimado.</span><span class="dr-go">Ver banco →</span><span class="dr-ph"><img src="img/app-shot.jpg" alt="" width="390" height="780"></span></a>
-  <a class="door d-una" href="#una" data-nv="una"><span class="dr-k">Banco FCM-UNA</span><b>Examen Único<br><em>de Residencias</em></b><span class="dr-s">Exámenes 2021 a 2026, todos comentados.</span><span class="dr-go">Ver banco UNA →</span><span class="dr-seal" aria-hidden="true">FCM<small>UNA</small></span></a>
-  <a class="door d-sub" href="#sub" data-nv="sub"><span class="dr-k">Nuevo · Subespecialidades</span><b>+300 preguntas<br><em>de Subespecialidad</em></b><span class="dr-s">Medicina Interna y Cirugía, exámenes 2019 a 2026 comentados.</span><span class="dr-go">Ver bancos →</span><span class="dr-ph"><img src="img/app-shot-sub.jpg" alt="" width="390" height="780" loading="lazy"></span></a> <a class="door d-res" href="#resumenes" data-nv="resumenes"><span class="dr-k">Resúmenes PDF · 2027</span><b>Resúmenes<br><em>en PDF</em></b><span class="dr-s">Medicina Interna, Pediatría y la guía de temas. Cardiología y Pediatría gratis.</span><span class="dr-go">Ver resúmenes →</span><img class="dr-fan" src="resumenes/abanico.webp" alt="" width="800" height="512"></a>
-  <a class="door d-fc" href="flashcards.html"><span class="dr-k">Nuevo · Flashcards</span><b>Flashcards<br><em>con Mandú’a</em></b><span class="dr-s">Toda la carrera, tarjeta por tarjeta: Medicina Interna, Cirugía, GO y Pediatría. Desde Gs 40.000 por mes. Con el banco de la CONAREM o la UNA, tus flashcards de examen ya están incluidas.</span><span class="dr-go">Abrir flashcards →</span><span class="dr-cards" aria-hidden="true"><i></i><i></i><i>?</i></span></a>
- <a class="door d-dosis" href="dosis.html"><span class="dr-k">Para médicos · Dosis</span><b>Tu guía<br><em>de bolsillo</em></b><span class="dr-s">Indicaciones médicas para guardia, sala, consultorio y UTI. Probá 3 temas gratis.</span><span class="dr-go">Conocer Dosis →</span><span class="dr-ph"><img src="img/dosis-tratamiento.webp" alt="" width="520" height="1040" loading="lazy"></span></a>
+<div id="lp2"><div class="l2-hd" role="banner"><div class="l2-hdi">
+<div class="l2-top"><a class="l2-logo" href="#" data-l2p="banco" data-l2t="inicio">Arandu<span>Med</span></a><span class="l2-sp"></span>
+<a class="l2-b l2-ghost" href="#acceso" data-go="login">Ingresar</a><a class="l2-b l2-cta" href="#acceso" data-go="signup">Crear cuenta gratis</a></div>
+<div class="l2-prods" role="group" aria-label="Productos"><button type="button" data-l2p="banco" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13l2 2 4-4"/></svg>Banco</button><button type="button" data-l2p="dosis" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7"/></svg>Dosis</button><button type="button" data-l2p="flash" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12v14H4zM8 3h12v14"/></svg>Flashcards</button><button type="button" data-l2p="res" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/></svg>Resúmenes</button></div>
+<div class="l2-tabs" role="navigation" aria-label="Secciones del banco"><button type="button" data-l2t="inicio" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</button><button type="button" data-l2t="bancos" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v15H5zM8 10h8M8 14h5"/></svg>Bancos</button><button type="button" data-l2t="precios" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-8-8V4h8zM8.5 8.5h.01"/></svg>Precios</button><button type="button" data-l2t="comprar" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7M10 19h.01M17 19h.01"/></svg>Cómo comprar</button><button type="button" data-l2t="cuenta" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>Mi cuenta</button><button type="button" data-l2t="ayuda" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5M12 16.5h.01"/></svg>Ayuda</button></div>
+</div></div><main><div class="l2-pane" data-pane="banco:inicio">
+<section class="l2-sec l2-hero">
+<div class="l2-hl">
+<span class="l2-pill">Residencias médicas · Paraguay · examen 2027</span>
+<h1 class="l2-h1">Asegurá tu plaza con el banco de preguntas de <span>AranduMed</span></h1>
+<p class="l2-lead">Preguntas reales de los exámenes, comentadas una por una. En el celular o en la compu, con tu progreso guardado. En el celular funciona incluso sin internet.</p>
+<div class="l2-q"><span>¿Para qué examen estudiás?</span><div class="l2-row">
+<button type="button" class="l2-ex l2-x-c" data-l2t="bancos" data-l2bank="conarem">CONAREM troncales</button>
+<button type="button" class="l2-ex l2-x-u" data-l2t="bancos" data-l2bank="una">Examen UNA</button>
+<button type="button" class="l2-ex l2-x-s" data-l2t="bancos" data-l2bank="sub">Subespecialidades CONAREM</button></div></div>
+<div class="l2-row"><a class="l2-b l2-cta l2-big" href="#acceso" data-go="signup">Probar 50 preguntas gratis</a><button type="button" class="l2-b l2-ghost l2-big" data-l2t="precios">Ver todos los precios</button></div>
+<p class="l2-mut">Sin tarjeta y sin vencimiento · <b class="l2-y"><span id="thDays">89</span> días</b> para el examen CONAREM</p>
 </div>
-  <div class="pedf clsf" id="lcls" style="margin-top:16px"><img src="clases/trauma-atls.jpg" alt="Caso clínico animado de trauma" width="120" height="120" loading="lazy"><div><span class="pk">🎬 CLASE GRATIS · NUEVO</span><h3>Trauma y ATLS 11</h3><p>Clase animada de 10 minutos: el xABCDE, el eFAST, el neumotórax a tensión y el shock, con el ATLS 11 (2025) y lo que toma la CONAREM. También tenés la de <b>preeclampsia y eclampsia</b>. Registrate gratis y miralas completas.</p><div class="row"><a class="btn pg1" href="#acceso" data-go="signup" onclick="try{trk('clase','landing')}catch(e){}">Registrarme y ver las clases →</a></div></div></div>
-<nav class="lnav" id="lnav" aria-label="Secciones de la página"><a href="#landing" data-nv="landing" class="on">🧠 CONAREM</a><a href="#sub" data-nv="sub">🩺 Subespecialidades</a><a href="#una" data-nv="una">🎓 Examen UNA</a><a href="#resumenes" data-nv="resumenes">📘 Resúmenes</a><a href="flashcards.html">📇 Flashcards</a><a href="dosis.html">💧 Dosis</a></nav>
-<div class="stkcta" id="stkCta"><span><b>Probá 50 preguntas gratis</b><small>Sin tarjeta · sin vencimiento</small></span><a class="btn buy" href="#acceso" data-go="signup">Empezar</a></div>
-<section class="hero" id="landing">
-  <div class="hero-t">
-    <p class="kick">CONAREM · Troncales</p>
-    <h1 class="logo">Arandu<span class="brandmed">Med</span></h1>
-    <p class="hline">Arandu Rape · Tu ruta a una de las <span class="mark">834 plazas</span></p>
-    <p class="hsub">+1.600 preguntas comentadas de los exámenes 2016–2026. Practicá todos los días, simulá el examen real y mirá en qué puesto estarías hoy.</p>
-    <a class="hpromo" id="heroPromo" href="#planes" hidden><span class="hp-tag">Black Friday</span><span class="hp-cd"><b data-cd="d">00</b>d <b data-cd="h">00</b>h <b data-cd="m">00</b>m <b data-cd="s">00</b>s</span></a>
-    <div class="row hcta" style="justify-content:flex-start"><a class="btn buy big" href="#planes">Comprar ahora</a><a class="btn try big" href="#acceso" data-go="signup">Crear cuenta y probar 50 preguntas gratis</a></div>
-    <p class="hlogin">¿Ya tenés cuenta? <a href="#acceso" data-go="login">Ingresá</a></p>
-    <ul class="hcheck"><li>Acceso completo</li><li>Sin tarjeta</li><li>Sin compromiso</li></ul>
-  </div>
-  <div class="phone" aria-hidden="true"><div class="phone-in"><img src="img/app-shot.jpg" alt="" width="390" height="780" loading="eager"></div></div>
+<div class="l2-hr"><div class="l2-lap"><img src="img/lp/hero-pc.webp" alt="El banco CONAREM en la compu" width="1200" height="750"></div><div class="l2-lapb"></div>
+<div class="l2-ph"><img src="img/lp/hero-cel.webp" alt="El banco CONAREM en el celular" width="420" height="909"></div></div>
 </section>
-<section class="plans" id="planes">
-  <p class="blk-k">Banco de preguntas</p>
-  <h2 class="sec-t">Planes del banco</h2>
-  <div class="bf" id="promoBox" hidden>
-    <div class="bf-head"><span class="bf-tag">Black Friday</span><span class="bf-sub" id="promoT"></span></div>
-    <div class="bf-cd" role="timer" aria-label="Tiempo que falta para que termine la promoción"><div><b data-cd="d">00</b><span>días</span></div><i>:</i><div><b data-cd="h">00</b><span>horas</span></div><i>:</i><div><b data-cd="m">00</b><span>min</span></div><i>:</i><div><b data-cd="s">00</b><span>seg</span></div></div>
-    <p class="bf-foot" id="promoC"></p>
-  </div>
-  <p class="note" style="text-align:center"><span id="promoNote">Precio por tiempo limitado.</span> <b>Antes de pagar, probá 50 preguntas gratis</b>, sin tarjeta.</p>
-  <div class="plan-g">
-    <div class="plan best"><span class="tag">Recomendado</span><h3>Completo</h3><p class="pdesc">Todo, hasta el día del examen.</p><p class="price"><span class="pnext" data-pl="fullList"></span><b data-pl="full">Gs. 280.000</b></p><p class="pday" data-pl="fullDay"></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Las +1.600 preguntas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Simulacros ilimitados</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plan diario y repasos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Puesto estimado</li></ul><a class="btn buy" href="#" data-buy="Completo">Comprar ahora</a><a class="ptry" href="#acceso" data-go="signup" data-plan="Completo">o probá 50 preguntas gratis</a></div>
-    <div class="plan"><h3>Mensual</h3><p class="pdesc">Para empezar o si ya falta poco.</p><p class="price"><span class="pnext" data-pl="monthList"></span><b data-pl="month">Gs. 110.000</b><span>/mes</span></p><p class="pday" data-pl="monthDay"></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todo lo del plan Completo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>30 días de acceso</li></ul><a class="btn ghost" href="#" data-buy="Mensual">Comprar ahora</a><a class="ptry" href="#acceso" data-go="signup" data-plan="Mensual">o probá 50 preguntas gratis</a></div>
-    <div class="plan"><h3>2 exámenes</h3><p class="pdesc">CONAREM 2027 y 2028. Si este año no entrás a la plaza que querés, seguís sin pagar de nuevo.</p><p class="price"><span class="pnext" data-pl="twoList"></span><b data-pl="two">Gs. 420.000</b></p><p class="pday" data-pl="twoDay"></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todo lo del plan Completo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Acceso hasta el examen 2028</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Empezá con tiempo, sin apuro</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dos intentos con el mismo pago</li></ul><a class="btn ghost" href="#" data-buy="2 exámenes">Comprar ahora</a><a class="ptry" href="#acceso" data-go="signup" data-plan="2 exámenes">o probá 50 preguntas gratis</a></div>
-  </div>
-  <p class="note" style="text-align:center">Cómo funciona: creás tu cuenta, probás 50 preguntas gratis y, si te gusta, elegís tu plan y activás tu código. Tu progreso queda guardado.</p>
+<section class="l2-sec l2-g4">
+<div class="l2-fc"><span class="l2-fi" style="color:#4CC2B7;background:#16363A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v4M16 3v4M4 10h16"/></svg></span><b>Plan semana a semana</b><span>Primero lo que más se pregunta y lo que más te cuesta.</span></div>
+<div class="l2-fc"><span class="l2-fi" style="color:#FFC94A;background:#3A3016"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><b>Repetición espaciada</b><span>El método Mandú'a te repite cada pregunta antes de que la olvides.</span></div>
+<div class="l2-fc"><span class="l2-fi" style="color:#7CC4E8;background:#16303D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13l2 2 4-4"/></svg></span><b>Cada opción explicada</b><span>Por qué es la correcta y por qué fallan las demás, con su fuente.</span></div>
+<div class="l2-fc"><span class="l2-fi" style="color:#F0A483;background:#3A2219"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><b>Duelos, avisos y sin conexión</b><span>Desafiá a tu grupo, recibí un recordatorio y estudiá sin señal.</span></div>
 </section>
-<section class="plans" id="planesFcm"><h2 class="sec-t"><span class="fcm-new">Nuevo</span> Banco del examen de la UNA (Hospital de Clínicas)</h2><p class="note" style="max-width:64ch;margin:0 auto 6px;text-align:center">El examen único de residencias de la FCM-UNA: 80 preguntas, 20 por área, 80 minutos. Un banco separado, con su propio progreso y simulacros, comentado con la bibliografía oficial 2027.</p><div class="plan-g"><div class="plan best"><span class="tag">Los dos exámenes</span><h3>Combo CONAREM + UNA</h3><p class="pdesc">Los dos bancos, hasta cada examen.</p><p class="price"><b data-pl="combo">Gs. 320.000</b></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todo el plan Completo de la CONAREM</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Banco FCM-UNA 2021 a 2026</li></ul><a class="btn buy" href="#" data-buy="Combo CONAREM + FCM-UNA">Comprar ahora</a></div><div class="plan"><h3>FCM-UNA</h3><p class="pdesc">Solo el banco de la UNA, hasta el examen de febrero.</p><p class="price"><b data-pl="fcm">Gs. 100.000</b></p><p class="fcm-launch" data-pl="flaunch">Precio de lanzamiento hasta el 7 de diciembre</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exámenes 2021 a 2026, todos comentados</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Simulacro de 80 preguntas en 80 minutos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bibliografía oficial 2027 en cada pregunta</li></ul><a class="btn ghost" href="#" data-buy="FCM-UNA">Comprar ahora</a></div></div><p class="note" style="text-align:center">¿Ya tenés el plan Completo de la CONAREM? Sumá el banco de la UNA por <b data-pl="fcmAdd">Gs. 80.000</b>. <a href="#" data-buy="Sumar banco FCM-UNA">Pedilo por WhatsApp</a>.</p></section>
-<section class="subx" id="subesp" aria-labelledby="sxT">
-<div class="sx-top"><p class="sx-k">Nuevo · Examen de subespecialidades 2027</p>
-<h2 id="sxT">Bancos de <em>Subespecialidad</em></h2>
-<p class="sx-l">Las preguntas del examen de subespecialidades de la CONAREM, del 2019 al 2026, comentadas una por una y ordenadas por tema. Cada banco tiene su propio progreso y sus simulacros, separados del troncal.</p>
-<div class="sx-st"><div><b>+600</b><small>preguntas</small></div><div><b>2019–2026</b><small>exámenes anteriores</small></div><div><b>13 de marzo</b><small>acceso hasta, una semana después del troncal</small></div></div>
-<span class="sx-seal" aria-hidden="true">SUB<small>2027</small></span></div>
-<div class="sx-g">
-<article class="sx-b"><span class="sx-bk">Medicina Interna</span><h3>Subespecialidad MI</h3><p class="sx-m"><b>+300 preguntas</b> · exámenes 2019 a 2026</p><div class="sx-ch" aria-label="Temas"><span>Cardiología</span><span>Neumología</span><span>Gastroenterología</span><span>Nefrología</span><span>Endocrinología</span><span>Hematología</span><span>Infectología</span><span>Reumatología</span><span>Neurología</span></div><ul class="sx-ul"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comentadas una por una</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Simulacro con el formato del examen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Progreso y repasos propios de este banco</li></ul><p class="sx-pr">Gs. 350.000<small>Acceso hasta el 13 de marzo de 2027</small></p><a class="btn buy" href="#" data-buy="Banco Subespecialidad MI">Comprar ahora</a></article>
-<article class="sx-b"><span class="sx-bk">Cirugía General</span><h3>Subespecialidad Cirugía</h3><p class="sx-m"><b>+300 preguntas</b> · exámenes 2019 a 2026</p><div class="sx-ch" aria-label="Temas"><span>Hígado, vías biliares y páncreas</span><span>Esófago y estómago</span><span>Tórax y vascular</span><span>Colon, recto y ano</span><span>Intestino delgado y apéndice</span><span>Hernias y pared abdominal</span><span>Trauma</span><span>Perioperatorio y principios</span><span>Quemaduras, heridas y piel</span><span>Cabeza, cuello y endocrina</span><span>Mama</span><span>Bazo</span><span>Otros temas</span></div><ul class="sx-ul"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comentadas una por una</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Simulacro con el formato del examen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Progreso y repasos propios de este banco</li></ul><p class="sx-pr">Gs. 350.000<small>Acceso hasta el 13 de marzo de 2027</small></p><a class="btn buy" href="#" data-buy="Banco Subespecialidad Cirugía">Comprar ahora</a></article>
+<section class="l2-sec">
+<h2 class="l2-h2">Más de AranduMed</h2><p class="l2-sub">Para estudiar la carrera y para trabajar en la guardia.</p>
+<div class="l2-g3">
+<button type="button" class="l2-door l2-d-dos" data-l2p="dosis"><span class="l2-dk" style="color:#4CC2B7">Para médicos · Dosis</span><b>Tu guía de bolsillo</b><span class="l2-dd">Indicaciones médicas para guardia, sala, consultorio y UTI (unidad de terapia intensiva). Probá 3 temas gratis.</span><span class="l2-dg" style="color:#4CC2B7">Conocer Dosis →</span><img src="img/dosis-tratamiento.webp" alt="" loading="lazy"></button>
+<button type="button" class="l2-door l2-d-fc" data-l2p="flash"><span class="l2-dk" style="color:#F0A483">Flashcards</span><b>Toda la carrera, tarjeta por tarjeta</b><span class="l2-dd">Medicina Interna, Cirugía, GO y Pediatría. Con el banco CONAREM o UNA, las de examen ya vienen incluidas.</span><span class="l2-dg" style="color:#F0A483">Ver flashcards →</span><span class="l2-c3" aria-hidden="true"><i></i><i></i><i>?</i></span></button>
+<button type="button" class="l2-door l2-d-res" data-l2p="res"><span class="l2-dk" style="color:#7CC4E8">Resúmenes en PDF</span><b>Resúmenes por guía de temas</b><span class="l2-dd">Medicina Interna en 10 resúmenes y Pediatría. Leé gratis las primeras páginas.</span><span class="l2-dg" style="color:#7CC4E8">Ver resúmenes →</span><img src="resumenes/abanico.webp" alt="" loading="lazy"></button>
 </div>
-<h3 class="sx-h">Próximamente</h3>
-<div class="sx-soon"><div><b>Subespecialidad Pediatría</b><small>Estamos armando el banco.</small><button type="button" class="sx-nt" data-subnotify="Pediatría">Avisame cuando salga</button></div><div><b>Subespecialidad Gineco-Obstetricia</b><small>Estamos armando el banco.</small><button type="button" class="sx-nt" data-subnotify="Gineco-Obstetricia">Avisame cuando salga</button></div></div>
-<h3 class="sx-h">Cómo funciona</h3>
-<ol class="sx-how"><li><b>1</b><span>Elegís tu banco y nos escribís por WhatsApp para pagar.</span></li><li><b>2</b><span>Lo activamos en tu misma cuenta de AranduMed.</span></li><li><b>3</b><span>Entrás y arriba elegís el banco con el que querés estudiar.</span></li></ol>
-<p class="sx-n">¿Ya tenés el troncal? Los bancos de subespecialidad se suman a tu cuenta y pasás de uno a otro con un toque, sin perder tu progreso.</p>
 </section>
-<section class="trial" id="trial">
-  <div class="trial-t"><span class="trial-k">Prueba gratis</span><h2>50 preguntas gratis, sin pagar nada</h2><p>50 preguntas de la CONAREM 2025 y 2026, 10 de cada especialidad, comentadas una por una. Con simulacro y tu puesto estimado, y sin fecha de vencimiento: las hacés a tu ritmo. Si te convence, elegís tu plan y seguís en la misma cuenta con todo tu progreso.</p></div>
-  <ol class="trial-s"><li><b>1</b><span><strong>Creá tu cuenta</strong>Con tu correo, en 30 segundos.</span></li><li><b>2</b><span><strong>Tocá "Empezar mis 50 preguntas gratis"</strong>Se activa al instante.</span></li><li><b>3</b><span><strong>Estudiá como el día del examen</strong>Plan diario, simulacro y repasos.</span></li></ol>
-  <a class="btn cta big" href="#acceso" data-go="signup">Probar gratis ahora</a>
+</div><div class="l2-pane" data-pane="banco:bancos" hidden><section class="l2-sec">
+<h2 class="l2-h2">Así se ve cada banco por dentro</h2><p class="l2-sub">Elegí el tuyo y pasá las imágenes con las flechas.</p>
+<div class="l2-pills" role="group" aria-label="Banco"><button type="button" data-l2bank="conarem">CONAREM troncales</button><button type="button" data-l2bank="una">Examen UNA</button><button type="button" data-l2bank="sub">Subespecialidades CONAREM</button></div>
+<div class="l2-bp l2-k-c" data-bk="conarem">
+<div class="l2-bpt"><span class="l2-top1">EL MÁS ELEGIDO</span><h3>Banco CONAREM · Troncales</h3>
+<ul class="l2-fl"><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg></span><span>+1.600 preguntas de 2016 a 2026</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span>Medicina Interna, Cirugía, Pediatría, Gineco-Obstetricia y Salud Pública</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><span>Simulacro de 140 preguntas con reloj</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM5 5h3M16 5h3M9 20h6M12 13v7"/></svg></span><span>Tu puesto estimado entre las 834 plazas</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v4M16 3v4M4 10h16"/></svg></span><span>Plan semana a semana hasta el examen</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12v14H4zM8 3h12v14"/></svg></span><span>Flashcards incluidas</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg></span><span>Funciona sin internet en el celular</span></li></ul>
+<div class="l2-row l2-pr"><span class="l2-prc">Desde <b data-pl="month">Gs. 110.000</b></span><button type="button" class="l2-b l2-acc" data-l2t="precios" data-l2price="conarem">Ver precios</button></div></div>
+<div class="l2-car" data-n="5"><figure class="l2-sl"><img src="img/lp/t-pregunta.webp" alt="Preguntas reales de la CONAREM, por especialidad" loading="lazy"><figcaption>Preguntas reales de la CONAREM, por especialidad</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/t-respondida.webp" alt="Cada opción explicada: la correcta y por qué fallaste" loading="lazy"><figcaption>Cada opción explicada: la correcta y por qué fallaste</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/t-plan.webp" alt="Tu plan semana a semana hasta el examen" loading="lazy"><figcaption>Tu plan semana a semana hasta el examen</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/t-sim.webp" alt="Simulacro como el día del examen" loading="lazy"><figcaption>Simulacro como el día del examen</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/t-centro.webp" alt="Tu día: racha, preguntas pendientes y qué reforzar" loading="lazy"><figcaption>Tu día: racha, preguntas pendientes y qué reforzar</figcaption></figure>
+<div class="l2-cc"><button type="button" class="l2-ar" data-car="-1" aria-label="Imagen anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="l2-cm"><span class="l2-cap">Preguntas reales de la CONAREM, por especialidad</span><span class="l2-dots"><button type="button" data-dot="0" aria-label="Ver imagen 1"></button><button type="button" data-dot="1" aria-label="Ver imagen 2"></button><button type="button" data-dot="2" aria-label="Ver imagen 3"></button><button type="button" data-dot="3" aria-label="Ver imagen 4"></button><button type="button" data-dot="4" aria-label="Ver imagen 5"></button><small class="l2-pos">1 de 5</small></span></div>
+<button type="button" class="l2-ar" data-car="1" aria-label="Imagen siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+</div><div class="l2-bp l2-k-u" data-bk="una" hidden>
+<div class="l2-bpt"><h3>Examen Único de Residencias FCM-UNA</h3>
+<ul class="l2-fl"><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg></span><span>Exámenes 2021 a 2026, todos comentados</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><span>Simulacro de 80 preguntas en 80 minutos</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/></svg></span><span>Bibliografía oficial en cada pregunta</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg></span><span>Su propio progreso, separado del de la CONAREM</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12v14H4zM8 3h12v14"/></svg></span><span>Flashcards incluidas</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg></span><span>Funciona sin internet en el celular</span></li></ul>
+<div class="l2-row l2-pr"><span class="l2-prc"><b data-pl="fcm">Gs. 130.000</b></span><button type="button" class="l2-b l2-acc" data-l2t="precios" data-l2price="una">Ver precios</button></div></div>
+<div class="l2-car" data-n="4"><figure class="l2-sl"><img src="img/lp/fcm-pregunta.webp" alt="Preguntas reales del Examen Único de la UNA" loading="lazy"><figcaption>Preguntas reales del Examen Único de la UNA</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/fcm-respondida.webp" alt="La explicación de cada respuesta, con su fuente" loading="lazy"><figcaption>La explicación de cada respuesta, con su fuente</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/fcm-sim.webp" alt="Simulacro de 80 preguntas en 80 minutos" loading="lazy"><figcaption>Simulacro de 80 preguntas en 80 minutos</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/fcm-plan.webp" alt="Tu plan semanal para la UNA" loading="lazy"><figcaption>Tu plan semanal para la UNA</figcaption></figure>
+<div class="l2-cc"><button type="button" class="l2-ar" data-car="-1" aria-label="Imagen anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="l2-cm"><span class="l2-cap">Preguntas reales del Examen Único de la UNA</span><span class="l2-dots"><button type="button" data-dot="0" aria-label="Ver imagen 1"></button><button type="button" data-dot="1" aria-label="Ver imagen 2"></button><button type="button" data-dot="2" aria-label="Ver imagen 3"></button><button type="button" data-dot="3" aria-label="Ver imagen 4"></button><small class="l2-pos">1 de 4</small></span></div>
+<button type="button" class="l2-ar" data-car="1" aria-label="Imagen siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+</div><div class="l2-bp l2-k-s" data-bk="sub" hidden>
+<div class="l2-bpt"><h3>Subespecialidades CONAREM</h3>
+<ul class="l2-fl"><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span>Medicina Interna, Cirugía General y Pediatría</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg></span><span>Preguntas de los exámenes anteriores de la sub, comentadas</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><span>Simulacro con el formato del examen</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v4M16 3v4M4 10h16"/></svg></span><span>Acceso hasta el 13 de marzo de 2027</span></li><li><span class="l2-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.3-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg></span><span>Funciona sin internet en el celular</span></li></ul>
+<div class="l2-row l2-pr"><span class="l2-prc">Desde <b>Gs. 350.000</b></span><button type="button" class="l2-b l2-acc" data-l2t="precios" data-l2price="sub">Ver precios</button></div></div>
+<div class="l2-car" data-n="3"><figure class="l2-sl"><img src="img/lp/smi-pregunta.webp" alt="Preguntas de la sub, por especialidad" loading="lazy"><figcaption>Preguntas de la sub, por especialidad</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/smi-respondida.webp" alt="Cada respuesta comentada, una por una" loading="lazy"><figcaption>Cada respuesta comentada, una por una</figcaption></figure><figure class="l2-sl" hidden><img src="img/lp/smi-plan.webp" alt="Plan semanal con los temas de la sub" loading="lazy"><figcaption>Plan semanal con los temas de la sub</figcaption></figure>
+<div class="l2-cc"><button type="button" class="l2-ar" data-car="-1" aria-label="Imagen anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="l2-cm"><span class="l2-cap">Preguntas de la sub, por especialidad</span><span class="l2-dots"><button type="button" data-dot="0" aria-label="Ver imagen 1"></button><button type="button" data-dot="1" aria-label="Ver imagen 2"></button><button type="button" data-dot="2" aria-label="Ver imagen 3"></button><small class="l2-pos">1 de 3</small></span></div>
+<button type="button" class="l2-ar" data-car="1" aria-label="Imagen siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+</div>
+</section></div><div class="l2-pane" data-pane="banco:precios" hidden><section class="l2-sec">
+<h2 class="l2-h2">Precios</h2><p class="l2-sub">En guaraníes, pago único por transferencia. Sin cobros automáticos.</p>
+<div class="l2-pills" role="group" aria-label="Producto"><button type="button" data-l2price="conarem">CONAREM</button><button type="button" data-l2price="una">Examen UNA</button><button type="button" data-l2price="sub">Subespecialidades CONAREM</button><button type="button" data-l2price="otros">Flashcards, resúmenes y Dosis</button></div>
+<div class="l2-pg" data-pr="conarem">
+<div class="l2-pc "><b class=l2-pn>Mensual</b><b class="l2-pp"><span data-pl="month">Gs. 110.000</span><small> /mes</small></b><span class="l2-ps">30 días con todo incluido.</span><a class="l2-buy" href="#" data-buy="Mensual"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<div class="l2-pc l2-hi "><span class=l2-row style=justify-content:space-between><b class=l2-pn>Completo</b><span class=l2-badge>RECOMENDADO</span></span><b class="l2-pp"><span data-pl="full">Gs. 280.000</span></b><span class="l2-ps">Hasta el día del examen 2027.</span><a class="l2-buy" href="#" data-buy="Completo"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<div class="l2-pc "><b class=l2-pn>2 exámenes</b><b class="l2-pp"><span data-pl="two">Gs. 420.000</span></b><span class="l2-ps">2027 y 2028: si no entrás este año, seguís sin pagar de nuevo.</span><a class="l2-buy" href="#" data-buy="2 exámenes"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<p class="l2-note" data-pl="tag"></p>
+</div>
+<div class="l2-pg l2-k-u" data-pr="una" hidden>
+<div class="l2-pc l2-pu"><b class=l2-pn>Solo banco UNA</b><b class="l2-pp"><span data-pl="fcm">Gs. 130.000</span></b><span class="l2-ps">Hasta el examen de la UNA.</span><a class="l2-buy" href="#" data-buy="FCM-UNA"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<div class="l2-pc l2-hi l2-pu"><b class=l2-pn>Combo CONAREM + UNA</b><b class="l2-pp"><span data-pl="combo">Gs. 360.000</span></b><span class="l2-ps">El plan Completo de la CONAREM y el banco de la UNA.</span><a class="l2-buy" href="#" data-buy="Combo CONAREM + FCM-UNA"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<p class="l2-note">¿Ya tenés el plan Completo de la CONAREM? Sumá el banco de la UNA por <b data-pl="fcmAdd">Gs. 80.000</b>. <a href="#" data-buy="Sumar banco FCM-UNA">Pedilo por WhatsApp</a>.</p>
+</div>
+<div class="l2-pg" data-pr="sub" hidden>
+<div class="l2-pc l2-ps2"><b class=l2-pn>Sub Medicina Interna</b><b class="l2-pp">Gs. 350.000</b><span class="l2-ps">Hasta el 13 de marzo de 2027.</span><a class="l2-buy" href="#" data-buy="Banco Subespecialidad MI"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<div class="l2-pc l2-ps2"><b class=l2-pn>Sub Cirugía General</b><b class="l2-pp">Gs. 350.000</b><span class="l2-ps">Hasta el 13 de marzo de 2027.</span><a class="l2-buy" href="#" data-buy="Banco Subespecialidad Cirugía"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<div class="l2-pc l2-ps2"><b class=l2-pn>Sub Pediatría</b><b class="l2-pp">Gs. 450.000</b><span class="l2-ps">Hasta el 13 de marzo de 2027.</span><a class="l2-buy" href="#" data-buy="Banco Subespecialidad Pediatría"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+</div>
+<div class="l2-pg" data-pr="otros" hidden>
+<div class="l2-pc"><b class="l2-pn" style="color:#F0A483">Flashcards de la Carrera</b><span class="l2-li"><span>Mensual</span><b>Gs. 40.000</b></span><span class="l2-li"><span>Semestral</span><b>Gs. 150.000</b></span><span class="l2-li"><span>Vitalicio</span><b>Gs. 600.000</b></span><span class="l2-ps">Con el banco CONAREM o UNA, las flashcards de examen ya vienen incluidas.</span><button type="button" class="l2-b l2-ghost" data-l2p="flash">Ver flashcards</button></div>
+<div class="l2-pc"><b class="l2-pn" style="color:#7CC4E8">Resúmenes en PDF</b><span class="l2-ps">Medicina Interna en 10 resúmenes, por separado o en colección. Cardiología y Pediatría, gratis con tu cuenta.</span><button type="button" class="l2-b l2-ghost" data-l2p="res">Ver resúmenes y precios</button></div>
+<div class="l2-pc"><b class="l2-pn" style="color:#4CC2B7">Dosis · para médicos</b><span class="l2-li"><span>Mensual</span><b>Gs. 60.000</b></span><span class="l2-li"><span>Semestral</span><b>Gs. 220.000</b></span><span class="l2-li"><span>Anual</span><b>Gs. 360.000</b></span><button type="button" class="l2-b l2-ghost" data-l2p="dosis">Ver Dosis</button></div>
+</div>
+<div class="l2-row"><button type="button" class="l2-b l2-cta" data-l2t="comprar">Cómo comprar →</button><span class="l2-mut">Antes de pagar, probá 50 preguntas gratis.</span></div>
+<p class="l2-box">✓ Con el banco CONAREM o el de la UNA, las <b>flashcards de examen vienen incluidas</b>: no se pagan aparte.</p>
+</section></div><div class="l2-pane" data-pane="banco:comprar" hidden><section class="l2-sec l2-narrow">
+<h2 class="l2-h2">Cómo registrarte y comprar</h2><p class="l2-sub">Primero te registrás gratis, después elegís tu plan. Todo sigue en la misma cuenta.</p>
+<h3 class="l2-h3" style="color:#4CC2B7">Registrarte (gratis)</h3>
+<div class="l2-st"><b class="l2-sn">1</b><span class="l2-stt"><b>Tocá «Crear cuenta gratis»</b><span>Está arriba a la derecha, o en la pestaña Mi cuenta.</span></span><a class="l2-b l2-ghost" href="#acceso" data-go="signup">Crear cuenta</a></div>
+<div class="l2-st"><b class="l2-sn">2</b><span class="l2-stt"><b>Poné tu correo y una contraseña</b><span>Usá un correo que revises: con ese correo te activamos el plan. La contraseña, de 6 caracteres o más.</span></span></div>
+<div class="l2-st"><b class="l2-sn">3</b><span class="l2-stt"><b>Empezá a practicar</b><span>Tocá «Empezar mis 50 preguntas gratis». Para volver a entrar, tocá «Ingresar» con el mismo correo.</span></span><a class="l2-b l2-ghost" href="#acceso" data-go="login">Ingresar</a></div>
+<h3 class="l2-h3" style="color:#F08A5D">Comprar tu plan</h3>
+<div class="l2-st"><b class="l2-sn">4</b><span class="l2-stt"><b>Elegí tu plan en Precios</b><span>CONAREM, UNA, Subespecialidades CONAREM, flashcards, resúmenes o Dosis.</span></span><button type="button" class="l2-b l2-ghost" data-l2t="precios">Ver precios</button></div>
+<div class="l2-st"><b class="l2-sn">5</b><span class="l2-stt"><b>Tocá «Comprar por WhatsApp»</b><span>Se abre WhatsApp con el mensaje listo. Agregá el correo de tu cuenta y envialo: te pasamos los datos para transferir.</span></span><a class="l2-b l2-wa" href="https://wa.me/595994314870?text=%C2%A1Hola%21%20Quiero%20comprar%20un%20plan%20de%20AranduMed.%20Mi%20correo%20de%20la%20cuenta%20es%3A%20" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
+<div class="l2-st"><b class="l2-sn">6</b><span class="l2-stt"><b>Transferí y mandá el comprobante</b><span>Por el mismo chat. Te activamos el plan en tu cuenta (o te pasamos un código para activarlo vos) y seguís con tu progreso, sin empezar de cero.</span></span></div>
+<div class="l2-ready"><span><b>¿Listo para empezar?</b><span>Creá tu cuenta y probá 50 preguntas gratis, sin tarjeta.</span></span><a class="l2-b l2-cta l2-big" href="#acceso" data-go="signup">Crear cuenta gratis</a></div>
+</section></div><div class="l2-pane" data-pane="banco:cuenta" hidden><section class="l2-sec l2-acc2">
+<div class="l2-ac"><span class="l2-fi" style="color:#F08A5D;background:#3A2219"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg></span><h2>¿Primera vez?</h2><p>Creá tu cuenta con tu correo y una contraseña, y probá 50 preguntas gratis, sin tarjeta.</p><a class="l2-b l2-cta l2-big" href="#acceso" data-go="signup">Crear cuenta gratis</a></div>
+<div class="l2-ac"><span class="l2-fi" style="color:#4CC2B7;background:#16363A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><h2>¿Ya tenés cuenta?</h2><p>Ingresá con el correo con el que te registraste. Si no te acordás la contraseña, tocá «¿Olvidaste tu contraseña?».</p><a class="l2-b l2-ghost l2-big" href="#acceso" data-go="login">Ingresar</a></div>
+</section></div><div class="l2-pane" data-pane="banco:ayuda" hidden><section class="l2-sec l2-narrow">
+<h2 class="l2-h2">Preguntas frecuentes</h2><p class="l2-sub">¿No encontrás tu duda? Escribinos al <a href="https://wa.me/595994314870" target="_blank" rel="noopener">WhatsApp 0994 314 870</a>.</p>
+<h3 class="l2-h3" style="color:#4CC2B7">La app y tu cuenta</h3>
+<details class="l2-fq" open><summary>¿Me mandan las preguntas en un archivo?</summary><p>No. Todo está dentro de la app: entrás con tu cuenta desde el celular o la compu. Las preguntas no se descargan.</p></details>
+<details class="l2-fq"><summary>¿Funciona sin internet?</summary><p>Sí, en el celular. Abrila una vez con internet en ese celular y después podés seguir practicando sin señal. Tu progreso se guarda en el celular y se sincroniza solo cuando vuelve internet.</p></details>
+<details class="l2-fq"><summary>¿Puedo tenerla como app en el celular?</summary><p>Sí. En iPhone, desde Safari: Compartir → Agregar a inicio. En Android, desde Chrome: los tres puntitos → Instalar aplicación. Queda con su ícono, como cualquier app.</p></details>
+<details class="l2-fq"><summary>¿En cuántos dispositivos la puedo usar?</summary><p>En dos, por ejemplo tu celular y tu compu. La cuenta es personal.</p></details>
+<details class="l2-fq"><summary>Olvidé mi contraseña, ¿qué hago?</summary><p>Tocá «Ingresar» y después «¿Olvidaste tu contraseña?». Te llega un correo para crear una nueva.</p></details>
+<h3 class="l2-h3" style="color:#F08A5D">Pagos y acceso</h3>
+<details class="l2-fq"><summary>¿Cómo pago?</summary><p>Por transferencia, en guaraníes. Tocá «Comprar por WhatsApp» en el plan que querés: te pasamos los datos y nos mandás el comprobante por el mismo chat.</p></details>
+<details class="l2-fq"><summary>¿Hay cobros automáticos?</summary><p>No. Es un pago único: no se renueva solo ni se te cobra nada más.</p></details>
+<details class="l2-fq"><summary>Ya pagué, ¿cómo entro?</summary><p>Apenas confirmamos el pago, te activamos el plan en tu cuenta o te pasamos un código de acceso. Tocá «Ingresar» con el correo de tu cuenta; si tenés un código, escribilo en «Activá tu acceso».</p></details>
+<details class="l2-fq"><summary>¿Pierdo lo que hice en la prueba gratis?</summary><p>No. Al comprar se activa tu plan en la misma cuenta y seguís con todo tu progreso.</p></details>
+<details class="l2-fq"><summary>¿Hasta cuándo tengo acceso?</summary><p>Depende del plan: el Mensual dura 30 días, el Completo de la CONAREM hasta el examen 2027 y el de 2 exámenes hasta el de 2028. Los bancos de Subespecialidades CONAREM, hasta el 13 de marzo de 2027.</p></details>
+<details class="l2-fq"><summary>¿Las flashcards se pagan aparte?</summary><p>Con el banco CONAREM o el de la UNA, las flashcards de examen vienen incluidas. Las flashcards de toda la carrera son un plan aparte.</p></details>
+<h3 class="l2-h3" style="color:#FFC94A">Para estudiar</h3>
+<details class="l2-fq"><summary>¿Las preguntas tienen explicación?</summary><p>Sí. Cada pregunta explica por qué la correcta es la correcta, por qué fallan las demás, y cita su fuente.</p></details>
+<details class="l2-fq"><summary>¿Puedo volver a ver las preguntas que ya respondí?</summary><p>Sí. En «Respondidas» ves cada pregunta con su respuesta correcta, con filtros por especialidad y un buscador.</p></details>
+<details class="l2-fq"><summary>¿Hay simulacros como el examen?</summary><p>Sí. El de la CONAREM es de 140 preguntas con reloj, como el día del examen, y el de la UNA de 80 preguntas en 80 minutos.</p></details>
+<details class="l2-fq"><summary>¿La app me avisa cuándo estudiar?</summary><p>Si activás las notificaciones, te manda un recordatorio para que no cortes la racha. También podés desafiar a tus amigos a un duelo.</p></details>
+<div class="l2-ready"><span><b>¿Listo para empezar?</b><span>Creá tu cuenta y probá 50 preguntas gratis, sin tarjeta.</span></span><a class="l2-b l2-cta l2-big" href="#acceso" data-go="signup">Crear cuenta gratis</a></div>
+</section></div><div class="l2-pane" data-pane="dosis" hidden>
+<section class="l2-sec l2-hero">
+<div class="l2-hl"><span class="l2-pill">Para médicos · un producto de AranduMed</span>
+<h1 class="l2-h1">Dosis, tu guía <span>de bolsillo</span></h1>
+<p class="l2-lead">Indicaciones médicas para guardia, sala, consultorio y UTI (unidad de terapia intensiva), listas para usar en el celular.</p>
+<div class="l2-row"><a class="l2-b l2-cta l2-big" href="dosis/">Entrar a Dosis</a><a class="l2-b l2-ghost l2-big" href="https://wa.me/595994314870?text=Hola%2C%20quiero%20un%20plan%20de%20Dosis" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Pedí tu plan</a></div>
+<p class="l2-mut">Creá tu cuenta y probá 3 temas gratis, sin tarjeta.</p>
+<div class="l2-stats"><div class="l2-stat"><b>140</b><span>temas</span></div><div class="l2-stat"><b>60</b><span>calculadoras y escalas</span></div><div class="l2-stat"><b>3</b><span>temas gratis</span></div></div></div>
+<div class="l2-dimg"><img src="img/dosis-inicio.webp" alt="Inicio de Dosis" width="520" height="1040"><img src="img/dosis-tratamiento.webp" alt="Un tratamiento en Dosis" width="520" height="1040"></div>
 </section>
-<section class="feats" id="feats">
-  <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-4-2.5L11 20l-4-2.5L3 20V6a2 2 0 0 1 2-2z" transform="translate(1 0)"/><path d="M9 9h6M9 12.5h4"/></svg><h3>+1.600 preguntas comentadas</h3><p>De los cuadernillos oficiales 2016–2026. Cada una con explicación, “para recordar”, por qué no las otras y la fuente.</p></div>
-  <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M10 2.5h4"/></svg><h3>Simulacro como el real</h3><p>140 preguntas en dos bloques, 1 minuto por pregunta y la nota al final. Igual que el día del examen.</p></div>
-  <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M12 8.5v4l2.5 1.5"/></svg><h3>Plan diario y repaso espaciado</h3><p>Se adapta a los días que faltan. Tus errores vuelven justo antes de que los olvides.</p></div>
-  <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><h3>Tu puesto estimado</h3><p>Según tu porcentaje, dónde quedarías entre las 834 plazas, con los puntajes de 2026.</p></div>
-</section>
-<section class="resl" id="resumenes">
+<section class="l2-sec"><h2 class="l2-h2">Así funciona</h2><div class="l2-g4">
+<div class="l2-how"><img src="img/dosis-inicio.webp" alt="Encontrá el cuadro" loading="lazy"><b>Encontrá el cuadro</b><span>Buscá por enfermedad, escenario o especialidad.</span></div>
+<div class="l2-how"><img src="img/dosis-tratamiento.webp" alt="Tratamiento ordenado" loading="lazy"><b>Tratamiento ordenado</b><span>Presentación, dosis, vía y frecuencia, con alertas de alto riesgo.</span></div>
+<div class="l2-how"><img src="img/dosis-goteo.webp" alt="Calculadoras" loading="lazy"><b>Calculadoras</b><span>Goteos en mL/h, clearance (depuración renal) y escalas.</span></div>
+<div class="l2-how"><img src="img/dosis-hoja.webp" alt="Hoja de indicaciones" loading="lazy"><b>Hoja de indicaciones</b><span>Editala, imprimila y firmala.</span></div>
+</div></section>
+<section class="l2-sec"><h2 class="l2-h2">Planes de Dosis</h2><p class="l2-sub">En guaraníes, IVA incluido. Cada cuenta se usa en hasta 2 dispositivos.</p>
+<div class="l2-pg"><div class="l2-pc"><b class="l2-pn">Mensual</b><b class="l2-pp">Gs. 60.000</b><span class="l2-ps">Pago mes a mes.</span><a class="l2-buy" href="https://wa.me/595994314870?text=%C2%A1Hola%21%20Quiero%20el%20plan%20Mensual%20de%20Dosis%20%28Gs.%2060.000%29.%20Mi%20correo%20es%3A%20" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div><div class="l2-pc"><b class="l2-pn">Semestral</b><b class="l2-pp">Gs. 220.000</b><span class="l2-ps">Gs. 36.667 por mes · ahorrás 39 %.</span><a class="l2-buy" href="https://wa.me/595994314870?text=%C2%A1Hola%21%20Quiero%20el%20plan%20Semestral%20de%20Dosis%20%28Gs.%20220.000%29.%20Mi%20correo%20es%3A%20" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div><div class="l2-pc l2-hi"><b class="l2-pn">Anual</b><b class="l2-pp">Gs. 360.000</b><span class="l2-ps">Gs. 30.000 por mes · ahorrás 50 %.</span><a class="l2-buy" href="https://wa.me/595994314870?text=%C2%A1Hola%21%20Quiero%20el%20plan%20Anual%20de%20Dosis%20%28Gs.%20360.000%29.%20Mi%20correo%20es%3A%20" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div></div>
+<p class="l2-mut">Dosis es una herramienta de apoyo para profesionales. No reemplaza el juicio clínico.</p></section>
+</div><div class="l2-pane" data-pane="flash" hidden><section class="l2-sec l2-narrow">
+<h1 class="l2-h1 l2-h1s">Flashcards</h1><p class="l2-lead">Para estudiar toda la carrera, no solo el examen.</p>
+<div class="l2-fcard">
+<div class="l2-row" style="align-items:center;flex-wrap:nowrap"><div style="flex:1"><span class="l2-dk" style="color:#F0A483">Flashcards de la Carrera</span><b class="l2-ft">Toda la carrera, tarjeta por tarjeta</b></div><span class="l2-c3" aria-hidden="true"><i></i><i></i><i>?</i></span></div>
+<span class="l2-ftx">Medicina Interna, Cirugía, GO (Gineco-Obstetricia) y Pediatría. El método Mandú'a te vuelve a mostrar cada tarjeta justo antes de que la olvides.</span>
+<span class="l2-fin">✓ Con el banco CONAREM o el de la UNA, las flashcards de examen ya vienen incluidas.</span>
+<div class="l2-frow"><span><b>Mensual</b><b class="l2-fp">Gs. 40.000</b></span><a class="l2-buy" href="#" data-buy="Flashcards Mensual"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div><div class="l2-frow"><span><b>Semestral</b><b class="l2-fp">Gs. 150.000</b></span><a class="l2-buy" href="#" data-buy="Flashcards Semestral"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div><div class="l2-frow"><span><b>Vitalicio</b><b class="l2-fp">Gs. 600.000</b></span><a class="l2-buy" href="#" data-buy="Flashcards Vitalicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Comprar por WhatsApp</a></div>
+<a class="l2-b l2-fgo" href="flashcards.html">Abrir flashcards →</a>
+</div></section></div><div class="l2-pane" data-pane="res" hidden><section class="l2-sec l2-narrow l2-resh">
+<h1 class="l2-h1 l2-h1s">Resúmenes</h1><p class="l2-lead">En PDF, armados con lo que más pregunta la CONAREM. Leé gratis las primeras páginas de cada uno.</p></section>
+<div class="l2-resw"><section class="resl" id="resumenes">
   <div class="resgen"><h2>Resúmenes en PDF</h2><p>Edición 2027, basados en lo que más pregunta la CONAREM: <b>Medicina Interna</b> en 10 resúmenes, <b>Pediatría</b> y la guía de los temas más preguntados.</p></div>
   <div class="rhero"><div class="rh-t"><span class="rh-k">Nuevo · Edición 2027</span><h2>Medicina Interna<br><em>en 10 resúmenes</em></h2><p>Basados en las 312 preguntas de la CONAREM 2016–2026. Leé gratis las primeras páginas de cada uno.</p><span class="rh-bf" id="rhBf">Black Friday −25 % · hasta el 30/11</span><a class="rh-free" href="cuadernillo/AranduMed-Cuadernillo-MI-Vol1.pdf" target="_blank" rel="noopener" onclick="try{trk('pdf','resl')}catch(e){}">❤️ Cardiología gratis · Descargar PDF →</a></div><img class="rh-img" src="resumenes/abanico.webp" alt="Portadas de los resúmenes de Medicina Interna" width="800" height="512"></div>
   <div class="pedf"><img src="resumenes/ped/portada.webp" alt="Portada del resumen de Pediatría: Crecimiento y desarrollo" width="120" height="170" loading="lazy"><div><span class="pk">🎁 NUEVO · GRATIS</span><h3>Pediatría · Crecimiento y desarrollo</h3><p>¡Primer resumen de Pediatría, gratis! Las 31 preguntas de la CONAREM 2016–2026, hito por hito. Registrate y descargalo.</p><div class="row"><a class="btn pg1" href="#acceso" data-go="signup" onclick="try{trk('pedfree','landing')}catch(e){}">Registrarme y descargarlo gratis →</a></div></div></div>
@@ -1599,7 +1831,7 @@ select,input[type=email],input[type=password],input[type=text],textarea{border-r
   <details class="soon-d"><summary><span><b>Próximamente</b><small>Más de Pediatría · Cirugía · Gineco-Obstetricia · Salud Pública</small></span><i aria-hidden="true">⌄</i></summary>
   <div class="soon"><div class="soon-i"><span><b>Pediatría</b><small>Los próximos volúmenes</small></span><button class="btn ghost sm" type="button" data-notify="Pediatría">Avisame</button></div><div class="soon-i"><span><b>Cirugía</b><small>Volumen completo</small></span><button class="btn ghost sm" type="button" data-notify="Cirugía">Avisame</button></div><div class="soon-i"><span><b>Gineco-Obstetricia</b><small>Volumen completo</small></span><button class="btn ghost sm" type="button" data-notify="Gineco-Obstetricia">Avisame</button></div><div class="soon-i"><span><b>Salud Pública</b><small>Volumen completo</small></span><button class="btn ghost sm" type="button" data-notify="Salud Pública">Avisame</button></div></div>
   </details>
-</section>
+</section></div></div></main></div><div hidden aria-hidden="true"><div id="promoBox" hidden><span id="promoT"></span><span id="promoC"></span></div><a id="heroPromo" hidden></a><span id="promoNote"></span></div>
   <div class="brand" id="miniBrand"><h1 class="logo">Arandu<span class="brandmed">Med</span></h1><p class="slogan">Arandu Rape · Tu ruta a una de las 834 plazas</p></div>
   <div class="formwrap" id="acceso">
 
@@ -2465,7 +2697,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.07-v2';let nlog=0;
+const VER='2026.12.07-v3';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -3072,5 +3304,48 @@ const nav=document.getElementById('lnav');if(nav){const pill=document.createElem
 })();
 </script>
 
+<script>
+(function(){try{
+var R=document.getElementById('lp2');if(!R)return;var G=document.getElementById('gate');
+var st={p:'banco',t:'inicio',bank:'conarem',price:'conarem'};
+function q(s){return R.querySelectorAll(s)}
+function render(scroll){
+ q('[data-pane]').forEach(function(el){var k=el.getAttribute('data-pane');el.hidden=!(k===st.p||k===st.p+':'+st.t)});
+ q('.l2-prods [data-l2p]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l2p')===st.p)});
+ var tabs=R.querySelector('.l2-tabs');tabs.hidden=st.p!=='banco';
+ q('.l2-tabs [data-l2t]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l2t')===st.t)});
+ q('.l2-pills [data-l2bank]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l2bank')===st.bank)});
+ q('[data-bk]').forEach(function(el){el.hidden=el.getAttribute('data-bk')!==st.bank});
+ q('.l2-pills [data-l2price]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l2price')===st.price)});
+ q('[data-pr]').forEach(function(el){el.hidden=el.getAttribute('data-pr')!==st.price});
+ try{if(G)delete G.dataset.view;document.documentElement.classList.remove('una')}catch(_){}
+ if(scroll)window.scrollTo(0,0);
+ try{var h=st.p==='banco'?(st.t==='inicio'?'':'#'+st.t+(st.t==='bancos'||st.t==='precios'?'-'+(st.t==='bancos'?st.bank:st.price):'')):'#'+st.p;history.replaceState(null,'',h||location.pathname+location.search)}catch(_){}
+ try{if(window.trk)trk('lp',st.p+':'+st.t)}catch(_){}
+}
+R.addEventListener('click',function(e){var b=e.target.closest('[data-l2p],[data-l2t],[data-l2bank],[data-l2price],[data-car],[data-dot]');if(!b||!R.contains(b))return;
+ if(b.hasAttribute('data-car')||b.hasAttribute('data-dot')){var c=b.closest('.l2-car');var sl=c.querySelectorAll('.l2-sl'),n=sl.length,i=0;sl.forEach(function(s,k){if(!s.hidden)i=k});
+  i=b.hasAttribute('data-dot')?+b.getAttribute('data-dot'):(i+ +b.getAttribute('data-car')+n)%n;setSlide(c,i);return}
+ e.preventDefault();var sc=false;
+ if(b.hasAttribute('data-l2p')){st.p=b.getAttribute('data-l2p');if(st.p==='banco'&&!b.hasAttribute('data-l2t'))st.t=st.t||'inicio';sc=true}
+ if(b.hasAttribute('data-l2t')){st.p='banco';st.t=b.getAttribute('data-l2t');sc=true}
+ if(b.hasAttribute('data-l2bank')){st.bank=b.getAttribute('data-l2bank');q('[data-bk="'+st.bank+'"] .l2-car').forEach(function(c){setSlide(c,0)})}
+ if(b.hasAttribute('data-l2price')){st.price=b.getAttribute('data-l2price')}
+ if(b.hasAttribute('data-l2t')&&b.getAttribute('data-l2t')==='precios'&&!b.hasAttribute('data-l2price')&&b.closest('[data-pane="banco:bancos"]'))st.price=st.bank;
+ render(sc&&!b.closest('.l2-pills'))});
+function setSlide(c,i){var sl=c.querySelectorAll('.l2-sl');sl.forEach(function(s,k){s.hidden=k!==i});
+ c.querySelectorAll('[data-dot]').forEach(function(d,k){d.setAttribute('aria-current',k===i)});
+ c.querySelector('.l2-cap').textContent=sl[i].querySelector('figcaption').textContent;c.querySelector('.l2-pos').textContent=(i+1)+' de '+sl.length}
+q('.l2-car').forEach(function(c){setSlide(c,0);var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ c.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;var sl=c.querySelectorAll('.l2-sl'),n=sl.length,i=0;sl.forEach(function(s,k){if(!s.hidden)i=k});setSlide(c,(i+(dx<0?1:-1)+n)%n)},{passive:true})});
+var h=(location.hash||'').slice(1),cp=false;try{cp=localStorage.getItem('am_cuad')==='mi'&&localStorage.getItem('am_cuad_off')!=='1'}catch(_){}
+if(h==='resumenes'||h==='res'||/[?&]muestra=/.test(location.search)||cp)st.p='res';
+else if(h==='dosis')st.p='dosis';else if(h==='flash'||h==='flashcards')st.p='flash';
+else if(h==='una'||h==='planesFcm'){st.t='bancos';st.bank='una'}else if(h==='sub'||h==='subespecialidades'||h==='subesp'){st.t='bancos';st.bank='sub'}
+else if(h==='planes'||h==='precios'){st.t='precios'}
+else{var m=h.match(/^(inicio|bancos|precios|comprar|cuenta|ayuda)(?:-(conarem|una|sub|otros))?$/);if(m){st.t=m[1];if(m[2]){if(m[1]==='bancos')st.bank=m[2];else st.price=m[2]}}}
+render(false);
+}catch(e){try{console.error('lp2',e)}catch(_){}}})();
+</script>
 </body>
 </html>
