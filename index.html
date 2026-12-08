@@ -2015,8 +2015,8 @@ function srsPick(id,ok){
   S.srs[id]={i,pi,last:t,due:addDays(t,ok?srsDays(pi)[1]:1),ok};
 }
 function srsRate(id,r){const o=S.srs&&S.srs[id];if(!o||!o.ok)return;o.i=srsIdx(o.pi,true,r);o.due=addDays(o.last,srsDays(o.pi)[r]);persist()}
-function dueIds(){const t=todayKey();const inPool=new Set(pool().map(q=>q.id));
-  return Object.entries(S.srs||{}).filter(([id,o])=>inPool.has(id)&&o.due<=t&&o.last!==t).sort((a,b)=>a[1].due.localeCompare(b[1].due)||a[1].i-b[1].i).map(e=>e[0])}
+function dueIds(){const t=todayKey();
+  return Object.entries(S.srs||{}).filter(([id,o])=>BYID[id]&&o.due<=t&&o.last!==t).sort((a,b)=>a[1].due.localeCompare(b[1].due)||a[1].i-b[1].i).map(e=>e[0])}
 function fmtD(n){if(n===1)return'1 día';if(n<30)return n+' días';const m=Math.round(n/30);return m===1?'1 mes':m+' meses'}
 let pendRate={};
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>';
@@ -2094,7 +2094,7 @@ function stats(filter){
 }
 function header(){
   const s=stats();
-  document.getElementById('kDays').textContent=daysLeft();{const kb=document.getElementById('kBank');if(kb)kb.textContent=window.__FCM?'UNA':window.__SMI?'Sub MI':window.__SCG?'Sub Cirugía':window.__SPD?'Sub Pediatría':'CONAREM'}
+  document.getElementById('kDays').textContent=daysLeft();{const kb=document.getElementById('kBank');if(kb)kb.textContent=window.__FCM?'UNA':window.__SCG?'Sub Cirugía':window.__SPD?'Sub Pediatría':window.__SMI?'Sub MI':'CONAREM'}
   document.getElementById('kDone').textContent=s.done+'/'+s.total;
   document.getElementById('kAcc').textContent=s.done?Math.round(100*s.ok/s.done)+'%':'—';
 }
@@ -2697,7 +2697,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.08-v1';let nlog=0;
+const VER='2026.12.08-v2';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
