@@ -2714,7 +2714,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.08-v7';let nlog=0;
+const VER='2026.12.08-v8';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2823,8 +2823,14 @@ function payActive(key){try{const p=window.__PROF||{};const f={month:'access_unt
   if(!f||p.is_admin)return null;if(f==='access_until'&&p.trial_active)return null;const d=p[f];return d&&new Date(d)>new Date()?new Date(d):null}catch(_){return null}}
 async function payChoose(pl,force){const [key0,amtF]=PAYP[pl];const lbl=PAYLBL[pl]||pl;
   const act=!force&&payActive(key0);
-  if(act){const m=paySheet('<span class="bs-k">'+payEsc(lbl)+'</span><h3>Ya tenés este plan activo</h3><p class="bs-s">Tu acceso está activo hasta el <b>'+act.toLocaleDateString('es-PY',{day:'numeric',month:'long',year:'numeric'})+'</b>. No hace falta que lo vuelvas a comprar.</p><button type="button" class="btn buy big" id="payOk">Entendido</button><button type="button" class="pay-lnk" id="payAny">Quiero comprar igual (por ejemplo, para sumar tiempo)</button>');
-    $('payOk').onclick=()=>m.remove();$('payAny').onclick=()=>{m.remove();payChoose(pl,true)};return}
+  if(act){const fmt=d=>d.toLocaleDateString('es-PY',{day:'numeric',month:'long',year:'numeric'});
+    const fam=/^(month|full|two|year)$/.test(key0)?[['Mensual',()=>new Date(act.getTime()+30*864e5),'30 días más, desde tu vencimiento'],['Completo',()=>new Date('2027-03-06T23:59:00-03:00'),'hasta el examen CONAREM 2027'],['2 exámenes',()=>new Date('2028-03-31T23:59:00-03:00'),'hasta el examen CONAREM 2028']].concat(window.__NEWPLANS?[['Combo Anual',()=>new Date(Math.max(act.getTime(),Date.now())+365*864e5),'12 meses más']]:[])
+      :/^(fcm|fcombo)$/.test(key0)?[['FCM-UNA',()=>new Date('2027-02-28T23:59:00-03:00'),'hasta el examen UNA 2027']]:[];
+    const opts=fam.filter(o=>PAYP[o[0]]&&o[1]()>new Date(act.getTime()+864e5));
+    const m=paySheet('<span class="bs-k">'+payEsc(lbl)+'</span><h3>'+(opts.length?'Renovar o extender tu plan':'Ya tenés este plan activo')+'</h3><p class="bs-s">Tu acceso está activo hasta el <b>'+fmt(act)+'</b>.'+(opts.length?' Si querés que te dure más, elegí hasta cuándo:':' No hace falta que lo vuelvas a comprar.')+'</p>'+
+      opts.map((o,i)=>'<button type="button" class="pay-opt" data-ren="'+i+'"><span class="pay-oi">🔄</span><span><b>'+payEsc(PAYLBL[o[0]]||o[0])+' · '+gs(PAYP[o[0]][1]())+'</b><small>Válido '+payEsc(o[2])+'</small></span></button>').join('')+
+      '<button type="button" class="'+(opts.length?'pay-lnk':'btn buy big')+'" id="payOk">'+(opts.length?'Ahora no':'Entendido')+'</button>');
+    $('payOk').onclick=()=>m.remove();m.querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{m.remove();payChoose(opts[+b.dataset.ren][0],true)});return}
   const m=paySheet('<span class="bs-k">'+payEsc(lbl)+' · '+gs(amtF())+'</span><h3>¿Cómo querés comprar?</h3>'+
     '<button type="button" class="pay-opt" id="payApp"><span class="pay-oi">📲</span><span><b>En la app</b><small>Transferís al alias y subís el comprobante. Tu plan se activa solo apenas lo revisamos.</small></span></button>'+
     '<button type="button" class="pay-opt" id="payWa2"><span class="pay-oi">💬</span><span><b>Por WhatsApp</b><small>Te atendemos por chat y te pasamos los datos.</small></span></button>');
