@@ -1763,7 +1763,7 @@ body:has(.gate.lp:not(.auth)) #themeBtn,body:has(.gate.lp:not(.auth)) #fsBtn{dis
 <h2 class="l2-h2">Cómo registrarte y comprar</h2><p class="l2-sub">Primero te registrás gratis, después elegís tu plan. Todo sigue en la misma cuenta.</p>
 <h3 class="l2-h3" style="color:#4CC2B7">Registrarte (gratis)</h3>
 <div class="l2-st"><b class="l2-sn">1</b><span class="l2-stt"><b>Tocá «Crear cuenta gratis»</b><span>Está arriba a la derecha, o en la pestaña Mi cuenta.</span></span><a class="l2-b l2-ghost" href="#acceso" data-go="signup">Crear cuenta</a></div>
-<div class="l2-st"><b class="l2-sn">2</b><span class="l2-stt"><b>Poné tu correo y una contraseña</b><span>Usá un correo que revises: con ese correo te activamos el plan. La contraseña, de 6 caracteres o más.</span></span></div>
+<div class="l2-st"><b class="l2-sn">2</b><span class="l2-stt"><b>Poné tu correo y una contraseña</b><span>Usá un correo que revises: con ese correo te activamos el plan. La contraseña, de 8 caracteres o más.</span></span></div>
 <div class="l2-st"><b class="l2-sn">3</b><span class="l2-stt"><b>Empezá a practicar</b><span>Tocá «Empezar mis 50 preguntas gratis». Para volver a entrar, tocá «Ingresar» con el mismo correo.</span></span><a class="l2-b l2-ghost" href="#acceso" data-go="login">Ingresar</a></div>
 <h3 class="l2-h3" style="color:#F08A5D">Comprar tu plan</h3>
 <div class="l2-st"><b class="l2-sn">4</b><span class="l2-stt"><b>Elegí tu plan en Precios</b><span>CONAREM, UNA, Subespecialidades CONAREM, flashcards, resúmenes o Dosis.</span></span><button type="button" class="l2-b l2-ghost" data-l2t="precios">Ver precios</button></div>
@@ -1871,8 +1871,8 @@ body:has(.gate.lp:not(.auth)) #themeBtn,body:has(.gate.lp:not(.auth)) #fsBtn{dis
 
   <form class="card" id="fNewPass" hidden>
     <h2>Nueva contraseña</h2>
-    <p class="note">Elegí tu contraseña nueva (mínimo 6 caracteres). Con ella vas a entrar desde ahora.</p>
-    <label>Contraseña nueva<input id="newpass" type="password" minlength="6" required autocomplete="new-password"></label>
+    <p class="note">Elegí tu contraseña nueva (mínimo 8 caracteres). Con ella vas a entrar desde ahora.</p>
+    <label>Contraseña nueva<input id="newpass" type="password" minlength="8" required autocomplete="new-password"></label>
     <p class="msg" id="nMsg" role="status"></p>
     <div class="row" style="justify-content:flex-start"><button class="btn" type="submit">Guardar</button></div>
   </form>
@@ -2697,7 +2697,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.08-v2';let nlog=0;
+const VER='2026.12.08-v3';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -2894,6 +2894,7 @@ function askMail(email){const el=$('lMsg');$('bMain').hidden=true;const sg=mailS
   if(sg){$('mFix').onclick=()=>go(sg);$('mKeep').onclick=()=>go(email)}else{$('mOk').onclick=()=>go(email);$('mEdit').onclick=()=>{el.innerHTML='';el.className='msg';$('bMain').hidden=false;$('email').focus();$('email').select()}}}
 $('email').addEventListener('input',()=>{okMail=null;if($('lMsg').classList.contains('mchk')){$('lMsg').innerHTML='';$('lMsg').className='msg';$('bMain').hidden=false}});
 $('fLogin').onsubmit=async ev=>{ev.preventDefault();const email=$('email').value.trim(),pass=$('pass').value;
+  if(mode==='signup'&&pass.length<8){msg('lMsg','La contraseña tiene que tener al menos 8 caracteres.');try{$('pass').focus()}catch(_){}return}
   if(mode==='signup'&&okMail!==email){if(!$('fLogin').checkValidity()){$('fLogin').reportValidity();return}askMail(email);return}
   $('bMain').disabled=true;msg('lMsg','');
   try{
@@ -2939,7 +2940,7 @@ window.__nudge=function(S){try{window.__tbUpd&&window.__tbUpd()}catch(_){}if(!wi
 window.__amReady=function(){const AM=window.__AM;if(!window.__TRIAL||!AM||lsFlag('onb')||cuadPending()||document.getElementById('amModal'))return;if(Object.keys(AM.ans()).length||AM.st().simRun)return;lsFlag('onb','1');const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><div class="wel-e">🎯</div><span class="bs-k">Primer paso</span><h3>¿Cómo te iría hoy en la CONAREM?</h3><p class="bs-s">Hacé un <b>mini simulacro de 10 preguntas</b>: 2 de cada especialidad, 1 minuto por pregunta, como el examen. Al terminar ves cuántas acertaste y en qué puesto estarías.</p><button type="button" class="btn buy big" id="onbGo">Empezar mini simulacro</button><button type="button" class="btn try big" data-x>Ahora no, prefiero explorar</button>','lock');m.querySelector('#onbGo').onclick=()=>{m.remove();AM.go('sim');AM.simStart({src:'mix',size:10,sec:60,blk:false,mini:true})}};
 $('outCode').onclick=()=>logout();
 try{$('cuadGate').addEventListener('click',()=>{trk('pdf','gate');try{localStorage.removeItem('am_cuad')}catch(_){}})}catch(_){}
-$('fNewPass').onsubmit=async ev=>{ev.preventDefault();const {error}=await sb.auth.updateUser({password:$('newpass').value});if(error){msg('nMsg',tr(error));return}msg('nMsg','Contraseña actualizada. ¡Listo! Ya podés usarla para entrar.',true);window.__REC=false;try{history.replaceState(null,'',location.pathname)}catch(_){}setTimeout(()=>route(),900)};
+$('fNewPass').onsubmit=async ev=>{ev.preventDefault();if($('newpass').value.length<8){msg('nMsg','La contraseña tiene que tener al menos 8 caracteres.');return}const {error}=await sb.auth.updateUser({password:$('newpass').value});if(error){msg('nMsg',tr(error));return}msg('nMsg','Contraseña actualizada. ¡Listo! Ya podés usarla para entrar.',true);window.__REC=false;try{history.replaceState(null,'',location.pathname)}catch(_){}setTimeout(()=>route(),900)};
 
 // ---- Banco guardado en el dispositivo (IndexedDB): solo se descarga si hay cambios ----
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('arandumed',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -2994,8 +2995,8 @@ function annModal(p,tries){if(!p||p.is_admin)return;const _on=d=>d&&new Date(d)>
      +li('Aa','Letra a tu medida','Con el botón Aa de arriba elegís el tamaño de letra.')
      +'</ul><button type="button" class="btn buy big" data-x>¡Dale!</button>';
   const m=modal(html,'ann');const b=m.querySelector('#annBuy');if(b)b.onclick=openPlans;try{trk('ann',tr?'trial':'paid')}catch(_){}}
-function passModal(){const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><span class="bs-k">Mi cuenta</span><h3>Cambiar contraseña</h3><p class="bs-s">Elegí una contraseña nueva, de al menos 6 caracteres. Si te pusimos una temporal, reemplazala acá.</p><form id="cpF" style="display:flex;flex-direction:column;gap:10px;text-align:left"><label>Contraseña nueva<input id="cpA" type="password" minlength="6" required autocomplete="new-password"></label><label>Repetila<input id="cpB" type="password" minlength="6" required autocomplete="new-password"></label><p class="msg" id="cpM" role="status"></p><button class="btn buy big" type="submit">Guardar</button></form>');
-  m.querySelector('#cpF').onsubmit=async ev=>{ev.preventDefault();const a=$('cpA').value,b=$('cpB').value;if(a!==b){msg('cpM','Las dos contraseñas no coinciden.');return}
+function passModal(){const m=modal('<button type="button" class="bs-x" data-x aria-label="Cerrar">×</button><span class="bs-k">Mi cuenta</span><h3>Cambiar contraseña</h3><p class="bs-s">Elegí una contraseña nueva, de al menos 8 caracteres. Si te pusimos una temporal, reemplazala acá.</p><form id="cpF" style="display:flex;flex-direction:column;gap:10px;text-align:left"><label>Contraseña nueva<input id="cpA" type="password" minlength="8" required autocomplete="new-password"></label><label>Repetila<input id="cpB" type="password" minlength="8" required autocomplete="new-password"></label><p class="msg" id="cpM" role="status"></p><button class="btn buy big" type="submit">Guardar</button></form>');
+  m.querySelector('#cpF').onsubmit=async ev=>{ev.preventDefault();const a=$('cpA').value,b=$('cpB').value;if(a.length<8){msg('cpM','La contraseña tiene que tener al menos 8 caracteres.');return}if(a!==b){msg('cpM','Las dos contraseñas no coinciden.');return}
     const bt=ev.target.querySelector('button');bt.disabled=true;msg('cpM','');
     try{const {error}=await withTimeout(sb.auth.updateUser({password:a}),20000);if(error)throw error;msg('cpM','Listo: tu contraseña nueva ya quedó guardada.',true);setTimeout(()=>{if(m.isConnected)m.remove()},2200)}
     catch(e){msg('cpM',e&&e.message==='timeout'?'La conexión está lenta. Probá de nuevo.':(/different from the old/i.test((e&&e.message)||'')?'La contraseña nueva tiene que ser distinta de la actual.':tr(e)));bt.disabled=false}}}
@@ -3346,6 +3347,9 @@ else if(h==='planes'||h==='precios'){st.t='precios'}
 else{var m=h.match(/^(inicio|bancos|precios|comprar|cuenta|ayuda)(?:-(conarem|una|sub|otros))?$/);if(m){st.t=m[1];if(m[2]){if(m[1]==='bancos')st.bank=m[2];else st.price=m[2]}}}
 render(false);
 }catch(e){try{console.error('lp2',e)}catch(_){}}})();
+</script>
+<script>
+(function(){try{document.addEventListener('copy',function(e){try{var sel=window.getSelection&&window.getSelection();if(!sel||sel.isCollapsed)return;var app=document.getElementById('app');if(!app||app.hidden)return;var n=sel.anchorNode;if(!n||!app.contains(n.nodeType===1?n:n.parentNode))return;var t=String(sel);if(t.length<40)return;var em=((window.__PROF||{}).email)||'';e.clipboardData.setData('text/plain',t+'\n\n— Copiado de AranduMed'+(em?' por '+em:'')+' · uso personal, no compartir');e.preventDefault()}catch(_){}})}catch(_){}})();
 </script>
 </body>
 </html>

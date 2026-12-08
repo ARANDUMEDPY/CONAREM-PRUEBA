@@ -868,7 +868,7 @@ function renderUsers(){
         '<div class="agrp"><div class="agh">💳 Vendió algo</div><button class="btn cta sm" data-sellu="1" style="width:100%">Registrar venta →</button></div>'+
         '<div class="agrp"><div class="agh">🎁 Dar o extender acceso sin venta <span>(regalos o arreglos)</span></div><div class="xgrid">'+ext+'</div><div class="xgrid" style="margin-top:8px"><input type="date" data-adate style="min-width:0"><button class="btn gh sm" type="button" data-adgo="'+esc(p.email)+'">Acceso hasta esta fecha</button></div></div>'+
         '<div class="agrp"><div class="agh">🔑 Contraseña <span>(nadie puede verla: está cifrada)</span></div><p class="hint" data-authinfo>Cargando…</p><div class="xgrid"><button class="btn gh sm" data-rst="1">Enviar enlace para crear una nueva</button><button class="btn gh sm" data-rstmsg="1">Copiar aviso para WhatsApp</button></div>'+
-        '<div class="agh" style="margin-top:10px">¿No le llega el correo? Poné una contraseña temporal</div><div class="xgrid"><input data-tmp type="text" autocomplete="off" spellcheck="false" placeholder="Mínimo 6 caracteres" style="min-width:0"><button class="btn gh sm" data-tmpgo="1">Poner contraseña temporal</button></div><p class="hint" data-tmpm style="margin-top:6px">Le cierra las sesiones abiertas. Después la cambia en Cuenta → Cambiar contraseña.</p></div>'+
+        '<div class="agh" style="margin-top:10px">¿No le llega el correo? Poné una contraseña temporal</div><div class="xgrid"><input data-tmp type="text" autocomplete="off" spellcheck="false" placeholder="Mínimo 8 caracteres" style="min-width:0"><button class="btn gh sm" data-tmpgo="1">Poner contraseña temporal</button></div><p class="hint" data-tmpm style="margin-top:6px">Le cierra las sesiones abiertas. Después la cambia en Cuenta → Cambiar contraseña.</p></div>'+
         (on?'<div class="agrp dz"><div class="agh">⛔ Quitar acceso <span>(su progreso queda guardado)</span></div><div class="xgrid"><button class="btn dg sm" data-rev="1">Quitar acceso</button><button class="btn dg sm" data-rev="dispositivos">Por más de 2 dispositivos</button></div></div>':'')+
         '</div>'})())+'</div></td>';
     tr.after(det);
@@ -880,7 +880,7 @@ function renderUsers(){
     const tmpMsg=pw=>'¡Hola! Te escribimos de AranduMed 😊\n\nTe pusimos una contraseña temporal para que puedas entrar:\n\nCorreo: '+p.email+'\nContraseña: '+pw+'\n\nApenas entres, cambiala por una tuya en Cuenta → Cambiar contraseña. Tu progreso sigue guardado.';
     const tmpIn=det.querySelector('[data-tmp]');if(tmpIn){tmpIn.onclick=e=>e.stopPropagation();tmpIn.value='Arandu'+(1000+Math.floor(Math.random()*9000))}
     det.querySelectorAll('[data-tmpgo]').forEach(b=>b.onclick=e=>{e.stopPropagation();const pw=(tmpIn.value||'').trim();const m=det.querySelector('[data-tmpm]');
-      if(pw.length<6){m.textContent='La contraseña tiene que tener al menos 6 caracteres.';return}
+      if(pw.length<8){m.textContent='La contraseña tiene que tener al menos 8 caracteres.';return}
       twice(b,'¿Cambiar la contraseña de '+p.email+'? Tocá de nuevo',async()=>{b.disabled=true;const {error}=await sb.rpc('admin_temp_password',{p_id:p.id,p_pass:pw});b.disabled=false;
         if(error){m.textContent='No se pudo: '+error.message;return}
         await copy(tmpMsg(pw));
