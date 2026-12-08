@@ -2066,7 +2066,7 @@ function migrateSrs(){if(!S.srs)S.srs={};const t=todayKey();
     if(!a.ok)S.srs[id]={i:0,pi:-1,last:d,due:addDays(t,h%5),ok:false,m:1};
     else{let due=addDays(d,14+h%7);if(due<t)due=addDays(t,1+h%14);S.srs[id]={i:3,pi:-1,last:d,due,ok:true,m:1}}}
 }
-function fixToday(){if(S.today&&S.today.date===todayKey()&&!S.today.rev){const have=new Set(S.today.ids);const rev=dueIds().filter(id=>!have.has(id)).slice(0,REV_MAX);S.today.rev=rev;S.today.ids=rev.concat(S.today.ids);persist()}}
+function fixToday(){if(!S.today||S.today.date!==todayKey()||!S.today.ids)return;const rv=S.today.rev||[];const room=REV_MAX-rv.length;if(room<=0)return;const have=new Set(S.today.ids);const add=dueIds().filter(id=>!have.has(id)).slice(0,room);if(!add.length){if(!S.today.rev){S.today.rev=[];persist()}return}S.today.rev=rv.concat(add);S.today.ids=add.concat(S.today.ids);cur=firstOpen();persist()}
 function isRev(id){return !!(S.today&&S.today.rev&&S.today.rev.includes(id))}
 function firstOpen(){const ids=S.today?S.today.ids:[];const i=ids.findIndex(id=>!S.ans[id]||S.ans[id].d!==S.today.date);return i<0?ids.length:i}
 function addMore(){
@@ -2697,7 +2697,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.07-v3';let nlog=0;
+const VER='2026.12.08-v1';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
