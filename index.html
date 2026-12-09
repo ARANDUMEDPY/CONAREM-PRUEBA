@@ -1681,6 +1681,39 @@ body:has(.gate.lp:not(.auth)) #themeBtn,body:has(.gate.lp:not(.auth)) #fsBtn{dis
  .l2-resw{padding:0 10px 30px}
 }
 @media (max-width:380px){.l2-top .l2-b{padding:8px 10px;font-size:13px}.l2-logo{font-size:19px}}
+/* ajustes 2026-12-08: cápsulas completas en la compu, carrusel más chico y con animación */
+.l2-prods{max-width:none;width:100%}
+@media (min-width:641px){
+ .l2-prods button{flex-direction:row;gap:10px;padding:11px 8px;font-size:15px}
+ .l2-prods button:hover:not([aria-pressed=true]){background:rgba(255,255,255,.04);color:#E6EAEC}
+}
+.l2-prods button{transition:background .2s,color .2s,box-shadow .2s}
+.l2-stage{position:relative;width:100%;max-width:820px;height:min(64vh,620px);overflow:hidden;touch-action:pan-y}
+.l2-stage .l2-sl{position:absolute;inset:0;margin:0;padding:6px 10px 22px;max-width:none;display:flex;align-items:center;justify-content:center;will-change:transform,opacity}
+.l2-stage .l2-sl img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.l2-sl.in-r{animation:l2InR .38s cubic-bezier(.22,.8,.3,1) both}
+.l2-sl.in-l{animation:l2InL .38s cubic-bezier(.22,.8,.3,1) both}
+.l2-sl.out-l{animation:l2OutL .38s cubic-bezier(.4,0,.6,1) both}
+.l2-sl.out-r{animation:l2OutR .38s cubic-bezier(.4,0,.6,1) both}
+@keyframes l2InR{from{opacity:0;transform:translateX(16%) scale(.97)}to{opacity:1;transform:none}}
+@keyframes l2InL{from{opacity:0;transform:translateX(-16%) scale(.97)}to{opacity:1;transform:none}}
+@keyframes l2OutL{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-16%) scale(.97)}}
+@keyframes l2OutR{from{opacity:1;transform:none}to{opacity:0;transform:translateX(16%) scale(.97)}}
+.l2-ar{width:42px;height:42px;background:rgba(18,19,22,.7);transition:background .2s,transform .15s}
+.l2-ar:hover{background:#2A2C32}.l2-ar:active{transform:scale(.92)}
+.l2-dots button{transition:width .3s,background .3s}
+@media (max-width:640px){
+ .l2-logo{font-size:19px}
+ .l2-top .l2-b{padding:8px 11px;font-size:13px;white-space:nowrap}
+ .l2-prods{border-radius:14px}
+ .l2-prods button{font-size:12px;padding:6px 2px;gap:2px}
+ .l2-prods svg{width:18px;height:18px}
+ .l2-stage{height:46vh;max-height:400px;min-height:280px}
+ .l2-stage .l2-sl img{border-radius:12px}
+ .l2-ar{width:38px;height:38px}
+ .l2-cap{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.l2-sl.in-r,.l2-sl.in-l,.l2-sl.out-l,.l2-sl.out-r{animation:none}}
 </style>
 </head>
 <body>
@@ -2714,7 +2747,7 @@ setSync('Progreso guardado en este dispositivo.');
 const $=id=>document.getElementById(id);
 const C=window.CONFIG||{};
 // ---------- Registro de errores (para diagnosticar cuelgues en celulares) ----------
-const VER='2026.12.08-v8';let nlog=0;
+const VER='2026.12.08-v9';let nlog=0;
 function tok(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.access_token}catch(e){return null}}
 function clog(kind,msg){try{if(!C.SUPABASE_URL||nlog++>25)return;const t=tok();
   fetch(C.SUPABASE_URL+'/rest/v1/client_logs',{method:'POST',keepalive:true,headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||C.SUPABASE_ANON_KEY),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -3423,8 +3456,8 @@ function render(scroll){
  try{if(window.trk)trk('lp',st.p+':'+st.t)}catch(_){}
 }
 R.addEventListener('click',function(e){var b=e.target.closest('[data-l2p],[data-l2t],[data-l2bank],[data-l2price],[data-car],[data-dot]');if(!b||!R.contains(b))return;
- if(b.hasAttribute('data-car')||b.hasAttribute('data-dot')){var c=b.closest('.l2-car');var sl=c.querySelectorAll('.l2-sl'),n=sl.length,i=0;sl.forEach(function(s,k){if(!s.hidden)i=k});
-  i=b.hasAttribute('data-dot')?+b.getAttribute('data-dot'):(i+ +b.getAttribute('data-car')+n)%n;setSlide(c,i);return}
+ if(b.hasAttribute('data-car')||b.hasAttribute('data-dot')){var c=b.closest('.l2-car');var n=c.querySelectorAll('.l2-sl').length,i=c._i||0,d;
+  if(b.hasAttribute('data-dot')){d=+b.getAttribute('data-dot');setSlide(c,d,d>i?1:-1)}else{d=+b.getAttribute('data-car');setSlide(c,(i+d+n)%n,d)}return}
  e.preventDefault();var sc=false;
  if(b.hasAttribute('data-l2p')){st.p=b.getAttribute('data-l2p');if(st.p==='banco'&&!b.hasAttribute('data-l2t'))st.t=st.t||'inicio';sc=true}
  if(b.hasAttribute('data-l2t')){st.p='banco';st.t=b.getAttribute('data-l2t');sc=true}
@@ -3432,11 +3465,20 @@ R.addEventListener('click',function(e){var b=e.target.closest('[data-l2p],[data-
  if(b.hasAttribute('data-l2price')){st.price=b.getAttribute('data-l2price')}
  if(b.hasAttribute('data-l2t')&&b.getAttribute('data-l2t')==='precios'&&!b.hasAttribute('data-l2price')&&b.closest('[data-pane="banco:bancos"]'))st.price=st.bank;
  render(sc&&!b.closest('.l2-pills'))});
-function setSlide(c,i){var sl=c.querySelectorAll('.l2-sl');sl.forEach(function(s,k){s.hidden=k!==i});
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){}
+function setSlide(c,i,dir){var sl=c.querySelectorAll('.l2-sl'),cur=c._i;
+ if(cur==null||cur===i||RM||!dir){sl.forEach(function(s,k){s.hidden=k!==i;s.className='l2-sl'})}
+ else{var A=sl[cur],B=sl[i];sl.forEach(function(s,k){if(k!==cur&&k!==i){s.hidden=true;s.className='l2-sl'}});
+  B.hidden=false;B.className='l2-sl '+(dir>0?'in-r':'in-l');A.hidden=false;A.className='l2-sl '+(dir>0?'out-l':'out-r');
+  clearTimeout(c._t);c._t=setTimeout(function(){A.hidden=true;A.className='l2-sl';B.className='l2-sl'},400)}
+ c._i=i;
+ var nx=sl[(i+1)%sl.length].querySelector('img');if(nx&&nx.loading==='lazy')nx.loading='eager';
  c.querySelectorAll('[data-dot]').forEach(function(d,k){d.setAttribute('aria-current',k===i)});
  c.querySelector('.l2-cap').textContent=sl[i].querySelector('figcaption').textContent;c.querySelector('.l2-pos').textContent=(i+1)+' de '+sl.length}
-q('.l2-car').forEach(function(c){setSlide(c,0);var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
- c.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;var sl=c.querySelectorAll('.l2-sl'),n=sl.length,i=0;sl.forEach(function(s,k){if(!s.hidden)i=k});setSlide(c,(i+(dx<0?1:-1)+n)%n)},{passive:true})});
+q('.l2-car').forEach(function(c){var f=c.querySelectorAll(':scope>.l2-sl');if(f.length){var st2=document.createElement('div');st2.className='l2-stage';c.insertBefore(st2,f[0]);f.forEach(function(x){st2.appendChild(x)})}
+ setSlide(c,0);var x0=null,y0=0;var sg=c.querySelector('.l2-stage')||c;
+ sg.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ sg.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<40||Math.abs(dy)>Math.abs(dx))return;var n=c.querySelectorAll('.l2-sl').length,i=c._i||0,d=dx<0?1:-1;setSlide(c,(i+d+n)%n,d)},{passive:true})});
 var h=(location.hash||'').slice(1),cp=false;try{cp=localStorage.getItem('am_cuad')==='mi'&&localStorage.getItem('am_cuad_off')!=='1'}catch(_){}
 if(h==='resumenes'||h==='res'||/[?&]muestra=/.test(location.search)||cp)st.p='res';
 else if(h==='dosis')st.p='dosis';else if(h==='flash'||h==='flashcards')st.p='flash';
