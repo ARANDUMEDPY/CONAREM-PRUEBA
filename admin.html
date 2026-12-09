@@ -510,6 +510,12 @@ tr.ugh td{background:var(--surface2);font-size:.88rem;padding:10px 12px!importan
   </div>
   <div class="card"><div class="ahead"><h2>🔔 Recordatorios activados</h2></div><div id="pushStats"></div></div>
   <div class="card"><div class="ahead"><h2>⚔️ Duelos con amigos</h2></div><div id="duelStats"></div><p class="hint">Los más jugados primero. Cada duelo son 10 preguntas iguales para todos sus jugadores.</p></div>
+  <div class="card">
+    <div class="ahead"><h2>🔄 Forzar actualización</h2></div>
+    <p class="hint">Hacé que todos carguen la versión nueva de la app. A quien la tenga abierta le aparece «Hay una nueva versión de AranduMed» y se recarga en menos de 1 minuto; a quien esté en un simulacro se le aplica al entregarlo. Usalo unos 10 minutos después de publicar los cambios.</p>
+    <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="frOut"> También cerrar la sesión de todos (tienen que volver a ingresar con su correo y contraseña)</label>
+    <div class="row" style="gap:8px;align-items:center"><button class="btn cta" type="button" id="frGo">Forzar actualización</button><span class="hint" id="frLast"></span></div>
+  </div>
 </section>
 </main>
 </div>
@@ -547,7 +553,7 @@ function twice(b,lab,fn){if(!b.dataset.ok){b.dataset.ok=1;const o=b.textContent;
 
 /* ---------- Tabs ---------- */
 let TAB='res';
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+TAB));if(TAB==='qs')loadQs();if(TAB==='codes')loadCodes();if(TAB==='push')loadPush();window.scrollTo({top:0})});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+TAB));if(TAB==='qs')loadQs();if(TAB==='codes')loadCodes();if(TAB==='push'){loadPush();frLoad()}window.scrollTo({top:0})});
 
 // ---------- Resúmenes en PDF (se venden desde «Registrar venta») ----------
 const RPRICE={n:100000,bf:75000,tres:240000,tresbf:180000,pack:490000,packbf:390000,combo:650000,combobf:550000,until:'2026-12-01T00:00:00-03:00'};
@@ -1335,6 +1341,10 @@ $('puRef').onclick=loadPush;
 sb.auth.onAuthStateChange(()=>{});
 init();
 })();
+
+// ---------- Forzar actualización ----------
+async function frLoad(){try{const {data}=await sb.from('admin_kv').select('v').eq('k','force').maybeSingle();const f=data&&data.v;$('frLast').textContent=f&&f.at?'Última vez: '+new Date(+f.at).toLocaleString('es-PY',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+(f.logout?' · con cierre de sesión':''):'Todavía no se usó.'}catch(_){}}
+$('frGo').onclick=()=>twice($('frGo'),'¿Seguro? Tocá de nuevo para confirmar',async()=>{const out=$('frOut').checked;$('frGo').textContent='Forzar actualización';const {error}=await sb.from('admin_kv').upsert({k:'force',v:{at:Date.now(),logout:out},updated_at:new Date().toISOString()});if(error){toast('No se pudo: '+error.message,false);return}toast(out?'Listo: se actualiza y se cierra la sesión de todos':'Listo: todos cargan la versión nueva');$('frOut').checked=false;frLoad()});
 </script>
 </body>
 </html>
