@@ -941,16 +941,18 @@ async function loadDevBox(el,email){if(!el)return;const {data,error}=await sb.rp
   h+='<b>Tipos de equipo</b> (límite 2): '+(eq.length?eq.map(e=>esc(e.label)+(e.model?' · <b>'+esc(e.model)+'</b>':'')+' <span style="opacity:.7">(desde '+fdt(e.first)+')</span>').join('<br>'):'<span style="opacity:.7">se registran desde el próximo ingreso</span>');
   h+='<br><br><b>Abierto ahora en:</b> '+((data.abierto||[]).map(e=>esc(e.label)+(e.model?' · '+esc(e.model):'')+' <span style="opacity:.7">(últ. '+fdt(e.last)+')</span>').join(', ')||'—');
   h+='<br><b>Cambios de equipo:</b> '+(data.kicks||0)+' en total · '+ch.length+' con el otro equipo en uso (30 días)'+(ch.length?': '+ch.slice(0,8).map(fdt).join(', '):'');
-  const blk=data.bloqueado_hasta&&new Date(data.bloqueado_hasta)>new Date();
-  if(blk)h+='<br><b style="color:#FF8A8F">🔒 Bloqueada hasta '+fdt(data.bloqueado_hasta)+'</b>';
+  const pf=P.find(x=>(x.email||'').toLowerCase()===String(email).toLowerCase());const rev=pf&&pf.revoked_reason==='dispositivos';
+  const blk=data.bloqueado_hasta&&new Date(data.bloqueado_hasta)>new Date()||rev;
+  if(rev)h+='<br><b style="color:#FF8A8F">🔒 Acceso cortado por usar más de 2 tipos de equipo</b>';
+  else if(blk)h+='<br><b style="color:#FF8A8F">🔒 Bloqueada hasta '+fdt(data.bloqueado_hasta)+'</b>';
   if(blk||(data.kicks||0)>0||eq.length>2)h+='<br><button class="btn cta sm" data-unb="1" style="margin-top:8px">'+(blk?'🔓 Desbloquear cuenta':'Reiniciar equipos')+'</button><div class="hint" data-unbm style="margin-top:4px"></div>';
   if(nav.length){const seen={};const rows=[];nav.forEach(n=>{const i=uaInfo(n.ua);const k=i.m+'|'+i.app+'|'+i.tipo;if(seen[k]){seen[k].first=seen[k].first<n.first?seen[k].first:n.first;seen[k].last=seen[k].last>n.last?seen[k].last:n.last;return}seen[k]=Object.assign({},i,{first:n.first,last:n.last});rows.push(seen[k])});
     h+='<br><br><b>Equipos detectados</b> <span style="opacity:.7">(por el navegador)</span>:<br>'+rows.map(r=>(r.tipo==='celular'?'📱 ':r.tipo==='tablet'?'📟 ':'💻 ')+'<b>'+esc(r.m)+'</b> · '+esc(r.app)+' <span style="opacity:.7">('+fdt(r.first)+' → '+fdt(r.last)+')</span>').join('<br>')}
   el.innerHTML=h;
-  const ub=el.querySelector('[data-unb]');if(ub)ub.onclick=e=>{e.stopPropagation();twice(ub,'¿Seguro? Tocá de nuevo',async()=>{ub.disabled=true;const {error}=await sb.rpc('admin_unblock',{p_email:email});const m=el.querySelector('[data-unbm]');
+  const ub=el.querySelector('[data-unb]');if(ub)ub.onclick=e=>{e.stopPropagation();twice(ub,'¿Seguro? Tocá de nuevo',async()=>{ub.disabled=true;const {data:ud,error}=await sb.rpc('admin_unblock',{p_email:email});const m=el.querySelector('[data-unbm]');
     if(error){ub.disabled=false;m.textContent='Error: '+error.message;return}
-    m.textContent='Listo: cuenta desbloqueada y equipos reiniciados. Ya puede ingresar.';m.style.color='#4CC2B7';
-    const p=P.find(x=>x.email===email);if(p)p.blocked_until=null;setTimeout(()=>loadDevBox(el,email),1200)})}}
+    const ru=ud&&ud.restaurado_hasta;m.textContent='Listo: cuenta desbloqueada y equipos reiniciados'+(ru?', acceso devuelto hasta el '+fd(ru):'')+'. Ya puede ingresar.';m.style.color='#4CC2B7';
+    const p=P.find(x=>x.email===email);if(p){p.blocked_until=null;if(p.revoked_reason==='dispositivos')p.revoked_reason=null;if(ru)p.access_until=ru}renderUsers();setTimeout(()=>{loadAll();loadDevBox(el,email)},1200)})}}
 $('uQ').addEventListener('input',e=>{UQ=e.target.value.trim().toLowerCase();renderUsers()});
 $('uRef').onclick=loadAll;
 $('uCsv').onclick=()=>{const H=['correo','planes_comprados','estado','alta','acceso_hasta','preguntas_7d','preguntas_total','aciertos_%','minutos_total','simulacros','ultima_actividad'];
