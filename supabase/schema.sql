@@ -227,3 +227,7 @@ grant execute on function public.admin_sell_smi(text,text,timestamptz,integer,te
 -- admin_sell_spd (solo authenticated + is_admin); access_codes_bank_chk incluye 'SPD';
 -- redeem_code_v2 con rama SPD; admin_bank_stats suma progress_spd.
 -- Precio aprobado: Gs 450.000. Mientras nadie tenga spd_until, solo el admin lo ve.
+
+-- 2026-12-12 · admin_unblock(p_email) devuelve jsonb {restaurado_hasta, era}
+-- Quita el bloqueo de 12 h y también el corte por 3.er tipo de equipo (revoked_reason='dispositivos'):
+-- borra devices/device_seen/device_switches, device_kicks=0 y devuelve access_until hasta la última venta CONAREM vigente.
