@@ -20,7 +20,7 @@ button:disabled{opacity:.4;cursor:default}
 <body>
 <div class="box">
   <h1>Cargar mazos de flashcards</h1>
-  <p>Solo para administradores. Entrá primero con tu cuenta en la app y después volvé a esta página. Elegí el archivo de tarjetas (.json) y tocá «Cargar».</p>
+  <p>Solo para administradores. Entrá primero con tu cuenta en la app y después volvé a esta página. Elegí el archivo de tarjetas (.json) y tocá «Cargar». Si todas las tarjetas del archivo son de un mismo mazo, solo se reemplaza ese mazo; si no, se reemplaza la sección entera.</p>
   <label for="f" id="fl">Elegir archivo de tarjetas</label>
   <input type="file" id="f" accept=".json,application/json">
   <button type="button" id="go" disabled>Cargar</button>
@@ -52,12 +52,16 @@ $('go').onclick=async()=>{
   const {data:adm}=await sb.rpc('is_admin');
   if(!adm){log('Esta cuenta no es de administrador.');$('go').disabled=false;return}
   const banks=[...new Set(cards.map(c=>c.b))];
+  const mzs=[...new Set(cards.map(c=>c.mz||''))];
+  const scoped=mzs.length===1&&mzs[0];
   for(const b of banks){
-    const {error}=await sb.from('flashcards').delete().eq('bank',b);
+    let del=sb.from('flashcards').delete().eq('bank',b);
+    if(scoped)del=del.eq('data->>mz',mzs[0]);
+    const {error}=await del;
     if(error){log('Error al limpiar '+b+': '+error.message);$('go').disabled=false;return}
-    log('Sección '+b+' vaciada.');
+    log(scoped?'Mazo '+mzs[0]+' de la sección '+b+' vaciado (el resto de la sección queda igual).':'Sección '+b+' vaciada.');
   }
-  const rows=cards.map((c,i)=>({id:c.id,bank:c.b,ord:i+1,data:c}));
+  const rows=cards.map((c,i)=>({id:c.id,bank:c.b,ord:Number.isFinite(c.o)?c.o:i+1,data:c}));
   for(let i=0;i<rows.length;i+=400){
     const {error}=await sb.from('flashcards').upsert(rows.slice(i,i+400));
     if(error){log('Error en el lote '+(i/400+1)+': '+error.message);$('go').disabled=false;return}
