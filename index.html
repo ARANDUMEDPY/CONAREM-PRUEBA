@@ -1716,6 +1716,18 @@ body:has(.gate.lp:not(.auth)) #themeBtn,body:has(.gate.lp:not(.auth)) #fsBtn{dis
  .l2-cap{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.l2-sl.in-r,.l2-sl.in-l,.l2-sl.out-l,.l2-sl.out-r{animation:none}}
+
+/* comentarios con formato nuevo */
+.rb-p,.rb-h,.rb-li{display:block}
+.rb-p{margin:0 0 .45em}
+.rb-h{font-size:.74em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.55em 0 .2em}
+.rb-li{position:relative;padding-left:1.05em;margin:0 0 .25em}
+.rb-li::before{content:"•";position:absolute;left:.2em;opacity:.65}
+.rb-p:last-child,.rb-li:last-child{margin-bottom:0}
+b.bx{font-weight:800;color:var(--fg)}
+.klist.rbk{gap:6px;line-height:1.5;font-size:.9rem}
+.klist.rbk li{text-align:left}
+.ktip.rbt{font-size:.9rem;line-height:1.5}
 </style>
 </head>
 <body>
@@ -2158,11 +2170,16 @@ function keyPart(s){const ci=topColon(s);let lab='',body=s;if(ci>0&&ci<=60){lab=
   if(items.length>=2)return L+'<ul class="ksub">'+items.map(x=>'<li>'+rich(x.replace(/\.$/,''))+'</li>').join('')+'</ul>';
   return L+rich(body)}
 function ktype(t){t=t.toLowerCase();if(/\b(ojo|trampa|no confund|nunca|contraindic|evitar|no se |no están|no está|no indicad|no sirve)/.test(t))return'w';if(/(tratamiento|se trata|tratar|\bdosis\b|primera línea|de elección|indicar|cirugía|drenaje|antibiótic|colecistectom|cpre|restricción|tolvaptán|reponer|administrar)/.test(t))return't';if(/(diagnóstico|se confirma|confirmar|estudio|criterio|prueba|imagen|laboratorio|sospechar|patrón|clasific|causas?|orina|sodio urinario)/.test(t))return'd';return'p'}
-function keyFmt(k){const ss=sentences(k);if(ss.length===1){const one=keyPart(ss[0]);return one.indexOf('<ul')>=0?'<div class="kp">'+one+'</div>':'<p>'+one+'</p>'}
+function keyFmt(k){if(isRB(k)){const ls=k.split('\n').map(l=>l.trim()).filter(Boolean);return '<ul class="klist kt rbk">'+ls.map(l=>'<li class="kp">'+rbInline(l.replace(/^- /,''))+'</li>').join('')+'</ul>'}const ss=sentences(k);if(ss.length===1){const one=keyPart(ss[0]);return one.indexOf('<ul')>=0?'<div class="kp">'+one+'</div>':'<p>'+one+'</p>'}
   return '<ul class="klist kt">'+ss.map(s=>'<li class="k'+ktype(s)+'">'+keyPart(s)+'</li>').join('')+'</ul>'}
 const HLRX=/((?:más|menos|mayor(?:es)?|menor(?:es)?)\s+(?:de|del|que)\s+)?(?:(?:&lt;|&gt;|≤|≥)\s?)?\d+(?:[.,]\d+)?(?:\s?[–-]\s?\d+(?:[.,]\d+)?)?\s?(?:%|mg\/dL|mmol\/L|mEq\/L|mOsm\/kg|mmHg|mL\/kg|mL|U\/L|µg|mg|kg|g\b|cm|mm|h\b|horas|días|semanas|meses|años|min\b|minutos)|\d\.º\s(?:trimestre|generación)/g;
 function hl(h){return h.split(/(<[^>]+>)/).map(t=>t.startsWith('<')?t:t.replace(HLRX,m=>'<b class="hl">'+m+'</b>')).join('')}
 function rich(s){return hl(rich0(s))}
+/* Formato nuevo de comentarios: **negrita**, párrafos por salto de línea, "- " viñetas, "## " subtítulo. Sin color en la negrita. */
+function isRB(s){return typeof s==='string'&&(s.indexOf('**')>=0||s.indexOf('\n')>=0)}
+function rbInline(s){return rich0(s).replace(/\*\*(.+?)\*\*/g,'<b class="bx">$1</b>')}
+function rb(s){if(!isRB(s))return rich(s);return s.split('\n').map(l=>{l=l.trim();if(!l)return'';if(l.startsWith('## '))return'<span class="rb-h">'+rbInline(l.slice(3))+'</span>';if(l.startsWith('- '))return'<span class="rb-li">'+rbInline(l.slice(2))+'</span>';return'<span class="rb-p">'+rbInline(l)+'</span>'}).join('')}
+function tipFmt(t){if(!t)return'';const m=/^(Cómo pregunta la CONAREM:)\s*(.*)$/s.exec(t);if(m)return'<p class="ktip rbt"><b class="bx">'+m[1]+'</b> '+rbInline(m[2])+'</p>';return'<p class="ktip">🧠 '+rich(t)+'</p>'}
 function rich0(s){if(!s)return'';const h=esc(s);return h.replace(GRX,(m,pre,k,off)=>{if(k==='IV'&&ROMAN_CTX.test(h.slice(Math.max(0,off-16),off+pre.length)))return m;return pre+'<abbr class="ab" tabindex="0" data-k="'+k+'" title="'+esc(GL[k])+'">'+k+'</abbr>'})}
 const TIP=document.getElementById('tip');
 function showTip(el){const k=el.dataset.k;TIP.innerHTML='<b>'+esc(k)+'</b> · '+esc(GL[k]||'');TIP.hidden=false;tipAt=Date.now();const r=el.getBoundingClientRect();const w=TIP.offsetWidth;let x=r.left+window.scrollX;x=Math.min(x,window.scrollX+document.documentElement.clientWidth-w-16);x=Math.max(16+window.scrollX,x);TIP.style.left=x+'px';TIP.style.top=(r.bottom+window.scrollY+6)+'px'}
@@ -2184,7 +2201,7 @@ function qCard(q,chosen,onPick,idx,total,tag){
   h+='</div><p class="stem">'+rich(q.q)+'</p>'+(q.img?'<figure class="qfig"><img src="'+esc(q.img)+'" alt="'+esc(q.imgAlt||'Imagen de la pregunta')+'" loading="lazy"></figure>':'')+(answered?'<div class="verd '+(chosen===q.a?'ok':'bad')+'">'+(chosen===q.a?'✓ Correcto':'✗ Incorrecto · la respuesta es '+L[q.a])+'</div>':'')+'<div class="opts'+(answered&&chosen===q.a&&!onPick&&!q.w?' okc':'')+(answered?' ansd':'')+'">';
   q.o.forEach((o,i)=>{
     let cls='opt';if(answered){if(i===q.a)cls+=' right';else if(i===chosen)cls+=' wrong'}
-    const ox=!answered?'':i===q.a?(q.x||q.e?'<span class="ox">'+rich(q.x||q.e)+'</span>':''):(q.w&&q.w[i]?'<span class="ox">'+rich(q.w[i])+'</span>':'');
+    const ox=!answered?'':i===q.a?(q.x||q.e?'<span class="ox">'+rb(q.x||q.e)+'</span>':''):(q.w&&q.w[i]?'<span class="ox">'+rb(q.w[i])+'</span>':'');
     const ost=!answered?'':i===q.a?'<span class="ost ok">✓ Respuesta correcta</span>':i===chosen?'<span class="ost bad">✕ Tu respuesta</span>':'';
     h+='<button class="'+cls+'" data-i="'+i+'"'+(answered?' disabled':'')+'><span class="l">'+L[i]+'</span><span class="ot">'+ost+'<span class="otx">'+rich(o)+'</span>'+ox+'</span></button>';
   });
@@ -2196,7 +2213,7 @@ function qCard(q,chosen,onPick,idx,total,tag){
       if(q.r)h+='<p class="krule">'+rich(q.r)+'</p>';
       if(q.k)h+=keyFmt(q.k);
       if(q.tb)h+='<div class="ktb"><table><tr>'+q.tb.h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+q.tb.r.map(r=>'<tr>'+r.map(x=>'<td>'+rich(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
-      if(q.tip)h+='<p class="ktip">🧠 '+rich(q.tip)+'</p>';
+      if(q.tip)h+=tipFmt(q.tip);
       h+='</div>';
     }
     if(q.f)h+='<p class="src">Fuente: '+rich(q.f)+'</p>';
@@ -2251,7 +2268,7 @@ function mcItems(){const sv=S.saved||{};const ids=new Set(Object.keys(sv).filter
 function mcList(){const all=mcItems();const sv=S.saved||{};const list=all.filter(q=>mcArea==='ALL'||q.area===mcArea);const shown=mcMore?list:list.slice(0,12);
   let h='<div class="mc-f">'+[['ALL','Todas']].concat(AREAS.filter(([a])=>all.some(q=>q.area===a))).map(([a,n])=>'<button type="button" class="chipb'+(mcArea===a?' on':'')+'" data-mca="'+a+'">'+n+' <small>'+(a==='ALL'?all.length:all.filter(q=>q.area===a).length)+'</small></button>').join('')+'</div>';
   if(!list.length)return h+'<p class="note" style="margin:0">Todavía no hay nada acá. Tocá <b>☆ Guardar</b> en el recuadro «Para recordar» de cualquier pregunta; las que falles se suman solas.</p>';
-  h+='<div class="mc-l">'+shown.map(q=>{const w=S.ans[q.id]&&!S.ans[q.id].ok;return '<details class="mc-i"><summary><span class="mc-m"><span class="chip '+q.area+'">'+ANAME[q.area]+'</span>'+(q.t&&q.t!==ANAME[q.area]?'<span class="tagt">'+esc(q.t)+'</span>':'')+(sv[q.id]?'<span class="mc-s">★</span>':'')+(w?'<span class="mc-w">fallada</span>':'')+'</span><span class="mc-r">'+(q.r?rich(q.r):q.k?rich(sentences(q.k)[0]||q.k):esc((q.q||'').slice(0,120))+'…')+'</span></summary><div class="mc-b">'+(q.k?keyFmt(q.k):'')+(q.tip?'<p class="ktip">🧠 '+rich(q.tip)+'</p>':'')+'<button type="button" class="ksave'+(sv[q.id]?' on':'')+'" data-save="'+esc(q.id)+'">'+(sv[q.id]?'★ Quitar de guardados':'☆ Guardar')+'</button></div></details>'}).join('')+'</div>';
+  h+='<div class="mc-l">'+shown.map(q=>{const w=S.ans[q.id]&&!S.ans[q.id].ok;return '<details class="mc-i"><summary><span class="mc-m"><span class="chip '+q.area+'">'+ANAME[q.area]+'</span>'+(q.t&&q.t!==ANAME[q.area]?'<span class="tagt">'+esc(q.t)+'</span>':'')+(sv[q.id]?'<span class="mc-s">★</span>':'')+(w?'<span class="mc-w">fallada</span>':'')+'</span><span class="mc-r">'+(q.r?rich(q.r):q.k?rich(sentences(q.k)[0]||q.k):esc((q.q||'').slice(0,120))+'…')+'</span></summary><div class="mc-b">'+(q.k?keyFmt(q.k):'')+(q.tip?tipFmt(q.tip):'')+'<button type="button" class="ksave'+(sv[q.id]?' on':'')+'" data-save="'+esc(q.id)+'">'+(sv[q.id]?'★ Quitar de guardados':'☆ Guardar')+'</button></div></details>'}).join('')+'</div>';
   if(list.length>shown.length)h+='<button type="button" class="btn ghost" id="mcMore" style="margin-top:10px">Ver los '+list.length+'</button>';
   return h}
 async function loadRank(){const el=document.getElementById('mcRank');if(!el)return;try{const sb=window.__sb;if(!sb)throw 0;const {data,error}=await sb.rpc('ranking_semanal');if(error||!data)throw error||0;const top=data.top||[];
@@ -2338,7 +2355,7 @@ function renderErr(){
   const w=F?wAll.filter(id=>BYID[id].area===F):wAll;
   let h='<div style="display:flex;flex-direction:column;gap:12px"><div class="card err-hd"><div class="err-n"><b>'+w.length+'</b><span>pregunta'+(w.length===1?'':'s')+' para repasar'+(F?' en '+ANAME[F]:'')+'<small>Al acertarlas salen de la lista.</small></span></div><button class="btn cta" id="start">Repasar '+(F?'estas':'ahora')+' →</button></div>';
   h+='<div class="err-f" role="group" aria-label="Filtrar por especialidad"><button type="button" class="fc" data-ef="" aria-pressed="'+!F+'">Todas · '+wAll.length+'</button>'+AREAS.filter(([a])=>cnt[a]).map(([a,n])=>'<button type="button" class="fc" data-ef="'+a+'" aria-pressed="'+(F===a)+'">'+n+' · '+cnt[a]+'</button>').join('')+'</div><div class="elist">';
-  w.forEach(id=>{const q=BYID[id];h+='<details class="eitem"><summary><div class="meta"><span class="chip '+q.area+'">'+ANAME[q.area]+'</span>'+yl(q)+difB(q)+(q.t&&q.t!==ANAME[q.area]?'<span class="tagt">'+esc(q.t)+'</span>':'')+'</div><p class="eq">'+rich(q.q)+'</p><span class="emore">Ver respuesta</span></summary><p class="ans">'+L[q.a]+') '+rich(q.o[q.a])+'</p><p class="note">'+rich(q.x||q.e)+'</p></details>'});
+  w.forEach(id=>{const q=BYID[id];h+='<details class="eitem"><summary><div class="meta"><span class="chip '+q.area+'">'+ANAME[q.area]+'</span>'+yl(q)+difB(q)+(q.t&&q.t!==ANAME[q.area]?'<span class="tagt">'+esc(q.t)+'</span>':'')+'</div><p class="eq">'+rich(q.q)+'</p><span class="emore">Ver respuesta</span></summary><p class="ans">'+L[q.a]+') '+rich(q.o[q.a])+'</p><p class="note">'+rb(q.x||q.e)+'</p></details>'});
   v.innerHTML=h+'</div></div>';
   v.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{window.__errF=b.dataset.ef||null;renderErr()});
   document.getElementById('start').onclick=()=>{reviewIds=w.slice();rcur=0;rpicked=null;render();window.scrollTo({top:0})};
@@ -2362,7 +2379,7 @@ function renderResp(){
   h+='<div class="err-f" role="group" aria-label="Filtrar por especialidad"><button type="button" class="fc" data-rsa="" aria-pressed="'+!rsF.area+'">Todas las áreas</button>'+AREAS.filter(([a])=>cnt[a]).map(([a,n])=>'<button type="button" class="fc" data-rsa="'+a+'" aria-pressed="'+(rsF.area===a)+'">'+n+' · '+cnt[a]+'</button>').join('')+'</div></div>';
   if(!list.length)h+='<div class="card"><p class="empty">No hay preguntas con ese filtro.</p></div>';
   else{h+='<div class="elist">';shown.forEach(id=>{const q=BYID[id],a=S.ans[id];const mine=(typeof a.c==='number'&&a.c!==q.a&&q.o&&q.o[a.c]!=null)?'<p class="mine">Tu respuesta: '+L[a.c]+') '+rich(q.o[a.c])+'</p>':'';
-    h+='<details class="eitem"><summary><div class="meta"><span class="'+(a.ok?'rs-ok':'rs-bad')+'">'+(a.ok?'✓ Correcta':'✗ Incorrecta')+'</span><span class="chip '+q.area+'">'+ANAME[q.area]+'</span>'+yl(q)+(q.t&&q.t!==ANAME[q.area]?'<span class="tagt">'+esc(q.t)+'</span>':'')+'</div><p class="eq">'+rich(q.q)+'</p><span class="emore">Ver respuesta</span></summary>'+(q.img?'<figure class="qfig"><img src="'+esc(q.img)+'" alt="'+esc(q.imgAlt||'Imagen de la pregunta')+'" loading="lazy"></figure>':'')+'<p class="ans">✓ '+L[q.a]+') '+rich(q.o[q.a])+'</p>'+mine+((q.x||q.e)?'<p class="note">'+rich(q.x||q.e)+'</p>':'')+'</details>'});
+    h+='<details class="eitem"><summary><div class="meta"><span class="'+(a.ok?'rs-ok':'rs-bad')+'">'+(a.ok?'✓ Correcta':'✗ Incorrecta')+'</span><span class="chip '+q.area+'">'+ANAME[q.area]+'</span>'+yl(q)+(q.t&&q.t!==ANAME[q.area]?'<span class="tagt">'+esc(q.t)+'</span>':'')+'</div><p class="eq">'+rich(q.q)+'</p><span class="emore">Ver respuesta</span></summary>'+(q.img?'<figure class="qfig"><img src="'+esc(q.img)+'" alt="'+esc(q.imgAlt||'Imagen de la pregunta')+'" loading="lazy"></figure>':'')+'<p class="ans">✓ '+L[q.a]+') '+rich(q.o[q.a])+'</p>'+mine+((q.x||q.e)?'<p class="note">'+rb(q.x||q.e)+'</p>':'')+'</details>'});
     h+='</div>';if(list.length>shown.length)h+='<button type="button" class="btn ghost" id="rsMore">Ver más ('+(list.length-shown.length)+' restantes)</button>'}
   v.innerHTML=h+'</div>';
   v.querySelectorAll('[data-rst]').forEach(b=>b.onclick=()=>{rsF.st=b.dataset.rst;rsN=30;renderResp()});
@@ -2455,7 +2472,7 @@ function renderDuel(){const v=document.getElementById('view');clearInterval(duTi
       document.getElementById('duStart').onclick=()=>{duT0=Date.now();duI=0;duA=[];renderDuel();window.scrollTo({top:0})}}
     else{const me=DU.players.findIndex(p=>p.yo);const fin=DU.players.filter(p=>p.fin).length;
       let h='<div style="display:flex;flex-direction:column;gap:12px"><div class="card done du-c"><span class="sub">Duelo '+esc(DU.code)+'</span><p class="big">'+DU.me.score+'/10</p><p>'+(fin<2?'Sos el primero en terminar. Ahora mandalo y esperá a tus rivales 😎':me===0?'🏆 ¡Vas ganando el duelo!':'Vas '+(me+1)+'.º de '+fin+'.')+' Tiempo: '+fmtS(DU.me.secs)+'</p>'+share+'<div class="row" style="justify-content:center"><button class="btn ghost sm" id="duRef">↻ Actualizar tabla</button><button class="btn ghost sm" id="duBack">Mis duelos</button></div></div><div class="card"><h3>Tabla del duelo</h3>'+duPlayers(DU.players)+'</div><h3 style="margin:6px 2px 0">Las 10 preguntas</h3><div class="elist">';
-      (DU.questions||[]).forEach((q,i)=>{const c=(DU.me.answers||[])[i];const ok=c===q.a;h+='<details class="eitem"><summary><div class="meta"><span class="'+(ok?'rs-ok':'rs-bad')+'">'+(ok?'✓ Correcta':typeof c==='number'&&c>=0?'✗ Incorrecta':'— Sin responder')+'</span><span class="chip '+q.area+'">'+(ANAME[q.area]||'')+'</span>'+(q.t?'<span class="tagt">'+esc(q.t)+'</span>':'')+'</div><p class="eq">'+rich(q.q)+'</p><span class="emore">Ver respuesta</span></summary><p class="ans">✓ '+L[q.a]+') '+rich((q.o||[])[q.a])+'</p>'+(!ok&&typeof c==='number'&&c>=0?'<p class="mine">Tu respuesta: '+L[c]+') '+rich((q.o||[])[c])+'</p>':'')+((q.x||q.e)?'<p class="note">'+rich(q.x||q.e)+'</p>':'')+'</details>'});
+      (DU.questions||[]).forEach((q,i)=>{const c=(DU.me.answers||[])[i];const ok=c===q.a;h+='<details class="eitem"><summary><div class="meta"><span class="'+(ok?'rs-ok':'rs-bad')+'">'+(ok?'✓ Correcta':typeof c==='number'&&c>=0?'✗ Incorrecta':'— Sin responder')+'</span><span class="chip '+q.area+'">'+(ANAME[q.area]||'')+'</span>'+(q.t?'<span class="tagt">'+esc(q.t)+'</span>':'')+'</div><p class="eq">'+rich(q.q)+'</p><span class="emore">Ver respuesta</span></summary><p class="ans">✓ '+L[q.a]+') '+rich((q.o||[])[q.a])+'</p>'+(!ok&&typeof c==='number'&&c>=0?'<p class="mine">Tu respuesta: '+L[c]+') '+rich((q.o||[])[c])+'</p>':'')+((q.x||q.e)?'<p class="note">'+rb(q.x||q.e)+'</p>':'')+'</details>'});
       v.innerHTML=h+'</div></div>';document.getElementById('duRef').onclick=()=>duOpen(DU.code)}
     const cp=document.getElementById('duCopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(duLink(DU.code));cp.textContent='¡Copiado!'}catch(_){cp.textContent=DU.code}};
     const bk=document.getElementById('duBack');if(bk)bk.onclick=()=>{DU=null;duMsg='';renderDuel()};return}
