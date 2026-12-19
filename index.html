@@ -2960,7 +2960,7 @@ if(Date.now()>=new Date(NEWPLANS).getTime()||/[?&]plans=new/.test(location.searc
  document.querySelector('#planes .plan-g').style.gridTemplateColumns='repeat(auto-fit,minmax(260px,1fr))';window.__NEWPLANS=1}catch(e){}}
 // ---------- Precios según la fecha (hora de Paraguay) ----------
 // Para cambiar precios o fechas, editá solo esta tabla.
-const P2K_END='2026-12-19T20:00:00-03:00';function p2kOn(){return Date.now()<new Date(P2K_END).getTime()||/[?&]promo=2000/.test(location.search)}window.__p2kOn=p2kOn;
+const P2K_END='2026-12-20T20:00:00-03:00';function p2kOn(){return Date.now()<new Date(P2K_END).getTime()||/[?&]promo=2000/.test(location.search)}window.__p2kOn=p2kOn;
 const PRICES=[
  {until:P2K_END,full:220000,month:110000,two:420000,year:450000,combo:360000,promo:'',untilTxt:'',note:'',p2k:1},
  {until:'2026-12-01T00:00:00-03:00',full:240000,month:100000,two:380000,year:450000,promo:'Black Friday',untilTxt:'30 de noviembre',note:'Black Friday: precio especial hasta el 30 de noviembre.'},
@@ -3702,7 +3702,7 @@ render(false);
 <script>
 (function(){try{document.addEventListener('copy',function(e){try{var sel=window.getSelection&&window.getSelection();if(!sel||sel.isCollapsed)return;var app=document.getElementById('app');if(!app||app.hidden)return;var n=sel.anchorNode;if(!n||!app.contains(n.nodeType===1?n:n.parentNode))return;var t=String(sel);if(t.length<40)return;var em=((window.__PROF||{}).email)||'';e.clipboardData.setData('text/plain',t+'\n\n— Copiado de AranduMed'+(em?' por '+em:'')+' · uso personal, no compartir');e.preventDefault()}catch(_){}})}catch(_){}})();
 </script>
-<!-- ===== PROMO 2000 SEGUIDORES · se apaga sola el sábado 19/12/2026 a las 20:00 (hora de Paraguay) ===== -->
+<!-- ===== PROMO 2000 SEGUIDORES · se apaga sola el domingo 20/12/2026 a las 20:00 (hora de Paraguay) ===== -->
 <style>
 .p2k{max-width:1200px;margin:22px auto 0;padding:0 20px}
 .p2k-c{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);gap:26px;align-items:center;background:#16181C;border:1px solid #2A2C32;border-radius:24px;padding:26px 28px;position:relative;overflow:hidden}
@@ -3735,7 +3735,7 @@ render(false);
 </style>
 <script>
 (function(){try{
-var END='2026-12-19T20:00:00-03:00';
+var END='2026-12-20T20:00:00-03:00';
 function on(){return Date.now()<new Date(END).getTime()||/[?&]promo=2000/.test(location.search)}
 if(!on())return;
 function g(n){return 'Gs. '+n.toLocaleString('es-PY').replace(/,/g,'.')}
@@ -3756,7 +3756,7 @@ var H='<div class="p2k-c" role="region" aria-label="Promo por los más de 2000 s
 +'<span class="p2k-k"><i></i>Somos más de 2000</span>'
 +'<h2 class="p2k-h">Lo festejamos con un <span>descuentazo</span></h2>'
 +'<p class="p2k-s">Hasta 22 % menos en los bancos de la CONAREM. Pago único, con acceso hasta el examen.</p>'
-+'<div class="p2k-cd"><small>Termina hoy a las 20:00</small><div class="p2k-t"><b><span data-p2k="h">00</span><em>horas</em></b><b><span data-p2k="m">00</span><em>min</em></b><b><span data-p2k="s">00</span><em>seg</em></b></div></div></div>'
++'<div class="p2k-cd"><small>Extendida hasta el domingo a las 20:00</small><div class="p2k-t"><b><span data-p2k="h">00</span><em>horas</em></b><b><span data-p2k="m">00</span><em>min</em></b><b><span data-p2k="s">00</span><em>seg</em></b></div></div></div>'
 +'<div class="p2k-g">'
 +'<div class="p2k-p"><span class="n">Troncal · Plan Completo</span><s>Gs. 280.000</s><b class="v">Gs. 220.000</b><span class="o">−21 %</span></div>'
 +'<div class="p2k-p sub"><span class="n">Sub Medicina Interna y Sub Cirugía</span><s>Gs. 350.000</s><b class="v">Gs. 280.000</b><span class="o">−20 %</span></div>'
