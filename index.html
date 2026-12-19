@@ -2960,7 +2960,9 @@ if(Date.now()>=new Date(NEWPLANS).getTime()||/[?&]plans=new/.test(location.searc
  document.querySelector('#planes .plan-g').style.gridTemplateColumns='repeat(auto-fit,minmax(260px,1fr))';window.__NEWPLANS=1}catch(e){}}
 // ---------- Precios según la fecha (hora de Paraguay) ----------
 // Para cambiar precios o fechas, editá solo esta tabla.
+const P2K_END='2026-12-19T20:00:00-03:00';function p2kOn(){return Date.now()<new Date(P2K_END).getTime()||/[?&]promo=2000/.test(location.search)}window.__p2kOn=p2kOn;
 const PRICES=[
+ {until:P2K_END,full:220000,month:110000,two:420000,year:450000,combo:360000,promo:'',untilTxt:'',note:'',p2k:1},
  {until:'2026-12-01T00:00:00-03:00',full:240000,month:100000,two:380000,year:450000,promo:'Black Friday',untilTxt:'30 de noviembre',note:'Black Friday: precio especial hasta el 30 de noviembre.'},
  {until:'2027-01-15T00:00:00-03:00',full:280000,month:110000,two:420000,year:450000,promo:'',untilTxt:'14 de enero',note:'Precio de verano: el 15 de enero sube a Gs. 320.000.'},
  {until:'2027-03-07T00:00:00-03:00',full:320000,month:120000,two:480000,year:450000,promo:'',untilTxt:'',note:''},
@@ -2968,13 +2970,13 @@ const PRICES=[
 const LIST={full:320000,month:120000};
 function gs(n){return 'Gs. '+n.toLocaleString('es-PY').replace(/,/g,'.')}
 const FCM_LAUNCH_END='2026-12-08T00:00:00-03:00';function fcmLaunch(){return Date.now()<new Date(FCM_LAUNCH_END).getTime()}function fcmPrice(){return fcmLaunch()?100000:130000}
-function priceNow(){const now=Date.now();return PRICES.find(p=>now<new Date(p.until).getTime())||PRICES[PRICES.length-1]}
+function priceNow(){const now=Date.now();if(/[?&]promo=2000/.test(location.search)&&now>=new Date(P2K_END).getTime())return PRICES[0];return PRICES.find(p=>now<new Date(p.until).getTime())||PRICES[PRICES.length-1]}
 function nextTier(p){const i=PRICES.indexOf(p);const n=PRICES[i+1];if(!n)return null;const f=new Date(p.until);return Object.assign({fromTxt:f.toLocaleDateString('es-PY',{day:'numeric',month:'long',timeZone:'America/Asuncion'})},n)}
 function cdTxt(ms){if(ms<=0)return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return (d?d+' d ':'')+h+' h '+String(m).padStart(2,'0')+' min'}
 function paintPrices(){const p=priceNow();
   document.querySelectorAll('[data-pl]').forEach(el=>{const k=el.dataset.pl;
     if(k==='full'||k==='month'||k==='two'||k==='year')el.textContent=gs(p[k]);
-    else if(k==='combo')el.textContent=gs(p.full+80000);else if(k==='fcm')el.textContent=gs(fcmPrice());else if(k==='flaunch')el.hidden=!fcmLaunch();else if(k==='month2')el.textContent=gs(p.month+30000);else if(k==='fcmAdd')el.textContent=gs(80000);
+    else if(k==='combo')el.textContent=gs(p.combo||p.full+80000);else if(k==='fcm')el.textContent=gs(fcmPrice());else if(k==='flaunch')el.hidden=!fcmLaunch();else if(k==='month2')el.textContent=gs(p.month+30000);else if(k==='fcmAdd')el.textContent=gs(80000);
     else if(k==='yearSave'){el.textContent='Sale '+gs(Math.round(p.year/12/500)*500)+' por mes: menos de la mitad que el Mensual.'}
     else if(k==='fullList'||k==='monthList'||k==='twoList'){const kk=k==='fullList'?'full':k==='twoList'?'two':'month';const nx=nextTier(p);el.hidden=!(nx&&nx[kk]>p[kk]);if(nx)el.textContent='Desde el '+nx.fromTxt+': '+gs(nx[kk])}
     else if(k==='fullDay'||k==='monthDay'||k==='twoDay'){const dd=k==='monthDay'?30:Math.max(1,Math.ceil((new Date(k==='twoDay'?'2028-03-04T12:00:00-03:00':'2027-03-06T12:00:00-03:00')-Date.now())/864e5));const v=p[k==='fullDay'?'full':k==='twoDay'?'two':'month']/dd;const r=Math.ceil(v/500)*500;el.textContent='Menos de '+gs(r)+' por día'+(k==='monthDay'?'':' hasta el examen'+(k==='twoDay'?' de 2028':''))}
@@ -3040,8 +3042,8 @@ window.openSample=openSample;window.__SHOP=SHOP;window.__shopWire=shopWire;windo
 try{const mm=new URLSearchParams(location.search).get('muestra');if(mm)setTimeout(()=>openSample(mm),700)}catch(e){}
 /* ---------- Pago dentro de la app: transferencia + comprobante ---------- */
 const PAYP={'Mensual':['month',()=>priceNow().month],'Completo':['full',()=>priceNow().full],'2 exámenes':['two',()=>priceNow().two],'Combo Anual':['year',()=>priceNow().year],
- 'FCM-UNA':['fcm',()=>fcmPrice()],'Combo CONAREM + FCM-UNA':['fcombo',()=>priceNow().full+80000],'Sumar banco FCM-UNA':['fadd',()=>80000],
- 'Banco Subespecialidad MI':['smi',()=>350000],'Banco Subespecialidad Cirugía':['scg',()=>350000],'Banco Subespecialidad Pediatría':['spd',()=>450000],
+ 'FCM-UNA':['fcm',()=>fcmPrice()],'Combo CONAREM + FCM-UNA':['fcombo',()=>priceNow().combo||priceNow().full+80000],'Sumar banco FCM-UNA':['fadd',()=>80000],
+ 'Banco Subespecialidad MI':['smi',()=>p2kOn()?280000:350000],'Banco Subespecialidad Cirugía':['scg',()=>p2kOn()?280000:350000],'Banco Subespecialidad Pediatría':['spd',()=>p2kOn()?350000:450000],
  'Flashcards Mensual':['c1',()=>40000],'Flashcards Semestral':['c6',()=>150000],'Flashcards Vitalicio':['cv',()=>600000]};
 const PAYLBL={'Mensual':'Mensual · CONAREM','Completo':'Completo · CONAREM','2 exámenes':'2 exámenes · CONAREM','Combo Anual':'Combo Anual · CONAREM','FCM-UNA':'Banco Examen UNA','Combo CONAREM + FCM-UNA':'Combo CONAREM + UNA','Sumar banco FCM-UNA':'Sumar banco UNA','Banco Subespecialidad MI':'Sub Medicina Interna','Banco Subespecialidad Cirugía':'Sub Cirugía General','Banco Subespecialidad Pediatría':'Sub Pediatría','Flashcards Mensual':'Flashcards de la Carrera · Mensual','Flashcards Semestral':'Flashcards de la Carrera · Semestral','Flashcards Vitalicio':'Flashcards de la Carrera · Vitalicio'};
 function payEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
@@ -3700,5 +3702,76 @@ render(false);
 <script>
 (function(){try{document.addEventListener('copy',function(e){try{var sel=window.getSelection&&window.getSelection();if(!sel||sel.isCollapsed)return;var app=document.getElementById('app');if(!app||app.hidden)return;var n=sel.anchorNode;if(!n||!app.contains(n.nodeType===1?n:n.parentNode))return;var t=String(sel);if(t.length<40)return;var em=((window.__PROF||{}).email)||'';e.clipboardData.setData('text/plain',t+'\n\n— Copiado de AranduMed'+(em?' por '+em:'')+' · uso personal, no compartir');e.preventDefault()}catch(_){}})}catch(_){}})();
 </script>
+<!-- ===== PROMO 2000 SEGUIDORES · se apaga sola el sábado 19/12/2026 a las 20:00 (hora de Paraguay) ===== -->
+<style>
+.p2k{max-width:1200px;margin:22px auto 0;padding:0 20px}
+.p2k-c{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);gap:26px;align-items:center;background:#16181C;border:1px solid #2A2C32;border-radius:24px;padding:26px 28px;position:relative;overflow:hidden}
+.p2k-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#4CC2B7}
+.p2k-k{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4CC2B7;background:#16363A;border-radius:99px;padding:8px 12px}
+.p2k-k i{width:8px;height:8px;border-radius:50%;background:#4CC2B7;animation:p2kb 1.4s infinite}
+@keyframes p2kb{50%{opacity:.25}}
+.p2k-h{margin:14px 0 6px;font:800 clamp(30px,3.6vw,44px)/1.04 Sora,system-ui,sans-serif;letter-spacing:-.03em;color:#F1F1F3}
+.p2k-h span{color:#4CC2B7}
+.p2k-s{margin:0;color:#C9CBD1;font-size:17px;line-height:1.4}
+.p2k-cd{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.p2k-cd small{color:#A1A3AB;font-size:14px;font-weight:700}
+.p2k-t{display:flex;gap:6px}
+.p2k-t b{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:8px 6px;border-radius:12px;background:#121316;border:1px solid #2A2C32;font:800 26px/1 Sora,system-ui,sans-serif;color:#F2C14E;font-variant-numeric:tabular-nums}
+.p2k-t b em{font:700 10px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif;font-style:normal;letter-spacing:.1em;color:#A1A3AB;margin-top:6px;text-transform:uppercase}
+.p2k-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.p2k-p{border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:4px;background:#1B1C20;border:1px solid #2A2C32}
+.p2k-p.sub{background:#12271E;border-color:#24413A}
+.p2k-p .n{font-weight:800;font-size:15px;color:#F1F1F3;line-height:1.25}
+.p2k-p s{color:#8E9098;font-size:15px;font-weight:700;text-decoration-thickness:2px;margin-top:6px}
+.p2k-p .v{font:800 clamp(22px,2.1vw,28px)/1.05 Sora,system-ui,sans-serif;color:#4CC2B7;letter-spacing:-.02em;white-space:nowrap}.p2k-p s{white-space:nowrap}
+.p2k-p.sub .v{color:#E6C990}
+.p2k-p .o{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;background:#F08A5D;color:#121316}
+.p2k-r{grid-column:1/-1;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:4px}
+.p2k-r .l2-b{border:0}
+.p2k-r span{color:#A1A3AB;font-size:14px}
+.p2k-old{display:inline-block;white-space:nowrap;color:#8E9098;font-weight:700;font-size:.55em;margin-left:8px;text-decoration-thickness:2px}
+.p2k-tag{display:inline-block;align-self:flex-start;margin:0;font:800 11px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:.08em;padding:5px 8px;border-radius:99px;background:#F08A5D;color:#121316;vertical-align:middle}
+@media(max-width:860px){.p2k{margin-top:14px;padding:0 14px}.p2k-c{grid-template-columns:1fr;padding:18px 16px 18px 20px;gap:14px;border-radius:20px}.p2k-h{font-size:28px;margin:12px 0 4px}.p2k-s{font-size:15px}.p2k-cd{margin-top:12px;gap:8px}.p2k-t b{min-width:46px;padding:6px 4px;font-size:20px;border-radius:10px}.p2k-t b em{font-size:9px;margin-top:4px}.p2k-g{grid-template-columns:1fr;gap:8px}.p2k-p{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:11px 14px;border-radius:14px}.p2k-p .n{width:100%;font-size:14px}.p2k-p .v{order:1;font-size:22px}.p2k-p s{order:2;margin:0;font-size:13px}.p2k-p .o{order:3;margin:0 0 0 auto;font-size:11px;padding:3px 7px}.p2k-r{margin-top:2px}.p2k-r .l2-b{width:100%;justify-content:center;text-align:center}.p2k-r span{font-size:13px}}
+</style>
+<script>
+(function(){try{
+var END='2026-12-19T20:00:00-03:00';
+function on(){return Date.now()<new Date(END).getTime()||/[?&]promo=2000/.test(location.search)}
+if(!on())return;
+function g(n){return 'Gs. '+n.toLocaleString('es-PY').replace(/,/g,'.')}
+function fixList(){document.querySelectorAll('[data-pl=fullList]').forEach(function(el){if(!el.hidden)el.hidden=true})}
+fixList();new MutationObserver(fixList).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+/* tachados en las tarjetas de precios */
+function strike(card,oldP,newP){if(!card||card.querySelector('.p2k-old'))return;var pp=card.querySelector('.l2-pp');if(!pp)return;
+ if(newP){pp.textContent=g(newP)}
+ var s=document.createElement('s');s.className='p2k-old';s.textContent=g(oldP);pp.appendChild(s);
+ var n=card.querySelector('.l2-pn');if(n){var t=document.createElement('span');t.className='p2k-tag';t.textContent='PROMO';n.after(t)}}
+document.querySelectorAll('#lp2 .l2-pc').forEach(function(c){var n=(c.querySelector('.l2-pn')||{}).textContent||'';
+ if(n==='Completo')strike(c,280000);
+ else if(n==='Sub Medicina Interna'||n==='Sub Cirugía General')strike(c,350000,280000);
+ else if(n==='Sub Pediatría')strike(c,450000,350000)});
+document.querySelectorAll('#lp2 .l2-prc b').forEach(function(b){if(b.textContent==='Gs. 350.000')b.textContent='Gs. 280.000'});
+/* banda de la promo */
+var H='<div class="p2k-c" role="region" aria-label="Promo por los más de 2000 seguidores"><div>'
++'<span class="p2k-k"><i></i>Somos más de 2000</span>'
++'<h2 class="p2k-h">Lo festejamos con un <span>descuentazo</span></h2>'
++'<p class="p2k-s">Hasta 22 % menos en los bancos de la CONAREM. Pago único, con acceso hasta el examen.</p>'
++'<div class="p2k-cd"><small>Termina hoy a las 20:00</small><div class="p2k-t"><b><span data-p2k="h">00</span><em>horas</em></b><b><span data-p2k="m">00</span><em>min</em></b><b><span data-p2k="s">00</span><em>seg</em></b></div></div></div>'
++'<div class="p2k-g">'
++'<div class="p2k-p"><span class="n">Troncal · Plan Completo</span><s>Gs. 280.000</s><b class="v">Gs. 220.000</b><span class="o">−21 %</span></div>'
++'<div class="p2k-p sub"><span class="n">Sub Medicina Interna y Sub Cirugía</span><s>Gs. 350.000</s><b class="v">Gs. 280.000</b><span class="o">−20 %</span></div>'
++'<div class="p2k-p sub"><span class="n">Sub Pediatría</span><s>Gs. 450.000</s><b class="v">Gs. 350.000</b><span class="o">−22 %</span></div>'
++'<div class="p2k-r"><button type="button" class="l2-b l2-cta l2-big" data-l2t="precios">Aprovechar la promo</button><span>Espresso no entra en la promo.</span></div>'
++'</div></div>';
+function band(){var w=document.createElement('section');w.className='p2k';w.innerHTML=H;return w}
+var hero=document.querySelector('#lp2 [data-pane="banco:inicio"] .l2-hero');if(hero)hero.parentNode.insertBefore(band(),hero);
+var pr=document.querySelector('#lp2 [data-pane="banco:precios"] .l2-sec');if(pr)pr.parentNode.insertBefore(band(),pr);
+function tk(){var left=new Date(END).getTime()-Date.now();if(left<=0&&!/[?&]promo=2000/.test(location.search)){location.reload();return}
+ left=Math.max(0,left);var v={h:Math.floor(left/36e5),m:Math.floor(left%36e5/6e4),s:Math.floor(left%6e4/1e3)};
+ document.querySelectorAll('[data-p2k]').forEach(function(el){el.textContent=String(v[el.getAttribute('data-p2k')]).padStart(2,'0')})}
+tk();setInterval(tk,1000);
+}catch(e){try{console.error('p2k',e)}catch(_){}}})();
+</script>
+<!-- ===== FIN PROMO 2000 ===== -->
 </body>
 </html>
