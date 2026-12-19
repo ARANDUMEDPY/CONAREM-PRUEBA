@@ -1738,6 +1738,7 @@ b.bx{font-weight:800;color:var(--fg)}
 .key p,.key .kp,.key .klist,.key .ksub{font-size:.86rem!important;line-height:1.55!important}
 .key .klist{gap:6px}
 .key .klist.kt>li{padding-left:1.7em}
+.key .klist.rbk .ksub{margin-top:4px;padding-left:1.1em;gap:3px;display:flex;flex-direction:column}
 .key .klist.kt>li::before{font-size:.86rem;top:.05em}
 .key .ktip,.key .ktip.rbt{margin:2px 0 0;padding:9px 11px!important;border-top:0!important;border-left:3px solid var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:.86rem!important;line-height:1.55!important}
 .key .ktb table{font-size:.8rem}
@@ -2200,7 +2201,7 @@ function keyPart(s){const ci=topColon(s);let lab='',body=s;if(ci>0&&ci<=60){lab=
   if(items.length>=2)return L+'<ul class="ksub">'+items.map(x=>'<li>'+rich(x.replace(/\.$/,''))+'</li>').join('')+'</ul>';
   return L+rich(body)}
 function ktype(t){t=t.toLowerCase();if(/\b(ojo|trampa|no confund|nunca|contraindic|evitar|no se |no están|no está|no indicad|no sirve)/.test(t))return'w';if(/(tratamiento|se trata|tratar|\bdosis\b|primera línea|de elección|indicar|cirugía|drenaje|antibiótic|colecistectom|cpre|restricción|tolvaptán|reponer|administrar)/.test(t))return't';if(/(diagnóstico|se confirma|confirmar|estudio|criterio|prueba|imagen|laboratorio|sospechar|patrón|clasific|causas?|orina|sodio urinario)/.test(t))return'd';return'p'}
-function keyFmt(k){if(isRB(k)){const ls=k.split('\n').map(l=>l.trim()).filter(Boolean);return '<ul class="klist kt rbk">'+ls.map(l=>'<li class="kp">'+rbInline(l.replace(/^- /,''))+'</li>').join('')+'</ul>'}const ss=sentences(k);if(ss.length===1){const one=keyPart(ss[0]);return one.indexOf('<ul')>=0?'<div class="kp">'+one+'</div>':'<p>'+one+'</p>'}
+function keyFmt(k){if(isRB(k)){const ls=k.split('\n').filter(l=>l.trim());let h='',sub=[];const fl=()=>{if(sub.length){h=h.replace(/<\/li>$/,'<ul class="ksub">'+sub.map(x=>'<li>'+rbInline(x)+'</li>').join('')+'</ul></li>');sub=[]}};ls.forEach(l=>{if(/^\s+- /.test(l)){sub.push(l.trim().slice(2));return}fl();h+='<li class="kp">'+rbInline(l.trim().replace(/^- /,''))+'</li>'});fl();return '<ul class="klist kt rbk">'+h+'</ul>'}const ss=sentences(k);if(ss.length===1){const one=keyPart(ss[0]);return one.indexOf('<ul')>=0?'<div class="kp">'+one+'</div>':'<p>'+one+'</p>'}
   return '<ul class="klist kt">'+ss.map(s=>'<li class="k'+ktype(s)+'">'+keyPart(s)+'</li>').join('')+'</ul>'}
 const HLRX=/((?:más|menos|mayor(?:es)?|menor(?:es)?)\s+(?:de|del|que)\s+)?(?:(?:&lt;|&gt;|≤|≥)\s?)?\d+(?:[.,]\d+)?(?:\s?[–-]\s?\d+(?:[.,]\d+)?)?\s?(?:%|mg\/dL|mmol\/L|mEq\/L|mOsm\/kg|mmHg|mL\/kg|mL|U\/L|µg|mg|kg|g\b|cm|mm|h\b|horas|días|semanas|meses|años|min\b|minutos)|\d\.º\s(?:trimestre|generación)/g;
 function hl(h){return h.split(/(<[^>]+>)/).map(t=>t.startsWith('<')?t:t.replace(HLRX,m=>'<b class="hl">'+m+'</b>')).join('')}
