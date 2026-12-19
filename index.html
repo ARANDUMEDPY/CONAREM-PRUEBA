@@ -2025,6 +2025,7 @@ const BYID=Object.fromEntries(BANK.map(q=>[q.id,q]));
 const L='ABCDEFGH';
 let S={ans:{},today:null,pref:'ALL',flt:null,srs:{}};
 const REV_MAX=20;
+let apicked=null, aId=null;
 let view='hoy', cur=0, picked=null, reviewIds=null, rcur=0, rpicked=null, pIds=null, pcur=0, ppicked=null, pRes=null;
 // Mensajes al terminar una tanda, según el porcentaje de aciertos
 const CHEERS=[
@@ -2058,21 +2059,30 @@ function ensureToday(){
   }
 }
 // ---------- Repetición espaciada ----------
-// Escalones de intervalo en días. Fallar = vuelve mañana. Acertar sube de escalón (Difícil: se queda, Bien: +1, Fácil: +2).
-const STEPS=[1,3,7,14,30,60];
+// Mandú'a estilo Anki: cada pregunta tiene su facilidad (e) y su intervalo (iv, en días).
+// Fallar: baja la facilidad, vuelve en la misma sesión del plan de hoy y otra vez mañana. Acertar: Difícil ×1,2, Bien ×e, Fácil ×e×1,3.
+const STEPS=[1,3,7,14,30,60],E0=2.5,EMIN=1.3,EMAX=3,IVMAX=365;
 function capD(n){const dl=daysLeft();if(dl<=2)return 1;return Math.max(1,Math.min(n,Math.round(dl/3)))}
 function hsh(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-function srsIdx(pi,ok,r){if(!ok)return 0;if(pi<0)return [1,3,4][r];return Math.min(STEPS.length-1,[Math.max(pi-1,1),Math.max(pi+1,2),Math.max(pi+2,3)][r])}
-// Días de cada opción ya ajustados al tiempo que falta: siempre Difícil < Bien < Fácil (antes el tope dejaba las tres en «1 mes»)
-function srsDays(pi){const raw=[0,1,2].map(r=>STEPS[srsIdx(pi,true,r)]);const dl=daysLeft();if(dl<=2)return[1,1,1];const c=Math.max(1,Math.round(dl/3));
+function ivOf(o){if(!o)return 0;if(o.iv!==undefined)return o.iv;return o.ok?STEPS[Math.min(o.i||0,STEPS.length-1)]:1}
+function prevOf(o){const t=todayKey();if(!o)return{iv:0,e:E0,lp:0};
+  if(o.last===t){if(o.piv!==undefined)return{iv:o.piv,e:o.pe||E0,lp:o.plp||0};return{iv:o.pi<0||o.pi===undefined?0:STEPS[o.pi],e:E0,lp:0}}
+  return{iv:ivOf(o),e:o.e||E0,lp:o.lp||0}}
+function rawDays(pv){const iv=pv.iv,e=pv.e;if(!iv)return[3,14,30];
+  const d0=Math.max(iv+1,Math.round(iv*1.2)),d1=Math.max(d0+1,Math.round(iv*e)),d2=Math.max(d1+1,Math.round(iv*e*1.3));return[d0,d1,d2].map(d=>Math.min(IVMAX,d))}
+// Días de cada opción ya ajustados al tiempo que falta: siempre Difícil < Bien < Fácil
+function srsDays(pv){const raw=rawDays(pv);const dl=daysLeft();if(dl<=2)return[1,1,1];const c=Math.max(1,Math.round(dl/3));
   const d2=Math.min(raw[2],c);const d1=(raw[1]>=d2||d2<raw[2])?Math.max(1,Math.min(raw[1],Math.round(d2*.55))):raw[1];const d0=(raw[0]>=d1||d1<raw[1])?Math.max(1,Math.min(raw[0],Math.round(d1*.5))):raw[0];return[d0,d1,d2]}
+function idxOf(iv){const k=STEPS.findIndex(d=>d>=iv);return k<0?STEPS.length-1:k}
 function srsPick(id,ok){
   if(!S.srs)S.srs={};const t=todayKey();const o=S.srs[id];
   if(o&&o.last===t&&!o.ok)return; // ya la falló hoy: vuelve mañana igual
-  const pi=o?(o.last===t?o.pi:o.i):-1;const i=srsIdx(pi,ok,1);
-  S.srs[id]={i,pi,last:t,due:addDays(t,ok?srsDays(pi)[1]:1),ok};
+  const pv=prevOf(o);const base={last:t,ok,ts:Date.now(),piv:pv.iv,pe:pv.e,plp:pv.lp,pi:pv.iv?idxOf(pv.iv):-1};
+  if(!ok){S.srs[id]=Object.assign(base,{iv:1,e:pv.iv?Math.max(EMIN,Math.round((pv.e-.2)*100)/100):pv.e,lp:pv.lp+(pv.iv?1:0),i:0,due:addDays(t,1)});return}
+  const d=srsDays(pv)[1];S.srs[id]=Object.assign(base,{iv:d,e:pv.e,lp:pv.lp,i:idxOf(d),due:addDays(t,d)});
 }
-function srsRate(id,r){const o=S.srs&&S.srs[id];if(!o||!o.ok)return;o.i=srsIdx(o.pi,true,r);o.due=addDays(o.last,srsDays(o.pi)[r]);persist()}
+function srsRate(id,r){const o=S.srs&&S.srs[id];if(!o||!o.ok)return;const pv={iv:o.piv!==undefined?o.piv:0,e:o.pe||E0};const d=srsDays(pv)[r];
+  o.iv=d;o.e=Math.round(Math.min(EMAX,Math.max(EMIN,pv.e+(r===0?-.15:r===2?.15:0)))*100)/100;o.i=idxOf(d);o.due=addDays(o.last,d);o.ts=Date.now();persist()}
 function dueIds(){const t=todayKey();
   return Object.entries(S.srs||{}).filter(([id,o])=>BYID[id]&&o.due<=t&&o.last!==t).sort((a,b)=>a[1].due.localeCompare(b[1].due)||a[1].i-b[1].i).map(e=>e[0])}
 function fmtD(n){if(n===1)return'1 día';if(n<30)return n+' días';const m=Math.round(n/30);return m===1?'1 mes':m+' meses'}
@@ -2086,9 +2096,9 @@ function seqWrap(h,id){const M='<div class="card"><div class="meta">';const at=h
   {const ps=h.indexOf('<p class="stem">',at);const pe=ps>=0?h.indexOf('</p>',ps):-1;if(pe>0)h=h.slice(0,pe+4)+'<button type="button" class="stemtg" data-stg><span class="o1">Ver enunciado completo ▾</span><span class="o2">Ocultar enunciado ▴</span></button>'+h.slice(pe+4)}
   return h}
 function putRate0(h,id,nextLabel){const o=S.srs&&S.srs[id];
-  if(!o||!o.ok)return h.replace('<!--RATE-->','<div class="mnd bad"><div class="mnd-ok show"><span class="mnd-ic">↻</span><span><b>Vuelve mañana</b><small>La repasás para fijarla</small></span></div><button class="btn cta" data-next>'+nextLabel+' →</button></div>');
+  if(!o||!o.ok)return h.replace('<!--RATE-->','<div class="mnd bad"><div class="mnd-ok show"><span class="mnd-ic">↻</span><span><b>'+(view==='hoy'?'Vuelve en un ratito y mañana':'Vuelve mañana')+'</b><small>'+(view==='hoy'?'Te la vuelvo a preguntar dentro de unas preguntas':'La repasás para fijarla')+'</small></span></div><button class="btn cta" data-next>'+nextLabel+' →</button></div>');
   const lab=['Difícil','Bien','Fácil'],em=['😓','🙂','😎'],cl=['rt-h','rt-m','rt-e'];const pr=pendRate[id];
-  const dd3=srsDays(o.pi);const grid='<div class="rgrid">'+[0,1,2].map(r=>{const d=fmtD(dd3[r]);return '<button type="button" class="rbtn '+cl[r]+'" data-rate="'+r+'" data-d="'+d+'" aria-pressed="'+(pr===r)+'"><span class="re">'+em[r]+'</span><b>'+lab[r]+'</b><small>'+d+'</small></button>'}).join('')+'</div>';
+  const dd3=srsDays({iv:o.piv!==undefined?o.piv:(o.pi<0||o.pi===undefined?0:STEPS[o.pi]),e:o.pe||E0});const grid='<div class="rgrid">'+[0,1,2].map(r=>{const d=fmtD(dd3[r]);return '<button type="button" class="rbtn '+cl[r]+'" data-rate="'+r+'" data-d="'+d+'" aria-pressed="'+(pr===r)+'"><span class="re">'+em[r]+'</span><b>'+lab[r]+'</b><small>'+d+'</small></button>'}).join('')+'</div>';
   const okBox='<div class="mnd-ok'+(pr!==undefined?' show':'')+'" id="mndOk" aria-live="polite"><span class="mnd-ic">'+CHK+'</span><span><b>Guardado en Mandú’a</b><small id="mndD">'+(pr!==undefined?lab[pr]+' · vuelve en '+fmtD(dd3[pr])+'':'')+'</small></span></div>';
   const blk='<div class="mnd" id="mnd"><div class="mnd-h"><b>Método Mandú’a</b> · ¿Cuánto te costó?</div>'+grid+'<p class="mnd-s" id="mndS"'+(pr!==undefined?' hidden':'')+'>Si no elegís, cuenta como <b>Bien</b></p>'+okBox+'<button class="btn cta" data-next>'+nextLabel+' →</button></div>';
   return h.replace('<!--RATE-->',blk)}
@@ -2239,11 +2249,19 @@ function renderHoy(){
   const late=rt==='auto'&&remain>MAX_NEW*Math.max(1,daysLeft()-BUFFER)?'<p class="note">No llegás a ver todo antes del examen sin saturarte: usá Practicar para priorizar los temas que más se toman.</p>':'';
   const planBox='<div class="planbox"><div class="day"><div class="dots" aria-hidden="true">'+dots+'</div></div><div class="pl-st" aria-label="Plan de hoy"><div><b>'+nRev+'</b><span>repaso'+(nRev===1?'':'s')+' hoy</span></div><div><b>'+nNew+'</b><span>nueva'+(nNew===1?'':'s')+' hoy</span></div><div><b>'+remain+'</b><span>'+(pr==='ALL'?'por responder':'faltan de '+ANAME[pr])+'</span></div><div><b>'+daysNeeded+'</b><span>días a este ritmo</span></div></div>'+sel+rsel+late+'</div>';
   let h='<div style="display:flex;flex-direction:column;gap:14px">';
+  {const ag=(S.today.again||[]).filter(x=>BYID[x.id]);S.today.again=ag;const dn=ids.filter(id=>S.ans[id]&&S.ans[id].d===S.today.date).length;
+   const k=ag.findIndex(x=>cur>=ids.length||dn-x.n>=3);
+   if(k>=0&&(apicked===null||ag[k].id===aId)){const x=ag[k],aq=BYID[x.id];aId=x.id;
+    h+=qCard(aq,apicked,null,0,0,'Volvé a intentarla').replace('<!--RATE-->',apicked===null?'':'<div class="mnd'+(apicked===aq.a?'':' bad')+'"><div class="mnd-ok show"><span class="mnd-ic">'+(apicked===aq.a?CHK:'↻')+'</span><span><b>'+(apicked===aq.a?'¡Ahora sí!':'Otra vez: vuelve en unas preguntas')+'</b><small>'+(apicked===aq.a?'Mañana la repasás de nuevo para fijarla':'Leé la explicación con calma')+'</small></span></div><button class="btn cta" id="agNext">Seguir →</button></div>');
+    h+='</div>'+planBox+'</div>';v.innerHTML=h;bindPlan();
+    if(apicked===null)v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{apicked=+b.dataset.i;render();focusRate()});
+    const nb=document.getElementById('agNext');if(nb)nb.onclick=()=>{const g=S.today.again;const j=g.findIndex(z=>z.id===aId);if(j>=0){if(apicked===BYID[aId].a)g.splice(j,1);else g[j]={id:aId,n:dn};}apicked=null;aId=null;persist();render();window.scrollTo({top:0})};
+    return}}
   if(cur>=ids.length){
     const doneToday=ids.filter(id=>S.ans[id]&&S.ans[id].d===S.today.date);
     const ok=doneToday.filter(id=>S.ans[id].ok).length;
     const tm=addDays(todayKey(),1);const nTm=Object.values(S.srs||{}).filter(o=>o.due<=tm).length;
-    h+='<div class="card done"><p class="sub">Sesión de hoy terminada</p><p class="big">'+ok+'/'+doneToday.length+'</p>'+endMsg(ok,doneToday.length,S.today.date+doneToday.length)+'<p class="sub">'+(ok<doneToday.length?'Las que fallaste vuelven mañana como repaso. ':'')+(nTm?'Mañana tenés <b>'+nTm+' repaso'+(nTm===1?'':'s')+'</b> programado'+(nTm===1?'':'s')+'.':'Mañana no tenés repasos pendientes.')+'</p><div class="row" style="justify-content:center"><button class="btn ghost" id="toErr">Repasar errores</button><button class="btn cta" id="more">10 preguntas más</button></div></div>'+planBox+'</div>';
+    h+='<div class="card done"><p class="sub">Sesión de hoy terminada</p><p class="big">'+ok+'/'+doneToday.length+'</p>'+endMsg(ok,doneToday.length,S.today.date+doneToday.length)+'<p class="sub">'+(ok<doneToday.length?'Las que fallaste ya las volviste a ver hoy y vuelven mañana como repaso. ':'')+(nTm?'Mañana tenés <b>'+nTm+' repaso'+(nTm===1?'':'s')+'</b> programado'+(nTm===1?'':'s')+'.':'Mañana no tenés repasos pendientes.')+'</p><div class="row" style="justify-content:center"><button class="btn ghost" id="toErr">Repasar errores</button><button class="btn cta" id="more">10 preguntas más</button></div></div>'+planBox+'</div>';
     v.innerHTML=h;bindPlan();
     document.getElementById('more').onclick=addMore;
     document.getElementById('toErr').onclick=()=>go('err');
@@ -2255,7 +2273,9 @@ function renderHoy(){
   h+='</div>'+planBox+'</div>';
   v.innerHTML=h;bindPlan();
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i;S.ans[q.id]={c:i,ok:i===q.a,d:S.today.date};srsPick(q.id,i===q.a);persist();picked=null;render();focusRate();
+    const i=+b.dataset.i;S.ans[q.id]={c:i,ok:i===q.a,d:S.today.date};srsPick(q.id,i===q.a);
+    if(i!==q.a){const ag=S.today.again=S.today.again||[];if(!ag.some(x=>x.id===q.id))ag.push({id:q.id,n:ids.filter(id=>S.ans[id]&&S.ans[id].d===S.today.date).length})}
+    persist();picked=null;render();focusRate();
   });
   bindRate(q.id,()=>{cur++;picked=null;render();window.scrollTo({top:0})});
 }
@@ -2309,7 +2329,7 @@ function renderProg(){
    const wd=['dom','lun','mar','mié','jue','vie','sáb'];
    h+='<div class="card"><div class="mc-prh"><span class="mc-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a6 6 0 0 1 6-5h6l-2-2M20 15a6 6 0 0 1-6 5H8l2 2"/><path d="M16 4l-2 2M8 20l2-2"/></svg></span><div><h2>Método Mandú’a · repetición espaciada</h2></div></div><div class="mem"><div><b>'+cons+'</b><span>consolidadas (vuelven en 2 semanas o más)</span></div><div><b>'+lear+'</b><span>en aprendizaje</span></div><div><b>'+dueNow+'</b><span>repasos pendientes hoy</span></div></div>';
    h+='<strong class="sub">Repasos de los próximos 7 días</strong><div class="fc7" role="img" aria-label="Repasos programados: '+days.map(d=>d.n).join(', ')+'">'+days.map(d=>{const p=d.k.split('-');const w=wd[new Date(+p[0],+p[1]-1,+p[2]).getDay()];return '<div><span>'+d.n+'</span><i style="height:'+Math.round(60*d.n/mx)+'px"></i><span>'+w+'</span></div>'}).join('')+'</div>';
-   h+='<p class="note">Cada pregunta vuelve justo antes de que la olvides: si la fallás, al día siguiente; si la acertás, en 3, 7, 14, 30 o 60 días según cuánto te costó. A medida que se acerca el examen los intervalos se acortan para que llegues con todo fresco.</p></div>'}
+   h+='<p class="note">Cada pregunta vuelve justo antes de que la olvides: si la fallás, te la vuelvo a preguntar en la misma sesión y otra vez al día siguiente; si la acertás, el intervalo crece según cuánto te costó, y cada pregunta tiene su propio ritmo: la que siempre te cuesta vuelve más seguido y la fácil se aleja. A medida que se acerca el examen los intervalos se acortan para que llegues con todo fresco.</p></div>'}
   if(PF.whatsapp)h+=waC;
   h+='<div id="rstBox" hidden><div class="row" style="justify-content:flex-start"><button class="btn ghost" id="reset">Borrar progreso</button></div><div id="confirm" hidden><p style="margin:0">¿Seguro? No se puede deshacer.</p><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="yes">Sí, borrar</button><button class="btn ghost" id="no">Cancelar</button></div></div></div>'+(!PF.whatsapp&&waC?'<div class="mc-wa">'+waC+'</div>':'')+'</div>';
   v.innerHTML=h;

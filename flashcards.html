@@ -323,9 +323,27 @@ const glo=g=>g&&g.length?`<div class="gl"><div class="gh">Siglas y términos</di
 function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(k,n){const [y,m,d]=k.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function fmtD(n){if(n===1)return'mañana';if(n<30)return n+' días';const m=Math.round(n/30);return m===1?'1 mes':m+' meses'}
-// Mandu'a: mismos pasos que el banco (1, 3, 7, 14, 30, 60 días)
-function srsIdx(pi,r){if(r===0)return 0;const k=r-1;if(pi<0)return [1,3,4][k];return Math.min(STEPS.length-1,[Math.max(pi,1),Math.max(pi+1,2),Math.max(pi+2,3)][k])}
-function prevIdx(id){const o=P.srs[id];if(!o)return -1;return o.last===todayKey()?o.pi:o.i}
+// Mandú'a estilo Anki: la que fallás vuelve en minutos, en la misma sesión; cada tarjeta tiene su propia facilidad (e)
+// y su intervalo (iv, en días) crece según cuánto te costó. Pasos de aprendizaje en minutos.
+const LSTEPS=[1,10],RLSTEPS=[10],E0=2.5,EMIN=1.3,EMAX=3,IVMAX=365,AHEAD=20;
+function fmtIv(x){return x.m!==undefined?(x.m<60?x.m+' min':Math.round(x.m/60)+' h'):fmtD(x.d)}
+function cardSt(o){if(!o)return{st:'n',step:0,iv:0,e:E0,lp:0};if(o.st)return o;
+ const iv=STEPS[Math.min(o.i||0,STEPS.length-1)];return{st:'r',step:0,iv:o.ok?iv:1,e:o.ok?E0:E0-.2,lp:o.ok?0:1}}
+function nxt(o,r){const s=cardSt(o),now=Date.now();let e=s.e||E0,iv=s.iv||0,lp=s.lp||0,st=s.st,step=s.step||0;
+ const learn=st!=='r',steps=st==='rl'?RLSTEPS:LSTEPS;
+ if(learn){if(st==='n')st='l';
+  if(r===0){step=0;return{st,step,iv,e,lp,m:steps[0]}}
+  if(r===1){const m=step===0&&steps.length>1?Math.round((steps[0]+steps[1])/2):steps[step];return{st,step,iv,e,lp,m}}
+  if(r===2&&step+1<steps.length){step++;return{st,step,iv,e,lp,m:steps[step]}}
+  const d=s.st==='rl'?Math.max(1,iv)+(r===3?1:0):(r===3?4:1);return{st:'r',step:0,iv:d,e,lp,d}}
+ if(r===0){lp++;e=Math.max(EMIN,e-.2);return{st:'rl',step:0,iv:1,e,lp,m:RLSTEPS[0]}}
+ let d;if(r===1){d=Math.max(iv+1,Math.round(iv*1.2));e=Math.max(EMIN,e-.15)}
+ else if(r===2){d=Math.max(iv+1,Math.round(iv*e))}
+ else{d=Math.max(iv+2,Math.round(iv*e*1.3));e=Math.min(EMAX,e+.15)}
+ d=Math.min(IVMAX,d);return{st:'r',step:0,iv:d,e,lp,d}}
+function preview(id){const o=P.srs[id];const out=[0,1,2,3].map(r=>nxt(o,r));
+ for(let k=1;k<4;k++){if(out[k].d&&out[k-1].d&&out[k].d<=out[k-1].d)out[k].d=out[k-1].d+1}return out}
+function isLearn(o){return !!(o&&o.st&&o.st!=='r')}
 
 let enf=st('am_flash_enf')||'all',sb=null,uid=null,ACC={},CARDS={},P={srs:{}},bank=st('am_flash_bank')||'CONAREM',mode='due',area='Todas',tema='',q='',onlyRep=false,onlyNew=false,mixed=false,list=[],i=0,flipped=false,saveT=null;
 if(!SEC[bank])bank='CONAREM';
@@ -352,7 +370,12 @@ function isEx(c,b){if(c.ex)return c.ex.includes(b);if(c.y&&c.y.length)return b==
 function pool0(){return CARDS[SEC[bank].soon?'MAZO':bank]||[]}
 function pool(){const p=pool0();return enf==='all'?p:p.filter(c=>isEx(c,enf))}
 function paintEnf(){document.querySelectorAll('#enf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===enf));const p=pool0(),n=enf==='all'?p.length:p.filter(c=>isEx(c,enf)).length;$('enfN').textContent=enf==='all'?`${n} tarjetas: base y preguntas de examen`:`${n} tarjetas que salieron en el examen ${enf==='UNA'?'de la UNA':'CONAREM'}`}
-function dueList(){const t=todayKey();return pool().filter(c=>{const o=P.srs[c.id];return o&&o.due<=t&&o.last!==t}).sort((a,b)=>P.srs[a.id].due.localeCompare(P.srs[b.id].due))}
+function isDue(o,t,now,ahead){if(!o)return false;if(isLearn(o))return (o.at||0)<=now+(ahead||0);const s=cardSt(o);return o.due<=t&&!(o.last===t&&s.st==='r'&&!o.st)}
+function dueList(){const t=todayKey(),now=Date.now();let L=pool().filter(c=>isDue(P.srs[c.id],t,now,0));
+ if(!L.length)L=pool().filter(c=>isDue(P.srs[c.id],t,now,AHEAD*60000)&&isLearn(P.srs[c.id]));
+ return L.sort((a,b)=>{const x=P.srs[a.id],y=P.srs[b.id],lx=isLearn(x),ly=isLearn(y);if(lx&&ly)return x.at-y.at;if(lx!==ly)return lx?1:-1;return x.due.localeCompare(y.due)})}
+function nextLearnMin(){const now=Date.now(),ids=new Set(pool().map(c=>c.id));let m=Infinity;for(const id in P.srs){const o=P.srs[id];if(ids.has(id)&&isLearn(o))m=Math.min(m,o.at)}return m===Infinity?0:Math.max(1,Math.ceil((m-now)/60000))}
+let waitT=null;
 function areas(){return ["Todas",...Object.keys(COL).filter(a=>pool().some(c=>c.ar===a))]}
 function paintFilters(){
  $('filters').innerHTML=areas().map(a=>`<button type="button" aria-pressed="${a===area}" data-a="${a}">${a==="Todas"?'':`<i style="background:${COL[a]}"></i>`}${a}</button>`).join('');
@@ -366,30 +389,36 @@ function rebuild(){
   if(mixed){for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}}}
  i=0;show();paintCtx();requestAnimationFrame(fitCard)}
 function show(){const card=$('card');card.classList.remove('flip');flipped=false;stats();
+ clearTimeout(waitT);const wl=mode==='due'&&!list.length?nextLearnMin():0;if(wl){waitT=setTimeout(()=>{if(mode==='due'){list=dueList();i=0;show()}},wl*60000)}
+ if(!list.length&&wl){$('front').innerHTML=`<div class="done"><div class="ic">⏳</div><b>Te quedan tarjetas en aprendizaje</b><span>Las que fallaste vuelven en ${wl} min. Dejá esta pantalla abierta o seguí con tarjetas nuevas.</span><button class="btn" type="button" onclick="event.stopPropagation();goNew()">Estudiar tarjetas nuevas</button></div>`;$('back').innerHTML='';$('n').textContent='0 tarjetas';rates();return}
  if(!list.length){$('front').innerHTML=mode==='due'?`<div class="done"><div class="ic">🎉</div><b>No tenés repasos pendientes</b><span>${Object.keys(P.srs).length?'Volvé mañana o seguí con tarjetas nuevas.':'Empezá con tarjetas nuevas: las que califiques vuelven acá justo antes de que las olvides.'}</span><button class="btn" type="button" onclick="event.stopPropagation();goNew()">Estudiar tarjetas nuevas</button></div>`:'<div class="empty">No hay tarjetas con estos filtros.</div>';$('back').innerHTML='';$('n').textContent='0 tarjetas';rates();return}
  const c=list[i],col=c.ar==='Medicina Interna'?(getComputedStyle(document.body).getPropertyValue('--mi').trim()||'#4CC2B7'):(COL[c.ar]||'#4CC2B7');card.style.setProperty('--c',col);
  const yrs=c.y&&c.y.length?(c.b==="UNA"?'FCM-UNA ':'CONAREM ')+c.y.join(' · '):(c.sub?c.sub:(c.mzn?'Mazo '+c.mzn:(c.mz==='HTA'?'Mazo Hipertensión':'Pregunta de práctica')));
- const o=P.srs[c.id];const st0=o?(o.ok?'<span class="kd">Repaso</span>':'<span class="rep">Vuelve a repasar</span>'):'';
+ const o=P.srs[c.id];const st0=o?(isLearn(o)?'<span class="rep">'+(o.st==='rl'?'Reaprendiendo':'Aprendiendo')+'</span>':(o.ok?'<span class="kd">Repaso</span>':'<span class="rep">Vuelve a repasar</span>')):'';
  const tags=st0+(c.ex?`<span class="exa">Salió en ${esc(c.ex)}</span>`:'')+(c.k?`<span class="kd">${esc(c.k)}</span>`:'')+(c.n>1?`<span class="rep">Salió ${c.n} veces</span>`:'')+(c.x?'<span class="exc">Ojo: pide la excepción</span>':'');
  $('front').innerHTML=`<div class="band"></div><div class="fin"><div class="wm">?</div><div class="top"><span class="tema">${esc(c.ar)}<small>${esc(c.t||'')}</small></span><span class="yr">${yrs}</span></div>${tags?`<div class="tags">${tags}</div>`:''}<p class="q">${esc(c.q)}</p>${glo(c.g)}<div class="tap">${TAP}Tocá para ver la respuesta</div></div>`;
  $('back').innerHTML=`<div class="band"></div><div class="bin"><span class="lab">${c.x?'Es la excepción (la que no corresponde)':'Respuesta'}</span>${fmtA(c.a)}${c.d?`<p class="d" lang="es">${c.d}</p>`:''}${glo(c.gb)}${c.f?`<div class="src">${BOOK}<span>${esc(c.f)}</span></div>`:''}</div>`;
  $('n').textContent=`Tarjeta ${i+1} de ${list.length}`+(mode==='due'?' · repaso de hoy':'');rates()}
 function rates(){requestAnimationFrame(fitCard);const c=list[i];const lab=['No la sabía','Difícil','Bien','Fácil'],em=['😵','😓','🙂','😎'];
- const pi=c?prevIdx(c.id):-1;
- $('rg').innerHTML=lab.map((l,r)=>`<button type="button" class="rb r${r}" data-r="${r}"><span class="re">${em[r]}</span><b>${l}</b><small>${fmtD(STEPS[srsIdx(pi,r)])}</small></button>`).join('');
+ const pv=c?preview(c.id):[];
+ $('rg').innerHTML=lab.map((l,r)=>`<button type="button" class="rb r${r}" data-r="${r}"><span class="re">${em[r]}</span><b>${l}</b><small>${c?fmtIv(pv[r]):''}</small></button>`).join('');
  $('rg').querySelectorAll('button').forEach(b=>b.onclick=()=>rate(+b.dataset.r));
  $('mnd').hidden=!(c&&flipped);$('dShow').hidden=!!(c&&flipped);$('showA').disabled=!c;
  $('mndS').textContent=!c?'':flipped?'Tocá la tarjeta para volver a ver la pregunta':'Pensá la respuesta y después tocá «Ver respuesta»'}
-function rate(r){const c=list[i];if(!c)return;const t=todayKey();const pi=prevIdx(c.id);const ni=srsIdx(pi,r);
- P.srs[c.id]={i:ni,pi,last:t,due:addDays(t,STEPS[ni]),ok:r>0};save();
- if(mode==='due'){list.splice(i,1);if(i>=list.length)i=0;show()}else{i=(i+1)%list.length;show()}}
+function rate(r){const c=list[i];if(!c)return;const t=todayKey(),now=Date.now();const x=preview(c.id)[r];
+ const rec={st:x.st,step:x.step,iv:x.iv,e:Math.round(x.e*100)/100,lp:x.lp,last:t,ts:now,ok:r>0};
+ if(x.m!==undefined){rec.at=now+x.m*60000;rec.due=t}else{rec.due=addDays(t,x.d)}
+ rec.i=STEPS.findIndex(d=>d>=rec.iv);if(rec.i<0)rec.i=STEPS.length-1;if(rec.st!=='r')rec.i=0;
+ P.srs[c.id]=rec;save();
+ if(mode==='due'){list=dueList();i=0;show()}
+ else{if(x.m!==undefined){const k=Math.min(list.length,i+1+(r===0?3:6));list.splice(k,0,c)}i=(i+1)%list.length;show()}}
 function stats(){const all=pool();const ids=new Set(all.map(c=>c.id));const t=todayKey();let due=0,cons=0,lear=0;
- for(const id in P.srs){if(!ids.has(id))continue;const o=P.srs[id];if(o.due<=t&&o.last!==t)due++;if(o.ok&&o.i>=3)cons++;else lear++}
+ const now=Date.now();for(const id in P.srs){if(!ids.has(id))continue;const o=P.srs[id];if(isDue(o,t,now,0))due++;const s=cardSt(o);if(s.st==='r'&&o.ok&&s.iv>=21)cons++;else lear++}
  $('cDue').textContent=due;$('miniDue').textContent=due;$('kDue').textContent=due;$('kLear').textContent=lear;$('kCons').textContent=cons;
  const seen=cons+lear;$('covT').textContent=all.length?`${seen.toLocaleString('es')} de ${all.length.toLocaleString('es')} vistas`:'';$('mndInfo').textContent='';
  $('pk').style.width=(all.length?cons/all.length*100:0)+'%';$('pa').style.width=(all.length?lear/all.length*100:0)+'%'}
 function save(){ss('am_fsrs_'+uid,JSON.stringify(P));clearTimeout(saveT);saveT=setTimeout(()=>{sb.from('flash_progress').upsert({user_id:uid,data:P,updated_at:new Date().toISOString()}).then(()=>{})},1200)}
-function merge(a,b){const out={srs:Object.assign({},a.srs||{})};for(const id in (b.srs||{})){const x=out.srs[id],y=b.srs[id];if(!x||(y.last||'')>(x.last||''))out.srs[id]=y}return out}
+function merge(a,b){const out={srs:Object.assign({},a.srs||{})};for(const id in (b.srs||{})){const x=out.srs[id],y=b.srs[id];if(!x||(y.last||'')>(x.last||'')||((y.last||'')===(x.last||'')&&(y.ts||0)>(x.ts||0)))out.srs[id]=y}return out}
 function goNew(){mode='all';onlyNew=true;$('nue').setAttribute('aria-pressed','true');paintFilters();rebuild()}
 function fitCard(){const c=$('card'),d=$('dock');if(!c||$('study').hidden)return;const top=c.getBoundingClientRect().top+scrollY;const h=Math.max(300,Math.min(580,innerHeight-d.offsetHeight-top-6));c.style.height=h+'px'}
 addEventListener('resize',()=>fitCard());
