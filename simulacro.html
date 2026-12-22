@@ -699,7 +699,7 @@ async function loadPaid(){if(paidPlan!==null||!user)return paidPlan;
   return paidPlan}
 function offerCard(kind,weak){
   const brk=kind==='break',cls=kind==='closed';
-  const msg=cls?'Hola, me perdí el Simulacro Nacional y quiero el Plan Completo a Gs. 240.000.':brk?'Hola, estoy en el Simulacro Nacional y quiero el Plan Completo a Gs. 240.000.':'Hola, terminé el Simulacro Nacional y quiero el Plan Completo a Gs. 240.000.';
+  const msg=cls?'Hola, me perdí el Simulacro Nacional y quiero el Plan Completo a Gs. 280.000.':brk?'Hola, estoy en el Simulacro Nacional y quiero el Plan Completo a Gs. 280.000.':'Hola, terminé el Simulacro Nacional y quiero el Plan Completo a Gs. 280.000.';
   const tag=cls?'Tu revancha':brk?'Mientras descansás':'Tu próximo paso';
   const title=cls?'Te lo perdiste, pero <em>la CONAREM no espera</em>':brk?'Así se siente <em>la CONAREM</em>':(weak?'Reforzá <em>'+esc(weak)+'</em>':'Convertí este resultado en <em>tu ventaja</em>');
   const lead=cls?'Entrená con simulacros ilimitados, con el mismo formato y reloj.':brk?'Llegá al examen habiendo resuelto cientos de preguntas como estas.':(weak&&QN[weak]?QN[weak]+' preguntas de '+esc(weak)+' te esperan en el banco, todas comentadas.':'Entrená pregunta por pregunta hasta el día del examen.');
@@ -709,14 +709,14 @@ function offerCard(kind,weak){
     <h3>${title}</h3><p class="lead">${lead}</p>
     <div class="proof"><span class="av"><i style="background:#3AA585"></i><i style="background:#E2C68A"></i><i style="background:#7BCDB8"></i></span>Más de 140 estudiantes y médicos ya entrenan con AranduMed</div>
     <ul><li>+1.600 preguntas de la CONAREM 2016–2026, comentadas</li><li>Simulacros ilimitados y plan diario hasta el examen</li></ul>
-    <div class="price"><div><b><span>Gs.</span>240.000</b><small>Plan Completo · Black November</small><div class="pday">${perDay()}</div></div></div>
+    <div class="price"><div><b><span>Gs.</span>280.000</b><small>Plan Completo · hasta el examen 2027</small><div class="pday">${perDay()}</div></div></div>
     <div class="urg"><span class="offcd">Termina el 30/11</span></div>
     <a class="go" href="https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" onclick="offerClick('${kind}')">${wa}Quiero el Plan Completo</a>
     <p class="pay">Coordinás el pago y la activación por WhatsApp${brk?' · se abre en otra pestaña, tu simulacro sigue acá':''}</p>
   </div></div>`}
 function countScore(){const e=$('scN');if(!e)return;const v=+e.dataset.v;if(!v||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),D=1200;const f=t=>{const k=Math.min(1,(t-t0)/D),x=1-Math.pow(1-k,3);e.textContent=Math.round(v*x);if(k<1)requestAnimationFrame(f)};e.textContent='0';requestAnimationFrame(f);document.querySelectorAll('.rep .rbar i').forEach((b,i)=>b.style.animationDelay=(.3+i*.12)+'s')}
 function scoreMood(v){if(v==null||v==='')return'';v=+v;const m=v>=85?['🏆','¡Nivel podio!']:v>=70?['🔥','¡Muy buen nivel!']:v>=60?['💪','Vas por buen camino']:v>=50?['📈','Hay base: ahora a sumar puntos']:['🎯','Este es tu punto de partida'];return `<div class="mood"><span class="emo">${m[0]}</span>${m[1]}</div>`}
-function perDay(){const ex=new Date('2027-03-07T08:00:00-03:00'),d=Math.max(1,Math.ceil((ex-Date.now())/864e5)),v=Math.ceil(240000/d/100)*100;return 'Menos de Gs. '+v.toLocaleString('es-PY')+' por día hasta el examen'}
+function perDay(){const ex=new Date('2027-03-07T08:00:00-03:00'),d=Math.max(1,Math.ceil((ex-Date.now())/864e5)),v=Math.ceil(280000/d/100)*100;return 'Menos de Gs. '+v.toLocaleString('es-PY')+' por día hasta el examen'}
 const QN={'Cirugía':356,'Medicina Interna':353,'Gineco-Obstetricia':338,'Pediatría':325,'Salud Pública':244};
 function offerClick(k){try{const sid=(user&&user.id)||('simanon'+Date.now().toString(36));sb.rpc('track',{p_ev:'buy',p_src:'simulacro',p_sid:sid,p_info:'sim1_'+k}).then(()=>{},()=>{})}catch(_){}}
 function offerTick(){const end=+new Date('2026-11-30T23:59:00-03:00'),r=end-Date.now();
